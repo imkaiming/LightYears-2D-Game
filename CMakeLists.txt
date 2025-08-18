@@ -1,4 +1,6 @@
-﻿cmake_minimum_required (VERSION 3.31.6)
+﻿#LIGHT YEARS PROJECT CMAKELISTS.TXT
+
+cmake_minimum_required (VERSION 3.31.6)
 
 # Enable Hot Reload for MSVC compilers if supported.
 if (POLICY CMP0141)
@@ -6,17 +8,14 @@ if (POLICY CMP0141)
   set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
 endif()
 
-project ("LightYears"
+set(LIGHT_YEARS_PROJECT_NAME LightYears)
+
+project (${LIGHT_YEARS_PROJECT_NAME}
 	VERSION 1.0.0 LANGUAGES C CXX)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-
-# create a custom variable.
-set(LIGHT_YEARS_GAME_TARGET_NAME LightYears)
-
-add_subdirectory(LightYears)
 
 # set() : variables follow CMake's variable scoping rules (directory-based)
 # set(MY_COMPILE_FLAGS "-Wall -Wextra")
@@ -24,6 +23,30 @@ add_subdirectory(LightYears)
 # set_property(TARGET my_target PROPERTY COMPILE_FLAGS "-Wall -Wextra")
 
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET LightYears PROPERTY CXX_STANDARD 20)
-endif()
+include(FetchContent) # loads and executes another CMake file or module
+
+set(SFML_LIB_NAME SFML)
+set(FETCHCONTENT_BASE_DIR ${CMAKE_SOURCE_DIR}/external) # so the package will be downloaded one
+set(FETCHCONTENT_FULLY_DISCONNECTED ON)  # After first download : set this to OFF if you want to not download anything from internet
+# set(BUILD_SHARED_LIBS ON)
+# set(SFML_BUILD_SHARED_LIBS TRUE)
+
+FetchContent_Declare(
+	${SFML_LIB_NAME}
+	GIT_REPOSITORY	https://github.com/SFML/SFML	# the master sfml
+	GIT_TAG 3.0.0									# the version of git
+	GIT_SHALLOW FALSE								# repos can link to other repos : deep copy
+)
+
+FetchContent_MakeAvailable(${SFML_LIB_NAME})
+
+# create a custom variable.
+set(LIGHT_YEARS_ENGINE_TARGET_NAME LightYearsEngine)
+set(LIGHT_YEARS_GAME_TARGET_NAME LightYearsGame)
+
+add_subdirectory(LightYearsEngine)
+add_subdirectory(LightYearsGame)
+
+# if (CMAKE_VERSION VERSION_GREATER 3.12)
+#   set_property(TARGET LightYears PROPERTY CXX_STANDARD 20)
+# endif()

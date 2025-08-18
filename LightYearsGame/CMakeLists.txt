@@ -1,0 +1,40 @@
+﻿#LIGHT YEARS GAME CMAKELISTS.TXT
+
+set(SOURCES
+	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/GameApplication.cpp
+)
+
+set(HEADERS
+	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/GameApplication.h
+)	
+
+
+add_executable (${LIGHT_YEARS_GAME_TARGET_NAME} 
+				${SOURCES}
+				${HEADERS})
+
+
+# specify the headers location to the pre processor
+# so it can connect them with the cpp files
+target_include_directories(${LIGHT_YEARS_GAME_TARGET_NAME} 
+		PUBLIC
+		${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+# specify the libraries to the linker 
+target_link_libraries(${LIGHT_YEARS_GAME_TARGET_NAME} PUBLIC ${LIGHT_YEARS_ENGINE_TARGET_NAME})
+
+if(SFML_VERSION VERSION_LESS 3.0.0)
+	function(CopyLibDirectoryToTarget LIB_NAME TARGET_NAME)
+		add_custom_command(
+			TARGET ${TARGET_NAME}
+			POST_BUILD
+			COMMAND
+			${CMAKE_COMMAND} -E copy_directory
+			$<TARGET_FILE_DIR:${LIB_NAME}>
+			$<TARGET_FILE_DIR:${TARGET_NAME}>
+			)
+	endfunction()
+CopyLibDirectoryToTarget(${LIGHT_YEARS_ENGINE_TARGET_NAME} ${LIGHT_YEARS_GAME_TARGET_NAME})
+endif()
+
