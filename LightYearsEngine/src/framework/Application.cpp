@@ -1,5 +1,6 @@
 #include "framework/Application.h"
-#include <iostream>
+#include "framework/Core.h"
+//#include <iostream>
 
 
 namespace ly
@@ -39,7 +40,7 @@ namespace ly
 			while(accumulatedTime > targetDeltaTime)
 			{
 				accumulatedTime -= targetDeltaTime;
-				//Tick(targetDeltaTime);
+				tick(targetDeltaTime);
 				renderInternal();
 			}
 			// to see the actual frame rate
@@ -58,7 +59,10 @@ namespace ly
 
 	void ly::Application::tick(float deltaTime)
 	{
-		std::cout << "ticking at framerate: " << 1.f / deltaTime << std::endl;
+		//std::cout << "ticking at framerate: " << 1.f / deltaTime << std::endl;
+		//printf("ticking at framerate: %.f\n", 1.f / deltaTime);
+		LOG("ticking at framerate: %.f", 1.f / deltaTime);
+
 	}
 
 
@@ -73,6 +77,7 @@ namespace ly
 	}
 
 	void ly::Application::render()
+
 	{
 		sf::RectangleShape rect{sf::Vector2f{100, 100}};
 		rect.setFillColor(sf::Color::Green);
@@ -82,6 +87,7 @@ namespace ly
 			mWindow.getSize().y / 2.f}
 			);
 		mWindow.draw(rect);
+		
 	};
 
 

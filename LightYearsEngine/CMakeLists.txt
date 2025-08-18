@@ -3,16 +3,16 @@
 set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/EntryPoint.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Application.cpp
-)
+ "src/framework/Core.cpp")
 
 set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/EntryPoint.h
     ${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Application.h
-)
+ "include/framework/Core.h")
 
 add_library (${LIGHT_YEARS_ENGINE_TARGET_NAME} STATIC
 				${SOURCES}
-				${HEADERS})
+				${HEADERS} "include/framework/Core.h" "src/framework/Core.cpp")
 
 
 # specify the headers location to the pre processor
