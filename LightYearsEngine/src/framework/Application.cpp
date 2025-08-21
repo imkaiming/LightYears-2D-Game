@@ -1,6 +1,6 @@
 #include "framework/Application.h"
 #include "framework/Core.h"
-//#include <iostream>
+#include "framework/Level.h"
 
 
 namespace ly
@@ -8,9 +8,10 @@ namespace ly
 	Application::Application():
 		mWindow{sf::VideoMode({440, 440}), "Light Years"},
 		mTargetFrameRate{60.f},
-		mTickClock{}
+		mTickClock{},
+		currentLevel{nullptr}
 	{
-
+		//LOG("application constructor called");
 	}
 
 	Application::~Application() {}
@@ -18,9 +19,10 @@ namespace ly
 	// run the program as long as the window is open
 	void Application::run()
 	{
+		// A fixed fps tick implementation 
 		float accumulatedTime = 0.f;
 		float targetDeltaTime = 1.f / mTargetFrameRate; // 1.f / 60.f = ~0.0166 s = ~16.666 ms
-
+		
 		mTickClock.restart();
 
 		while(mWindow.isOpen())
@@ -32,19 +34,22 @@ namespace ly
 				// "close requested" event: we close the window
 				if(event->is<sf::Event::Closed>())
 					mWindow.close();
+
+				/* add the events here... */
 			}
 
-			float deltaTime = mTickClock.restart().asSeconds();
-			accumulatedTime += deltaTime; // returns the amount of elasped time 
+			float deltaTime = mTickClock.restart().asSeconds(); // returns the amount of elasped time 
+			accumulatedTime += deltaTime;
 
 			while(accumulatedTime > targetDeltaTime)
 			{
 				accumulatedTime -= targetDeltaTime;
-				tick(targetDeltaTime);
+				tickInternal(targetDeltaTime);
 				renderInternal();
 			}
-			// to see the actual frame rate
-			//std::cout << "ticking at framerate: " << 1.f / deltaTime << std::endl;
+
+			// console out the actual frame rate
+			// LOG("ticking at frame rate %.f", 1.f / deltaTime);
 
 		}
 
@@ -52,16 +57,21 @@ namespace ly
 
 	// this is the opportunity to re-implement and the child class is 
 	// in charge if whats happening  the tick function
-	void ly::Application::tickInternal(float deltaTime)
+	void Application::tickInternal(float deltaTime)
 	{
+		
 		tick(deltaTime);
+
+		if(currentLevel)
+		{
+			currentLevel->beginPlayInternal();
+			currentLevel->tickInternal(deltaTime);
+		}
 	}
 
-	void ly::Application::tick(float deltaTime)
+	// system tick level
+	void Application::tick(float deltaTime)
 	{
-		//std::cout << "ticking at framerate: " << 1.f / deltaTime << std::endl;
-		//printf("ticking at framerate: %.f\n", 1.f / deltaTime);
-		LOG("ticking at framerate: %.f", 1.f / deltaTime);
 
 	}
 
@@ -69,14 +79,14 @@ namespace ly
 	// template function. we set up what needs to be done
 	// and then the step is overwritten by the clients.
 	// the order is important
-	void ly::Application::renderInternal()
+	void Application::renderInternal()
 	{
 		mWindow.clear();
 		render();
 		mWindow.display();
 	}
 
-	void ly::Application::render()
+	void Application::render()
 
 	{
 		sf::RectangleShape rect{sf::Vector2f{100, 100}};
@@ -87,7 +97,7 @@ namespace ly
 			mWindow.getSize().y / 2.f}
 			);
 		mWindow.draw(rect);
-		
+
 	};
 
 

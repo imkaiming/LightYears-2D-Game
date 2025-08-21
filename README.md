@@ -1,1 +1,6 @@
-﻿this project is a c++ game from a udemy
+﻿This project is a c++ game from a udemy
+
+
+The project is separated in 2 part, the engine and the game itself.
+The engine handle ...
+The game handle ...

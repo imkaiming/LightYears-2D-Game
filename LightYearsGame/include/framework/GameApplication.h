@@ -1,14 +1,16 @@
 #pragma once
 #include <framework/Application.h>
 
-ly::Application *GetApplication();
+// forward declaration
+ly::Application* GetApplication();
 
 namespace ly
 {
 	class GameApplication:public Application
 	{
-		//GameApplication();
-		//~GameApplication();
+	public:
+		GameApplication();
+		~GameApplication();
 
 	};
 }

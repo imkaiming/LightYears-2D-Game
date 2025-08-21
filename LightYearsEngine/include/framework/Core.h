@@ -1,3 +1,5 @@
+#pragma once
+
 #include <stdio.h>
 #include <memory>
 #include <vector>
@@ -8,13 +10,13 @@ namespace ly
 {
 	// smartpointers
 	template<typename T>
-	using unique = std::unique_ptr<T>;
+	using unique = std::unique_ptr<T>; // only one owner
 
 	template<typename T>
-	using shared = std::shared_ptr<T>;
+	using shared = std::shared_ptr<T>; // multiples owners overhead by counting
 
 	template<typename T>
-	using weak = std::weak_ptr<T>;
+	using weak = std::weak_ptr<T>; // no owners only observers no overhead
 
 	template<typename T>
 	using List = std::vector<T>;
