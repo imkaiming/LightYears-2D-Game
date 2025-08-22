@@ -19,6 +19,10 @@ namespace ly
 		weak<ActorType> SpawnActor();
 
 	private:
+
+		void processPendingActors();
+		void updateActors(float deltaTime);
+
 		void beginPlay();
 		void tick(float deltaTime);
 

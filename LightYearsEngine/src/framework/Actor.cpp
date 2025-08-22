@@ -10,9 +10,18 @@ namespace ly
 
 	}
 
+	Actor::Actor(Actor&& other) noexcept
+		:mBeginPlay{other.mBeginPlay},
+		mMasterLevel{other.mMasterLevel}
+	{
+		//this->mMasterLevel = other.mMasterLevel;
+		other.mMasterLevel = nullptr;
+		//other.mBeginPlay = false;
+	}
+
 	Actor::~Actor()
 	{
-
+		LOG("actor destroyed");
 	}
 
 	void Actor::beginPlayInternal()

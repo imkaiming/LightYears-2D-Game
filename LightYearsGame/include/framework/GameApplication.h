@@ -1,5 +1,7 @@
 #pragma once
 #include <framework/Application.h>
+#include <framework/Core.h>
+
 
 // forward declaration
 ly::Application* GetApplication();
@@ -12,5 +14,9 @@ namespace ly
 		GameApplication();
 		~GameApplication();
 
+		virtual void tick(float deltaTime) override;
+	private:
+		float counter;
+		weak<Actor> actorToDestroy;
 	};
 }
