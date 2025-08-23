@@ -3,7 +3,6 @@
 set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/EntryPoint.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Application.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Core.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Level.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Actor.cpp 
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Object.cpp)

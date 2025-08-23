@@ -5,8 +5,8 @@
 
 namespace ly
 {
-	Application::Application():
-		mWindow{sf::VideoMode({440, 440}), "Light Years"},
+	Application::Application(unsigned int windowWidth, unsigned int windowHeight, const std::string& title, std::uint32_t style):
+		mWindow{sf::VideoMode({windowWidth, windowHeight}), title, style},
 		mTargetFrameRate{60.f},
 		mTickClock{},
 		currentLevel{nullptr}
@@ -87,16 +87,20 @@ namespace ly
 	}
 
 	void Application::render()
-
 	{
-		sf::RectangleShape rect{sf::Vector2f{100, 100}};
-		rect.setFillColor(sf::Color::Green);
-		rect.setOrigin(sf::Vector2f{50, 50});
-		rect.setPosition(sf::Vector2f{
-			mWindow.getSize().x / 2.f,
-			mWindow.getSize().y / 2.f}
-			);
-		mWindow.draw(rect);
+	
+		if(!currentLevel) return;
+
+		currentLevel->render(mWindow);
+
+	//	sf::RectangleShape rect{sf::Vector2f{100, 100}};
+	//	rect.setFillColor(sf::Color::Green);
+	//	rect.setOrigin(sf::Vector2f{50, 50});
+	//	rect.setPosition(sf::Vector2f{
+	//		mWindow.getSize().x / 2.f,
+	//		mWindow.getSize().y / 2.f}
+	//		);
+	//	mWindow.draw(rect);
 
 	};
 

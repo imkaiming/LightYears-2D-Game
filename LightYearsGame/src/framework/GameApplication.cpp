@@ -10,11 +10,14 @@ ly::Application* GetApplication()
 namespace ly
 {
 
-	GameApplication::GameApplication(): counter{0.f}
+	// calling the application constructor because it is not the default one
+	GameApplication::GameApplication(): Application{600, 980, "Light Years", sf::Style::Titlebar | sf::Style::Close} // bitmask
+		, counter{0.f}
 	{
 		weak<Level> newLevel = loadLevel<Level>();
-		newLevel.lock()->SpawnActor<Actor>();
+		//newLevel.lock()->SpawnActor<Actor>();
 		actorToDestroy = newLevel.lock()->SpawnActor<Actor>();
+		actorToDestroy.lock()->setTexture("C:\\Users\\user\\source\\repos\\LightYears\\LightYearsGame\\assets\\SpaceShooterRedux\\PNG\\playerShip1_blue.png");
 	}
 
 	GameApplication::~GameApplication()

@@ -11,7 +11,7 @@ namespace ly
 	}
 	Object::~Object()
 	{
-		LOG("object destroy");
+		//LOG("object destroy");
 	}
 
 	void Object::Destroy()

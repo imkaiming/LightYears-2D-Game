@@ -1,6 +1,8 @@
 #pragma once
 #include "framework/Core.h"
 
+#include <SFML/Graphics.hpp>
+
 namespace ly
 {// eviter les dependances circulaires. Compilation plus rapide
 	class Actor;
@@ -14,6 +16,7 @@ namespace ly
 
 		void tickInternal(float deltaTime);
 		void beginPlayInternal();
+		void render(sf::RenderWindow& window);
 
 		template<typename ActorType>
 		weak<ActorType> SpawnActor();
@@ -26,16 +29,16 @@ namespace ly
 		void beginPlay();
 		void tick(float deltaTime);
 
-		Application* mMasterApp; // circular ownership
 		bool mBeginPlay;
-
-		List<shared<Actor>> mActors;
 
 		// list of temporary actors waiting to be spawn
 		// we dont want the mActors list to change its size
 		// while iterating throught it
 		// we will add the temp actors in the next tick
 		List<shared<Actor>> mPendingActors;
+
+		Application* mMasterApp; // circular ownership
+		List<shared<Actor>> mActors;
 	};
 }
 #include "framework/Level.inl"

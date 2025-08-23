@@ -3,6 +3,7 @@
 #include "framework/Application.h"
 #include "framework/Core.h"
 
+#include <SFML/Graphics.hpp>
 
 namespace ly
 {
@@ -65,7 +66,7 @@ namespace ly
 				mActors.pop_back();
 			} else
 			{
-				actor->tick(deltaTime);
+				actor->tickInternal(deltaTime);
 				++i;
 			}
 		}
@@ -87,7 +88,7 @@ namespace ly
 
 	void Level::tickInternal(float deltaTime)
 	{
-		LOG("level tick internal");
+		//LOG("level tick internal");
 
 		processPendingActors();
 		updateActors(deltaTime);
@@ -100,6 +101,14 @@ namespace ly
 	{
 		//LOG("ticking at frame rate %.f", 1.f / deltaTime);
 
+	}
+
+	void Level::render(sf::RenderWindow& window)
+	{
+		for(auto& actor : mActors)
+		{
+			actor->render(window);
+		}
 	}
 
 }

@@ -3,26 +3,40 @@
 
 namespace ly
 {
-	Actor::Actor(Level* mMasterLevel):
+	Actor::Actor(Level* mMasterLevel, const std::string& texturePath):
 		mMasterLevel{mMasterLevel},
-		mBeginPlay{false}
+		mBeginPlay{false},
+		mTexture{}, mSprite{mTexture}
 	{
-
+		setTexture(texturePath);
 	}
+
+	void Actor::setTexture(const std::string& texturePath)
+	{
+		bool isLoaded = mTexture.loadFromFile(texturePath);
+		mSprite.setTexture(mTexture);
+
+		int textureWidth = mTexture.getSize().x;
+		int textureHeight = mTexture.getSize().y;
+		mSprite.setTextureRect(sf::IntRect(sf::Vector2i{0,0}, sf::Vector2i{textureWidth,textureHeight}));
+	}
+
 
 	Actor::Actor(Actor&& other) noexcept
 		:mBeginPlay{other.mBeginPlay},
-		mMasterLevel{other.mMasterLevel}
+		mMasterLevel{other.mMasterLevel},
+		mTexture{std::move(other.mTexture)},
+		mSprite{std::move(other.mSprite)}
 	{
-		//this->mMasterLevel = other.mMasterLevel;
 		other.mMasterLevel = nullptr;
-		//other.mBeginPlay = false;
 	}
 
 	Actor::~Actor()
 	{
-		LOG("actor destroyed");
+		//LOG("actor destroyed");
+		mMasterLevel = nullptr;
 	}
+
 
 	void Actor::beginPlayInternal()
 	{
@@ -36,13 +50,25 @@ namespace ly
 
 	void Actor::beginPlay()
 	{
-		LOG("actor begin play");
+		//LOG("actor begin play");/
+	}
+
+	void Actor::tickInternal(float deltaTime)
+	{
+		if(IsPendingDestroy()) return;
+		tick(deltaTime);
 	}
 
 	void Actor::tick(float deltaTime)
 	{
 
-		LOG("actor tick");
+		//LOG("actor tick");
+	}
+
+	void Actor::render(sf::RenderWindow& window)
+	{
+		if(IsPendingDestroy()) return;
+		window.draw(mSprite);
 	}
 
 }
