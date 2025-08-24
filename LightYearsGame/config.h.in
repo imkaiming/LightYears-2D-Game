@@ -1,0 +1,14 @@
+/* different in debug and release mode */
+
+#pragma once
+#include <string>
+
+std::string GetResourceDir()
+{
+// preprocessor directive
+#ifdef NDEBUG // release mode
+	return "@RESOURCE_FOLDER_NAME@/"; // it refers to the variables name in CMake
+#else // in debug mode
+	return "@RESOURCE_SOURCE_DIR@/";
+#endif
+}

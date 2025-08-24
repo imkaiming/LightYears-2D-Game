@@ -1,4 +1,5 @@
 #pragma once
+
 #include "framework/Object.h"
 #include "framework/Core.h"
 
@@ -28,6 +29,6 @@ namespace ly
 		bool mBeginPlay;
 
 		sf::Sprite mSprite;
-		sf::Texture mTexture;
+		sf::Texture mTexture; // we dont want to load the texture multiple times for each actors
 	};
 }

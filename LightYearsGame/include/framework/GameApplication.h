@@ -1,6 +1,7 @@
 #pragma once
 #include <framework/Application.h>
 #include <framework/Core.h>
+#include "config.h"
 
 
 // forward declaration

@@ -1,6 +1,7 @@
 #include "framework/GameApplication.h"
 #include "framework/Level.h"
 
+
 // implementation of the entry point method
 ly::Application* GetApplication()
 {
@@ -17,7 +18,7 @@ namespace ly
 		weak<Level> newLevel = loadLevel<Level>();
 		//newLevel.lock()->SpawnActor<Actor>();
 		actorToDestroy = newLevel.lock()->SpawnActor<Actor>();
-		actorToDestroy.lock()->setTexture("C:\\Users\\user\\source\\repos\\LightYears\\LightYearsGame\\assets\\SpaceShooterRedux\\PNG\\playerShip1_blue.png");
+		actorToDestroy.lock()->setTexture(GetResourceDir() + "SpaceShooterRedux\\PNG\\playerShip1_blue.png");
 	}
 
 	GameApplication::~GameApplication()
