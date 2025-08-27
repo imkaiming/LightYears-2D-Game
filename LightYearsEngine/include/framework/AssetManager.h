@@ -1,0 +1,29 @@
+#pragma once
+
+#include <SFML/Graphics.hpp>
+#include "framework/Core.h"
+#include <iostream>
+
+
+namespace ly
+{
+	// singleton 
+	class AssetManager
+	{
+	public:
+		static AssetManager& getInstance();
+
+		// prevent the singleton to be duplicate
+		AssetManager(const AssetManager&) = delete; // copy constructor
+		AssetManager& operator=(AssetManager&) = delete; // copy by assignation
+		AssetManager(AssetManager&&) = delete; // move constructor
+		AssetManager& operator=(AssetManager&&) = delete; // move by assignation
+
+		shared<sf::Texture> loadTexture(const std::string& path);
+	private:
+		AssetManager() = default;
+		~AssetManager() = default;
+
+		dictionnary<std::string, shared<sf::Texture>> mTextureMap;
+	};
+}

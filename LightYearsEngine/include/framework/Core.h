@@ -5,6 +5,8 @@
 #include <vector>
 #include <map>
 #include <unordered_map>
+#include <unordered_set>
+
 
 namespace ly
 {
@@ -20,20 +22,21 @@ namespace ly
 
 	template<typename T>
 	using List = std::vector<T>;
-	
+
 	// this is an ordered map
 	// Pr is a predicat/rule that sort the map
 	template<typename key, typename val, typename Pr = std::less<key>>
-	using Map = std::map<key, val, Pr>;
-	
+	using map = std::map<key, val, Pr>;
+
+	template <typename Key, typename Hash = std::hash<Key>, typename KeyEqual = std::equal_to<Key>, typename Allocator = std::allocator<Key>>
+	using set = std::unordered_set<Key, Hash, KeyEqual, Allocator>;
+
 
 	// the hash takes an object and returns an unique index
 	template<typename key, typename val, typename Hasher = std::hash<key>>
-	using Dictionnary = std::unordered_map<key, val, Hasher>;
-	
-	
-	
-	
-	
+	using dictionnary = std::unordered_map<key, val, Hasher>;
+
+
 #define LOG(M,...) printf(M "\n", ##__VA_ARGS__)
+
 }

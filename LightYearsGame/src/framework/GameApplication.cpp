@@ -8,22 +8,26 @@ ly::Application* GetApplication()
 	return new ly::GameApplication{};
 }
 
+
+
 namespace ly
 {
+
+
 
 	// calling the application constructor because it is not the default one
 	GameApplication::GameApplication(): Application{600, 980, "Light Years", sf::Style::Titlebar | sf::Style::Close} // bitmask
 		, counter{0.f}
 	{
 		weak<Level> newLevel = loadLevel<Level>();
-		//newLevel.lock()->SpawnActor<Actor>();
-		actorToDestroy = newLevel.lock()->SpawnActor<Actor>();
-		actorToDestroy.lock()->setTexture(GetResourceDir() + "SpaceShooterRedux\\PNG\\playerShip1_blue.png");
+		actorToDestroy = newLevel.lock()->SpawnActor<Actor>(GetResourceDir() + "SpaceShooterRedux\\PNG\\playerShip1_blue.png");
+		//actorToDestroy.lock()->setTexture();
 	}
 
 	GameApplication::~GameApplication()
 	{
 	}
+
 
 	void GameApplication::tick(float deltaTime)
 	{

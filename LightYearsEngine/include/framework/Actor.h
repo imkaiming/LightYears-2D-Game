@@ -2,6 +2,7 @@
 
 #include "framework/Object.h"
 #include "framework/Core.h"
+#include "framework/AssetManager.h"
 
 #include <SFML/Graphics.hpp>
 
@@ -11,11 +12,12 @@ namespace ly
 	class Actor : public Object
 	{
 	public:
-		Actor(Level* mMasterLevel, const std::string& texturePath="");
+		//Actor(Level* mMasterLevel, const std::string& texturePath); // ="");
+		Actor(Level* mMasterLevel, shared<sf::Texture> texture);
 		Actor(Actor&& other) noexcept;
 		~Actor();
 
-		void setTexture(const std::string& texturePath);
+		void setTexture(shared<sf::Texture> texture);
 		void render(sf::RenderWindow& window);
 
 		void beginPlayInternal();
@@ -27,8 +29,9 @@ namespace ly
 	private:
 		Level* mMasterLevel;
 		bool mBeginPlay;
-
+		
+		//std::string texturePath;
+		shared<sf::Texture> mTexture; // we dont want to load the texture multiple times for each actors
 		sf::Sprite mSprite;
-		sf::Texture mTexture; // we dont want to load the texture multiple times for each actors
 	};
 }

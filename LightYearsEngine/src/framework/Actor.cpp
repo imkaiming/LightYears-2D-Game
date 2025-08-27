@@ -3,23 +3,24 @@
 
 namespace ly
 {
-	Actor::Actor(Level* mMasterLevel, const std::string& texturePath):
+	//Actor::Actor(Level* mMasterLevel, const std::string& texturePath):
+	//	mMasterLevel{mMasterLevel},
+	//	mBeginPlay{false}, texturePath{texturePath}, 
+	//	mTexture{AssetManager::getInstance().loadTexture(texturePath)},
+	//	mSprite{*mTexture}
+	//{
+	//	mSprite.setTexture(*mTexture);
+	//}
+
+	Actor::Actor(Level* mMasterLevel, shared<sf::Texture> texture):
 		mMasterLevel{mMasterLevel},
-		mBeginPlay{false},
-		mTexture{}, mSprite{mTexture}
+		mBeginPlay{false}, //texturePath{texturePath}, 
+		mTexture{texture},
+		mSprite{*texture}
 	{
-		setTexture(texturePath);
+		mSprite.setTexture(*mTexture);
 	}
 
-	void Actor::setTexture(const std::string& texturePath)
-	{
-		bool isLoaded = mTexture.loadFromFile(texturePath);
-		mSprite.setTexture(mTexture);
-
-		int textureWidth = mTexture.getSize().x;
-		int textureHeight = mTexture.getSize().y;
-		mSprite.setTextureRect(sf::IntRect(sf::Vector2i{0,0}, sf::Vector2i{textureWidth,textureHeight}));
-	}
 
 
 	Actor::Actor(Actor&& other) noexcept
@@ -69,6 +70,17 @@ namespace ly
 	{
 		if(IsPendingDestroy()) return;
 		window.draw(mSprite);
+	}
+
+
+
+	void Actor::setTexture(shared<sf::Texture> texture)
+	{
+		mSprite.setTexture(*mTexture);
+
+		int textureWidth = mTexture->getSize().x;
+		int textureHeight = mTexture->getSize().y;
+		mSprite.setTextureRect(sf::IntRect(sf::Vector2i{0,0}, sf::Vector2i{textureWidth,textureHeight}));
 	}
 
 }

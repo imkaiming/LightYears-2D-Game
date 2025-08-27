@@ -103,6 +103,57 @@ namespace ly
 
 	}
 
+	bool Level::isTextureExtensionFileValid(const std::string& filename) const
+	{
+		static const set<std::string> validExtensions = {"png", "jpg", "jpeg"};
+
+		std::filesystem::path filepath(filename);
+		std::string extension = filepath.extension().string();
+
+		if(!extension.empty() && extension[0] == '.')
+		{
+			extension = extension.substr(1);
+		}
+
+		std::transform(extension.begin(), extension.end(), extension.begin(),
+					   [](char c) { return std::tolower(c); });
+
+		if(validExtensions.count(extension))
+		{
+			return true;
+		} else
+		{
+			std::cerr << "Texture File has wrong extension type : " << extension << std::endl;
+			return false;
+		}
+
+
+		//size_t pos = filename.rfind('.');
+		//if(pos == std::string::npos)
+		//{
+		//	return false;
+		//}
+		//std::string extension = filename.substr(pos + 1);
+
+		//for(size_t i = 0; i < extension.size(); i++)
+		//{
+		//	extension[i] = tolower(extension[i]);
+		//}
+
+		//if(!extension.compare("jpg") || !extension.compare("png"))
+		//	return true;
+		//else
+		//{
+		//	std::cerr << "Texture File has wrong extension type : " << extension << std::endl;
+		//	return false;
+		//}
+	}
+
+	bool Level::isTexturePathValid(const std::string& texturePath) const
+	{
+		return !texturePath.empty() && std::filesystem::exists(texturePath) && isTextureExtensionFileValid(texturePath);
+	}
+
 	void Level::render(sf::RenderWindow& window)
 	{
 		for(auto& actor : mActors)

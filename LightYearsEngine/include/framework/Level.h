@@ -19,7 +19,7 @@ namespace ly
 		void render(sf::RenderWindow& window);
 
 		template<typename ActorType>
-		weak<ActorType> SpawnActor();
+		weak<ActorType> SpawnActor(const std::string& texturePath);
 
 	private:
 
@@ -30,6 +30,9 @@ namespace ly
 		void tick(float deltaTime);
 
 		bool mBeginPlay;
+
+		bool isTextureExtensionFileValid(const std::string& path) const;
+		bool isTexturePathValid(const std::string& texturePath) const;
 
 		// list of temporary actors waiting to be spawn
 		// we dont want the mActors list to change its size

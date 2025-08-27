@@ -5,14 +5,15 @@
 namespace ly
 {
 	template<typename ActorType>
-	weak<ActorType> Level::SpawnActor()
+	weak<ActorType> Level::SpawnActor(const std::string& texturePath)
 	{
-		//LOG("spawn actor");
-		// is ActorType derived by the Actor class (is the child of)
 		static_assert(std::is_base_of_v<Actor, ActorType>,
-					  "ActorType must inherit from Actor");
+					  "ActorType must inherit from Actor"); // is ActorType derived by the Actor class (is the child of)
 
-		shared<ActorType> newActor = std::make_shared<ActorType>(this);
+		//LOG("spawn actor from level");
+
+		shared<ActorType> newActor = std::make_shared<ActorType>(this, AssetManager::getInstance().loadTexture(texturePath));
+		//shared<ActorType> newActor = std::make_shared<ActorType>(this, texturePath);
 		mPendingActors.emplace_back(newActor);
 
 		return newActor;

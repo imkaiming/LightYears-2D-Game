@@ -5,7 +5,8 @@ set(SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Application.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Level.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Actor.cpp 
-	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Object.cpp)
+	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Object.cpp 
+	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/AssetManager.cpp)
 
 set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/EntryPoint.h
@@ -15,7 +16,8 @@ set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Level.inl
     ${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Level.h
     ${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Actor.h 
-	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Object.h)
+	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Object.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/AssetManager.h)
 
 add_library (${LIGHT_YEARS_ENGINE_TARGET_NAME} STATIC
 				${SOURCES}
