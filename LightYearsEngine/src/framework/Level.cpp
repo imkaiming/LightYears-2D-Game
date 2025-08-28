@@ -1,9 +1,5 @@
 #include "framework/Level.h"
-#include "framework/Actor.h"
-#include "framework/Application.h"
-#include "framework/Core.h"
 
-#include <SFML/Graphics.hpp>
 
 namespace ly
 {
@@ -22,7 +18,6 @@ namespace ly
 
 	void Level::beginPlay()
 	{
-		//LOG("beginPlay");
 	}
 
 
@@ -123,7 +118,7 @@ namespace ly
 			return true;
 		} else
 		{
-			std::cerr << "Texture File has wrong extension type : " << extension << std::endl;
+			throw std::runtime_error("Texture File has wrong extension type : " + extension);
 			return false;
 		}
 
@@ -160,6 +155,11 @@ namespace ly
 		{
 			actor->render(window);
 		}
+	}
+
+	void Level::printAll()
+	{
+		AssetManager::getInstance().printAll();
 	}
 
 }

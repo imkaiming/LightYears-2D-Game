@@ -1,5 +1,7 @@
 #pragma once
 #include "framework/Core.h"
+#include "framework/Actor.h"
+#include "framework/Application.h"
 
 #include <SFML/Graphics.hpp>
 
@@ -20,6 +22,8 @@ namespace ly
 
 		template<typename ActorType>
 		weak<ActorType> SpawnActor(const std::string& texturePath);
+
+		void printAll();
 
 	private:
 

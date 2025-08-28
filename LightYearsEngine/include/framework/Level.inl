@@ -11,11 +11,10 @@ namespace ly
 					  "ActorType must inherit from Actor"); // is ActorType derived by the Actor class (is the child of)
 
 		//LOG("spawn actor from level");
-
 		shared<ActorType> newActor = std::make_shared<ActorType>(this, AssetManager::getInstance().loadTexture(texturePath));
-		//shared<ActorType> newActor = std::make_shared<ActorType>(this, texturePath);
 		mPendingActors.emplace_back(newActor);
 
+		AssetManager::getInstance().printAll();
 		return newActor;
 	}
 }

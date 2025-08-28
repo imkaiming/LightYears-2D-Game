@@ -3,22 +3,13 @@
 
 namespace ly
 {
-	//Actor::Actor(Level* mMasterLevel, const std::string& texturePath):
-	//	mMasterLevel{mMasterLevel},
-	//	mBeginPlay{false}, texturePath{texturePath}, 
-	//	mTexture{AssetManager::getInstance().loadTexture(texturePath)},
-	//	mSprite{*mTexture}
-	//{
-	//	mSprite.setTexture(*mTexture);
-	//}
-
 	Actor::Actor(Level* mMasterLevel, shared<sf::Texture> texture):
 		mMasterLevel{mMasterLevel},
-		mBeginPlay{false}, //texturePath{texturePath}, 
+		mBeginPlay{false},
 		mTexture{texture},
 		mSprite{*texture}
 	{
-		mSprite.setTexture(*mTexture);
+		setTexture(mTexture);
 	}
 
 
@@ -66,13 +57,12 @@ namespace ly
 		//LOG("actor tick");
 	}
 
+
 	void Actor::render(sf::RenderWindow& window)
 	{
 		if(IsPendingDestroy()) return;
 		window.draw(mSprite);
 	}
-
-
 
 	void Actor::setTexture(shared<sf::Texture> texture)
 	{
@@ -81,6 +71,53 @@ namespace ly
 		int textureWidth = mTexture->getSize().x;
 		int textureHeight = mTexture->getSize().y;
 		mSprite.setTextureRect(sf::IntRect(sf::Vector2i{0,0}, sf::Vector2i{textureWidth,textureHeight}));
+		centerPivot();
 	}
+
+	void Actor::setActorLocation(const sf::Vector2f& location)
+	{
+		mSprite.setPosition(location);
+	}
+
+	void Actor::setActorRotation(const sf::Angle rotation)
+	{
+		mSprite.setRotation(rotation);
+	}
+
+	void Actor::addActorLocationOffset(const sf::Vector2f& offset)
+	{
+		setActorLocation(getActorLocation() + offset);
+	}
+
+	void Actor::addActorRotationOffset(const sf::Angle offset)
+	{
+		setActorRotation(getActorRotation() + offset);
+	}
+
+	sf::Vector2f Actor::getActorLocation()const 
+	{
+		return mSprite.getPosition();
+	}
+
+	sf::Angle Actor::getActorRotation() const
+	{
+		return mSprite.getRotation();
+	}
+
+	sf::Vector2f Actor::getActorForwardDirection() const
+	{
+		return rotationToVector(getActorRotation().asDegrees());
+	}
+
+	sf::Vector2f Actor::getActorRightDirection() const
+	{
+		return rotationToVector(getActorRotation().asDegrees() + 90.f);
+	}
+
+	void Actor::centerPivot()
+	{
+		mSprite.setOrigin(mSprite.getLocalBounds().getCenter());
+	}
+
 
 }

@@ -13,11 +13,20 @@ namespace ly
 
 	shared<sf::Texture> AssetManager::loadTexture(const std::string& path)
 	{
-		std::cout << "path :" << path << std::endl;
-		auto found = mTextureMap.find(path); // return a iterator
-		if(found != mTextureMap.end())
+		//LOG("path: %s", paths);
+
+		// checking if the textue is already loaded
+		auto it = mTextureMap.find(path); // return a iterator
+		if(it != mTextureMap.end())
 		{
-			return found->second; // if the texture already been loaded one
+			shared<sf::Texture> sharedTexture = it->second.lock();
+			if(sharedTexture)
+			{
+				return sharedTexture;
+			} else
+			{
+				mTextureMap.erase(it);
+			}
 		}
 
 		shared<sf::Texture> newTexture{std::make_shared<sf::Texture>()};
@@ -29,7 +38,28 @@ namespace ly
 			return nullptr; // not found
 		}
 
-		return mTextureMap[path] = newTexture;// if its the first time we loaded it
+		mTextureMap[path] = newTexture;// if its the first time we loaded it
+		return newTexture;
+	}
 
+	std::string AssetManager::extractFileName(const std::string& path)
+	{
+		size_t pos = path.find_last_of("/");
+		 if (pos != std::string::npos) 
+			return path.substr(pos + 1);
+		return path;
+	}
+
+	void AssetManager::printAll()
+	{
+		PRINT("=========Loaded textures=========");
+		for(const auto& elem : mTextureMap)
+		{
+			if(elem.second.lock()) // checking if valid
+			{
+				PRINT(" ref Num = " << elem.second.use_count() << " : " << extractFileName(elem.first));
+			}
+		}
+		PRINT("=================================");
 	}
 }

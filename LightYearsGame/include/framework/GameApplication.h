@@ -1,5 +1,6 @@
 #pragma once
 #include <framework/Application.h>
+#include <framework/Level.h>
 #include <framework/Core.h>
 #include "config.h"
 
@@ -19,7 +20,7 @@ namespace ly
 	private:
 		float counter;
 		weak<Actor> actorToDestroy;
-
+		weak<Level> currentLevel;
 	};
 }
 

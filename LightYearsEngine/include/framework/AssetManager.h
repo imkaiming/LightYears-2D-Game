@@ -2,7 +2,7 @@
 
 #include <SFML/Graphics.hpp>
 #include "framework/Core.h"
-#include <iostream>
+
 
 
 namespace ly
@@ -20,10 +20,15 @@ namespace ly
 		AssetManager& operator=(AssetManager&&) = delete; // move by assignation
 
 		shared<sf::Texture> loadTexture(const std::string& path);
+		void printAll();
 	private:
+
+		std::string extractFileName(const std::string& path);
 		AssetManager() = default;
 		~AssetManager() = default;
 
-		dictionnary<std::string, shared<sf::Texture>> mTextureMap;
+		dictionnary<std::string, weak<sf::Texture>> mTextureMap;
+		// using weak pointers so the dictionnary doesnt hold a reference of the texture 
+		// only the living actors hold a reference 
 	};
 }

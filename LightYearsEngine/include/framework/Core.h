@@ -6,6 +6,9 @@
 #include <map>
 #include <unordered_map>
 #include <unordered_set>
+#include <iostream>
+//#include <print>
+
 
 
 namespace ly
@@ -38,5 +41,7 @@ namespace ly
 
 
 #define LOG(M,...) printf(M "\n", ##__VA_ARGS__)
+//#define PRINTLN(...) std::println(__VA_ARGS__)
+#define PRINT(...) (std::cout << __VA_ARGS__ << std::endl)
 
 }

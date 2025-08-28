@@ -3,6 +3,7 @@
 #include "framework/Object.h"
 #include "framework/Core.h"
 #include "framework/AssetManager.h"
+#include "framework/Utility.h"
 
 #include <SFML/Graphics.hpp>
 
@@ -25,6 +26,16 @@ namespace ly
 
 		void tickInternal(float deltaTime);
 		virtual void tick(float deltaTime);
+
+		void setActorLocation(const sf::Vector2f& location);
+		void setActorRotation(const sf::Angle rotation);
+		void addActorLocationOffset(const sf::Vector2f& offset);
+		void addActorRotationOffset(const sf::Angle offset);
+		sf::Vector2f getActorLocation() const;
+		sf::Angle getActorRotation() const ;
+		sf::Vector2f getActorForwardDirection() const;
+		sf::Vector2f getActorRightDirection() const;
+		void centerPivot();
 
 	private:
 		Level* mMasterLevel;
