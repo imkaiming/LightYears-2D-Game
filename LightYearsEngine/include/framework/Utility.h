@@ -9,4 +9,26 @@ namespace ly
 {
 
 	sf::Vector2f rotationToVector(float rotation);
+
+	template<typename T>
+	float getVectorLenght(const sf::Vector2<T>& vector)
+	{
+		return std::sqrt(vector.x * vector.x + vector.y * vector.y);
+	}
+
+	template<typename T>
+	void scaleVector(sf::Vector2<T>& vector, float amt)
+	{
+		vector.x *= amt;
+		vector.y *= amt;
+	}
+
+	template<typename T>
+	void normalizeVector(sf::Vector2<T>& vector)
+	{
+		float magnitude = getVectorLenght<T>(vector);
+		if(magnitude == 0.f) return;
+		scaleVector<T>(vector, 1 / magnitude);
+		//return vector;
+	}
 }

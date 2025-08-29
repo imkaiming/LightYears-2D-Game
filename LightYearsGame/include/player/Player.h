@@ -19,10 +19,12 @@ namespace ly
 		//shared<sf::Texture> mTexture;
 		void handleInput();
 		void consumeInput(float deltaTime);
+
 		bool isMovingUp();
 		bool isMovingLeft();
 		bool isMovingRight();
 		bool isMovingDown();
+
 		sf::Vector2f mMoveInput;
 		float mSpeed;
 	};

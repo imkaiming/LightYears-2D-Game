@@ -20,4 +20,6 @@ namespace ly
 	{
 		return radians * (180.f / M_PI);
 	}
+
+
 }

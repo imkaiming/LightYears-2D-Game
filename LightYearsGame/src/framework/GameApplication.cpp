@@ -16,7 +16,7 @@ namespace ly
 {
 
 	// calling the application constructor because it is not the default one
-	GameApplication::GameApplication(): Application{600, 980, "Light Years", sf::Style::Titlebar | sf::Style::Close},
+	GameApplication::GameApplication(): Application{980, 980, "Light Years", sf::Style::Titlebar | sf::Style::Close},
 		counter{0.f},
 		currentLevel{loadLevel<Level>()}
 	{

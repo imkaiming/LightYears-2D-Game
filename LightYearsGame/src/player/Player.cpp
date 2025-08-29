@@ -1,4 +1,5 @@
 #include "player/Player.h"
+#include "framework/utility.h"
 #include "sfml/System.hpp"
 
 namespace ly
@@ -17,6 +18,7 @@ namespace ly
 		Spaceship::tick(deltaTime);
 		handleInput();
 		consumeInput(deltaTime);
+
 	}
 	void Player::setSpeed(float speed)
 	{
@@ -28,16 +30,20 @@ namespace ly
 	}
 	void Player::handleInput()
 	{
+		sf::Vector2f input;
 		if(isMovingUp())
-			mMoveInput.y = -1.f;
+			input.y = -1.f;
 		if(isMovingDown())
-			mMoveInput.y = 1.f;
+			input.y = 1.f;
 		if(isMovingLeft())
-			mMoveInput.x = -1.f;
+			input.x = -1.f;
 		if(isMovingRight())
-			mMoveInput.x = 1.f;
-		
+			input.x = 1.f;
 
+		mMoveInput.x = input.x;
+		mMoveInput.y = input.y;
+
+		normalizeVector(mMoveInput);
 	}
 
 	void Player::consumeInput(float deltaTime)
