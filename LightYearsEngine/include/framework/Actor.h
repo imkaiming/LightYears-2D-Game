@@ -1,11 +1,10 @@
 #pragma once
 
 #include "framework/Object.h"
-#include "framework/Core.h"
 #include "framework/AssetManager.h"
-#include "framework/Utility.h"
 
-#include <SFML/Graphics.hpp>
+//#include <SFML/Graphics.hpp>
+
 
 namespace ly
 {

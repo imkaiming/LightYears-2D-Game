@@ -31,7 +31,7 @@ namespace ly
 
 		shared<sf::Texture> newTexture{std::make_shared<sf::Texture>()};
 
-		if(!newTexture->loadFromFile(path))
+		if(!newTexture->loadFromFile(mRootDirectory + path))
 		{
 			//std::cerr << "Failed to load texture : " << path << std::endl;
 			throw std::runtime_error("Failed to load texture: " + path);
@@ -40,6 +40,11 @@ namespace ly
 
 		mTextureMap[path] = newTexture;// if its the first time we loaded it
 		return newTexture;
+	}
+
+	void AssetManager::setAssetRootDirectory(const std::string& path)
+	{
+		mRootDirectory = path;
 	}
 
 	std::string AssetManager::extractFileName(const std::string& path)

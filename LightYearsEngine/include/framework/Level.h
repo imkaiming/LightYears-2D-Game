@@ -1,5 +1,5 @@
 #pragma once
-#include "framework/Core.h"
+//#include "framework/Core.h"
 #include "framework/Actor.h"
 #include "framework/Application.h"
 

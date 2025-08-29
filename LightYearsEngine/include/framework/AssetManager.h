@@ -21,6 +21,7 @@ namespace ly
 
 		shared<sf::Texture> loadTexture(const std::string& path);
 		void printAll();
+		void setAssetRootDirectory(const std::string& path);
 	private:
 
 		std::string extractFileName(const std::string& path);
@@ -30,5 +31,6 @@ namespace ly
 		dictionnary<std::string, weak<sf::Texture>> mTextureMap;
 		// using weak pointers so the dictionnary doesnt hold a reference of the texture 
 		// only the living actors hold a reference 
+		std::string mRootDirectory{};
 	};
 }
