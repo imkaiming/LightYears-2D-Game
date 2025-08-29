@@ -36,6 +36,8 @@ namespace ly
 		sf::Vector2f getActorRightDirection() const;
 		void centerPivot();
 
+		sf::Vector2u getWindowSize() const;
+
 	private:
 		Level* mMasterLevel;
 		bool mBeginPlay;

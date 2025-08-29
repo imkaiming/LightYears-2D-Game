@@ -24,6 +24,7 @@ namespace ly
 		weak<ActorType> SpawnActor(const std::string& texturePath);
 
 		void printAll();
+		sf::Vector2u getWindowSize() const;
 
 	private:
 

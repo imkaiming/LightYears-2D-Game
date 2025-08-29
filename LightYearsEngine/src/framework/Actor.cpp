@@ -1,4 +1,5 @@
 #include "framework/Actor.h"
+#include "framework/Level.h"
 #include "framework/Core.h"
 #include "framework/Utility.h"
 
@@ -120,5 +121,9 @@ namespace ly
 		mSprite.setOrigin(mSprite.getLocalBounds().getCenter());
 	}
 
+	sf::Vector2u Actor::getWindowSize() const
+	{
+		return mMasterLevel->getWindowSize();
+	}
 
 }

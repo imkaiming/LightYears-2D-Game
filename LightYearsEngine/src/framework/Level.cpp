@@ -143,6 +143,10 @@ namespace ly
 		//	return false;
 		//}
 	}
+	sf::Vector2u Level::getWindowSize() const
+	{
+		return mMasterApp->getWindowSize();
+	}
 
 	bool Level::isTexturePathValid(const std::string& texturePath) const
 	{

@@ -20,6 +20,8 @@ namespace ly
 		template<typename LevelType>
 		weak<LevelType> loadLevel(); // load what to run
 
+		sf::Vector2u getWindowSize() const;
+
 	private:
 		void tickInternal(float deltaTime);
 		void renderInternal();

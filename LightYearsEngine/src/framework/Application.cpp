@@ -55,6 +55,11 @@ namespace ly
 
 	}
 
+	sf::Vector2u Application::getWindowSize() const
+	{
+		return mWindow.getSize();
+	}
+
 	// this is the opportunity to re-implement and the child class is 
 	// in charge if whats happening  the tick function
 	void Application::tickInternal(float deltaTime)

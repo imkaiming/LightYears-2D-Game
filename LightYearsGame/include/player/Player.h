@@ -19,6 +19,7 @@ namespace ly
 		//shared<sf::Texture> mTexture;
 		void handleInput();
 		void consumeInput(float deltaTime);
+		void clampInputOnEdge();
 
 		bool isMovingUp();
 		bool isMovingLeft();

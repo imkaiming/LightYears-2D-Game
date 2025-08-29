@@ -43,6 +43,7 @@ namespace ly
 		mMoveInput.x = input.x;
 		mMoveInput.y = input.y;
 
+		clampInputOnEdge();
 		normalizeVector(mMoveInput);
 	}
 
@@ -51,6 +52,20 @@ namespace ly
 		setVelocity(mMoveInput * mSpeed);
 		mMoveInput.x = mMoveInput.y = 0.f;
 	}
+
+	void Player::clampInputOnEdge()
+	{
+		sf::Vector2f location = getActorLocation();
+		if(location.x < 0.f && isMovingLeft())
+			mMoveInput.x = 0.f;
+		if(location.x > getWindowSize().x && isMovingRight())
+			mMoveInput.x = 0.f;
+		if(location.y < 0 && isMovingUp())
+			mMoveInput.y = 0.f;
+		if(location.y > getWindowSize().y && isMovingDown())
+			mMoveInput.y = 0.f;
+	}
+
 	bool Player::isMovingUp()
 	{
 		if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up))
