@@ -2,15 +2,22 @@
 
 set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/GameApplication.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/player/Player.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/spaceship/Spaceship.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/player/Player.cpp)
+	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/Bullet.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/Weapon.cpp
+)
 
 set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/GameApplication.h
-	${CMAKE_CURRENT_SOURCE_DIR}/include/spaceship/Spaceship.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/interface/IMovable.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/interface/IShootable.h
-	${CMAKE_CURRENT_SOURCE_DIR}/include/player/Player.h)	
+	${CMAKE_CURRENT_SOURCE_DIR}/include/interface/IWeaponHandler.h
+	${CMAKE_CURRENT_SOURCE_DIR}/include/player/Player.h	
+	${CMAKE_CURRENT_SOURCE_DIR}/include/spaceship/Spaceship.h
+	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/Bullet.h
+	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/Weapon.h 
+)
 
 
 add_executable (${LIGHT_YEARS_GAME_TARGET_NAME} 

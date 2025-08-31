@@ -43,14 +43,14 @@ namespace ly
 		//LOG("actor begin play");/
 	}
 
-	void Actor::tickInternal(float deltaTime)
-	{
-		if(IsPendingDestroy()) return;
-		tick(deltaTime);
-	}
+	//void Actor::tickInternal(float deltaTime)
+	//{
+	//	tick(deltaTime);
+	//}
 
 	void Actor::tick(float deltaTime)
 	{
+		if(IsPendingDestroy()) return;
 		//LOG("actor tick");
 	}
 

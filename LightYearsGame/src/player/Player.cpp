@@ -1,54 +1,30 @@
 #include "player/Player.h"
 #include "framework/utility.h"
-#include "sfml/System.hpp"
+//#include "sfml/System.hpp"
+#include "weapon/Weapon.h"
 
 namespace ly
 {
-	//Player::Player(Level* currentLevel, const std::string& rootDirectory):
-	//	Spaceship{currentLevel, AssetManager::getInstance().loadTexture("")}
-	//{
-	//}
 	Player::Player(Level* currentLevel, shared<sf::Texture> mTexture):
 		Spaceship{currentLevel, mTexture},
-		mMoveInput{}
+		mMoveInput{}, mWeapon{new Weapon{this}}
 	{
 	}
+
 	void Player::tick(float deltaTime)
 	{
 		Spaceship::tick(deltaTime);
 		handleInput();
 		move();
 		resetInputValue();
+		//LOG("%d", mWeapon->isCoolingDown());
 
 	}
-
-	// IMOVABLE //
 
 	void Player::move()
 	{
 		setVelocity(mMoveInput * mSpeed);
 	}
-
-	void Player::setSpeed(float speed)
-	{
-		mSpeed = speed;
-	}
-
-	float Player::getSpeed() const
-	{
-		return mSpeed;
-	}
-
-	void Player::setVelocity(const sf::Vector2f velocity)
-	{
-		mVelocity = velocity;
-	}
-
-	sf::Vector2f Player::getVelocity() const
-	{
-		return mVelocity;
-	}
-
 
 	// HANDLE PLAYER INPUTS //
 
@@ -63,6 +39,8 @@ namespace ly
 			input.x = -1.f;
 		if(isPressingInputKeyRight())
 			input.x = 1.f;
+		if(isPressingInputKeyFire())
+			fireWeapon();
 
 		mMoveInput.x = input.x;
 		mMoveInput.y = input.y;
@@ -90,17 +68,22 @@ namespace ly
 			mMoveInput.y = 0.f;
 	}
 
-	// IShootable
+	// IWEAPONHANDLER //
 
-	void Player::shoot() {}
-
-	bool Player::canShoot() const {
-		return mCanShoot;
+	void Player::fireWeapon()
+	{
+		if(mWeapon)
+			mWeapon->shoot();
 	}
 
-	void Player::setFireRate(float fireRate)
+	Weapon* Player::getWeapon() const
 	{
-		mFireRate = fireRate;
+		return mWeapon.get();
+	}
+
+	void Player::equipWeapon(unique<Weapon> weapon)
+	{
+		mWeapon = std::move(weapon);
 	}
 
 	// Utility
@@ -131,5 +114,13 @@ namespace ly
 		if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down))
 			return true;
 		return false;
+	}
+
+	bool Player::isPressingInputKeyFire()
+	{
+		if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E))
+			return true;
+		return false;
+
 	}
 }

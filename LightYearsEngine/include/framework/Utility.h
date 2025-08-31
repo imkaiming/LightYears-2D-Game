@@ -1,7 +1,8 @@
 #pragma once
 
-#include <math.h>
-#include <SFML/Graphics.hpp>
+#include <cmath>
+//#include <math.h>
+#include <SFML/Graphics/Vertex.hpp>
 
 #define M_PI 3.14159265358979323846
 

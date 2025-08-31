@@ -10,7 +10,6 @@ namespace ly
 		return instance;
 	}
 
-
 	shared<sf::Texture> AssetManager::loadTexture(const std::string& path)
 	{
 		//LOG("path: %s", paths);

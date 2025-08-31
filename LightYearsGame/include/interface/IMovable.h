@@ -1,5 +1,6 @@
 #pragma once
-#include <SFML/Graphics.hpp>
+//#include <SFML/Graphics.hpp>
+#include <SFML/Graphics/Vertex.hpp>
 namespace ly
 {
 	class IMovable

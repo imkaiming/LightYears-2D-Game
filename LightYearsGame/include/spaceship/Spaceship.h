@@ -1,16 +1,17 @@
 #pragma once
 #include "framework/Actor.h"
-#include "framework/Core.h"
+//#include "framework/Core.h"
 #include "interface/IMovable.h"
-#include "interface/IShootable.h"
 
+/* Spaceship class is responsible of the moving part of the actor */
 namespace ly
 {
-	class Spaceship: public Actor, public IMovable, public IShootable
+	class Spaceship: public Actor, public IMovable
 	{
 	public:
 		Spaceship(Level* mMasterLevel, shared<sf::Texture> texture);
-		virtual void tick(float deltaTime) override;
+		void tick(float deltaTime) override;
+		//virtual void shoot() = 0;
 
 		// IMOVABLE
 		void move() override;
@@ -19,16 +20,13 @@ namespace ly
 		void setVelocity(const sf::Vector2f velocity) override;
 		sf::Vector2f getVelocity() const override;
 
-		// ISHOOTABLE
-		void shoot();
-		bool canShoot() const;
-		void setFireRate(float fireRate);
-		float getFireRate() const;
+		//void attack();
 
 	protected:
 
-		bool mCanShoot;
 		sf::Vector2f mVelocity;
-		float mSpeed, mFireRate;
+		float mSpeed;
+
+	private:
 	};
 }

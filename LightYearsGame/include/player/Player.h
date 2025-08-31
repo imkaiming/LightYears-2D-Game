@@ -1,28 +1,30 @@
 #pragma once
-
 #include "spaceship/Spaceship.h"
+#include "interface/IWeaponHandler.h"
 
 namespace ly
 {
-	class Player: public Spaceship
+	class Weapon;
+	class IShootable;
+	class Player: public Spaceship, public IWeaponHandler
 	{
 	public:
-		//Player(Level* currentLevel, const std::string& rootDirectory);
 		Player(Level* currentLevel, shared<sf::Texture> mTexture);
+		~Player() = default;
 
-		virtual void tick(float deltaTime) override;
+		void tick(float deltaTime) override;
 
-		//// IMOVABLE
+		// IWeaponHandler
+		void fireWeapon() override;
+		void equipWeapon(unique<Weapon> weapon) override;
+		Weapon* getWeapon() const override;
+
+		// IMOVABLE
 		void move() override;
-		void setSpeed(float speed) override;
-		float getSpeed() const override;
-		void setVelocity(const sf::Vector2f velocity) override;
-		sf::Vector2f getVelocity() const override;
-
-		//// ISHOOTABLE
-		void shoot() override;
-		bool canShoot() const override;
-		void setFireRate(float fireRate)override;
+		//void setSpeed(float speed) override;
+		//float getSpeed() const override;
+		//void setVelocity(const sf::Vector2f velocity) override;
+		//sf::Vector2f getVelocity() const override;
 
 
 	private:
@@ -36,8 +38,11 @@ namespace ly
 		bool isPressingInputKeyLeft();
 		bool isPressingInputKeyRight();
 		bool isPressingInputKeyDown();
+		bool isPressingInputKeyFire();
+
 
 		sf::Vector2f mMoveInput;
+		unique<Weapon> mWeapon;
 
 	};
 }

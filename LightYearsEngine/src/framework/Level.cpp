@@ -1,4 +1,6 @@
 #include "framework/Level.h"
+#include "framework/Actor.h"
+#include "framework/Application.h"
 
 
 namespace ly
@@ -61,7 +63,7 @@ namespace ly
 				mActors.pop_back();
 			} else
 			{
-				actor->tickInternal(deltaTime);
+				actor->tick(deltaTime);
 				++i;
 			}
 		}

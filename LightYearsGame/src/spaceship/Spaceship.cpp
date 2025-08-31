@@ -5,7 +5,7 @@ namespace ly
 {
 	Spaceship::Spaceship(Level* mMasterLevel, shared<sf::Texture> texture)
 		: Actor{mMasterLevel, texture},
-		mVelocity{}, mSpeed{20.f}, mFireRate{1.f}, mCanShoot{true}
+		mVelocity{}, mSpeed{20.f}
 	{
 
 	}
@@ -21,6 +21,7 @@ namespace ly
 	void Spaceship::move()
 	{
 		// @TODO
+		// need updateIA, getActorLocation() et calculer le vecteur
 	}
 
 	void Spaceship::setVelocity(const sf::Vector2f velocity)
@@ -43,25 +44,4 @@ namespace ly
 		return mSpeed;
 	}
 
-	// ISHOOTABLE
-
-	void Spaceship::shoot()
-	{
-		//@TODO
-	}
-
-	bool Spaceship::canShoot() const
-	{
-		return mCanShoot;
-	}
-
-	void Spaceship::setFireRate(float fireRate)
-	{
-		mFireRate = fireRate;
-	}
-
-	float Spaceship::getFireRate() const
-	{
-		return mFireRate;
-	}
 }

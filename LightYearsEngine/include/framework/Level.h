@@ -1,9 +1,8 @@
 #pragma once
-//#include "framework/Core.h"
-#include "framework/Actor.h"
-#include "framework/Application.h"
+#include "framework/Core.h"
 
-#include <SFML/Graphics.hpp>
+#include <SFML/Graphics/Vertex.hpp>
+#include <SFML/Graphics/RenderWindow.hpp>
 
 namespace ly
 {// eviter les dependances circulaires. Compilation plus rapide

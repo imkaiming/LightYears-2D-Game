@@ -23,7 +23,7 @@ namespace ly
 		void beginPlayInternal();
 		virtual void beginPlay();
 
-		void tickInternal(float deltaTime);
+		//void tickInternal(float deltaTime);
 		virtual void tick(float deltaTime);
 
 		void setActorLocation(const sf::Vector2f& location);
