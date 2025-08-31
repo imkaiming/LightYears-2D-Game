@@ -12,21 +12,32 @@ namespace ly
 
 		virtual void tick(float deltaTime) override;
 
-		void setSpeed(float speed);
-		float getSpeed();
+		//// IMOVABLE
+		void move() override;
+		void setSpeed(float speed) override;
+		float getSpeed() const override;
+		void setVelocity(const sf::Vector2f velocity) override;
+		sf::Vector2f getVelocity() const override;
+
+		//// ISHOOTABLE
+		void shoot() override;
+		bool canShoot() const override;
+		void setFireRate(float fireRate)override;
+
 
 	private:
-		//shared<sf::Texture> mTexture;
+		// HANDLE PLAYER INPUTS
 		void handleInput();
-		void consumeInput(float deltaTime);
+		void resetInputValue();
 		void clampInputOnEdge();
 
-		bool isMovingUp();
-		bool isMovingLeft();
-		bool isMovingRight();
-		bool isMovingDown();
+		// Utilities
+		bool isPressingInputKeyUp();
+		bool isPressingInputKeyLeft();
+		bool isPressingInputKeyRight();
+		bool isPressingInputKeyDown();
 
 		sf::Vector2f mMoveInput;
-		float mSpeed;
+
 	};
 }

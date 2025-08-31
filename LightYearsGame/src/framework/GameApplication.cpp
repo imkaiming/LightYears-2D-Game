@@ -1,7 +1,7 @@
 #include "framework/GameApplication.h"
-#include <framework/Level.h>
-#include <framework/Core.h>
-#include <player/Player.h>
+#include "framework/Level.h"
+#include "framework/Core.h"
+#include "player/Player.h"
 #include "config.h"
 
 // implementation of the entry point method

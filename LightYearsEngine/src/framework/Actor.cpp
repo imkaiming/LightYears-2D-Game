@@ -14,8 +14,6 @@ namespace ly
 		setTexture(mTexture);
 	}
 
-
-
 	Actor::Actor(Actor&& other) noexcept
 		:mBeginPlay{other.mBeginPlay},
 		mMasterLevel{other.mMasterLevel},
@@ -27,10 +25,8 @@ namespace ly
 
 	Actor::~Actor()
 	{
-		//LOG("actor destroyed");
 		mMasterLevel = nullptr;
 	}
-
 
 	void Actor::beginPlayInternal()
 	{
@@ -55,7 +51,6 @@ namespace ly
 
 	void Actor::tick(float deltaTime)
 	{
-
 		//LOG("actor tick");
 	}
 
@@ -96,7 +91,7 @@ namespace ly
 		setActorRotation(getActorRotation() + offset);
 	}
 
-	sf::Vector2f Actor::getActorLocation()const 
+	sf::Vector2f Actor::getActorLocation()const
 	{
 		return mSprite.getPosition();
 	}

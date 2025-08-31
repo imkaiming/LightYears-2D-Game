@@ -10,34 +10,58 @@ namespace ly
 	//}
 	Player::Player(Level* currentLevel, shared<sf::Texture> mTexture):
 		Spaceship{currentLevel, mTexture},
-		mMoveInput{}, mSpeed{20.f}
+		mMoveInput{}
 	{
 	}
 	void Player::tick(float deltaTime)
 	{
 		Spaceship::tick(deltaTime);
 		handleInput();
-		consumeInput(deltaTime);
+		move();
+		resetInputValue();
 
 	}
+
+	// IMOVABLE //
+
+	void Player::move()
+	{
+		setVelocity(mMoveInput * mSpeed);
+	}
+
 	void Player::setSpeed(float speed)
 	{
 		mSpeed = speed;
 	}
-	float Player::getSpeed()
+
+	float Player::getSpeed() const
 	{
 		return mSpeed;
 	}
+
+	void Player::setVelocity(const sf::Vector2f velocity)
+	{
+		mVelocity = velocity;
+	}
+
+	sf::Vector2f Player::getVelocity() const
+	{
+		return mVelocity;
+	}
+
+
+	// HANDLE PLAYER INPUTS //
+
 	void Player::handleInput()
 	{
 		sf::Vector2f input;
-		if(isMovingUp())
+		if(isPressingInputKeyUp())
 			input.y = -1.f;
-		if(isMovingDown())
+		if(isPressingInputKeyDown())
 			input.y = 1.f;
-		if(isMovingLeft())
+		if(isPressingInputKeyLeft())
 			input.x = -1.f;
-		if(isMovingRight())
+		if(isPressingInputKeyRight())
 			input.x = 1.f;
 
 		mMoveInput.x = input.x;
@@ -47,44 +71,62 @@ namespace ly
 		normalizeVector(mMoveInput);
 	}
 
-	void Player::consumeInput(float deltaTime)
+	void Player::resetInputValue()
 	{
-		setVelocity(mMoveInput * mSpeed);
 		mMoveInput.x = mMoveInput.y = 0.f;
 	}
 
 	void Player::clampInputOnEdge()
 	{
 		sf::Vector2f location = getActorLocation();
-		if(location.x < 0.f && isMovingLeft())
+
+		if(location.x < 0.f && isPressingInputKeyLeft())
 			mMoveInput.x = 0.f;
-		if(location.x > getWindowSize().x && isMovingRight())
+		if(location.x > getWindowSize().x && isPressingInputKeyRight())
 			mMoveInput.x = 0.f;
-		if(location.y < 0 && isMovingUp())
+		if(location.y < 0 && isPressingInputKeyUp())
 			mMoveInput.y = 0.f;
-		if(location.y > getWindowSize().y && isMovingDown())
+		if(location.y > getWindowSize().y && isPressingInputKeyDown())
 			mMoveInput.y = 0.f;
 	}
 
-	bool Player::isMovingUp()
+	// IShootable
+
+	void Player::shoot() {}
+
+	bool Player::canShoot() const {
+		return mCanShoot;
+	}
+
+	void Player::setFireRate(float fireRate)
+	{
+		mFireRate = fireRate;
+	}
+
+	// Utility
+
+	bool Player::isPressingInputKeyUp()
 	{
 		if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up))
 			return true;
 		return false;
 	}
-	bool Player::isMovingLeft()
+
+	bool Player::isPressingInputKeyLeft()
 	{
 		if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
 			return true;
 		return false;
 	}
-	bool Player::isMovingRight()
+
+	bool Player::isPressingInputKeyRight()
 	{
 		if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
 			return true;
 		return false;
 	}
-	bool Player::isMovingDown()
+
+	bool Player::isPressingInputKeyDown()
 	{
 		if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down))
 			return true;

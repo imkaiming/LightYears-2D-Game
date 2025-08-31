@@ -1,7 +1,5 @@
 #pragma once
-#include <framework/Application.h>
-
-
+#include "framework/Application.h"
 
 // forward declaration
 ly::Application* GetApplication();

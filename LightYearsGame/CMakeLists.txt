@@ -8,6 +8,8 @@ set(SOURCES
 set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/GameApplication.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/spaceship/Spaceship.h
+	${CMAKE_CURRENT_SOURCE_DIR}/include/interface/IMovable.h
+	${CMAKE_CURRENT_SOURCE_DIR}/include/interface/IShootable.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/player/Player.h)	
 
 
