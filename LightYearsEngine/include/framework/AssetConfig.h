@@ -4,6 +4,10 @@
 
 #include <string>
 #include <unordered_map>
+#include <stdexcept>
+#include <nlohmann/json.hpp>
+
+using json = nlohmann::json;
 
 /**
 * AssetConfig is responsible to look up the resources in the JSON file
@@ -23,8 +27,10 @@ namespace ly
 		AssetConfig(AssetConfig&&) = delete; // move constructor
 		AssetConfig& operator=(AssetConfig&&) = delete; // move by assignation
 
-		void loadResourceFromFile(const std::string& jsonPath);
-		const std::string& getResource(const std::string& resource) const;
+		void loadFromFile(const std::string& jsonPath);
+		const std::string& getResource(const std::string& key) const;
+
+		void printAll() const;
 
 	private:
 
@@ -33,8 +39,7 @@ namespace ly
 
 		static AssetConfig* instance;
 
-		std::string parseJsonString(const std::string& json, const std::string& key) const;
-		void parseSection(const std::string& json, const std::string& section);
+		void loadSection(const json& jsonObj, const std::string& section);
 
 		dictionnary<std::string, std::string> mResourcePaths{};
 

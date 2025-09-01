@@ -38,7 +38,19 @@ FetchContent_Declare(
 	GIT_SHALLOW FALSE								# repos can link to other repos : deep copy
 )
 
-FetchContent_MakeAvailable(${SFML_LIB_NAME})
+
+set(JSON_LIB_NAME nlohmann_json)
+set(JSON_BuildTests OFF CACHE INTERNAL "")
+set(JSON_Install OFF CACHE INTERNAL "")
+
+FetchContent_Declare(
+	${JSON_LIB_NAME}
+	GIT_REPOSITORY https://github.com/nlohmann/json
+	GIT_TAGE 3.11.3
+	GIT_SHALLOW TRUE
+)
+
+FetchContent_MakeAvailable(${SFML_LIB_NAME} ${JSON_LIB_NAME})
 
 # create a custom variable.
 set(LIGHT_YEARS_ENGINE_TARGET_NAME LightYearsEngine)

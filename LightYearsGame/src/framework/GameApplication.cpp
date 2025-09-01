@@ -20,7 +20,8 @@ namespace ly
 		counter{0.f},
 		currentLevel{loadLevel<Level>()}
 	{
-		AssetConfig::getInstance().loadResourceFromFile("assets.json");
+		AssetConfig::getInstance().loadFromFile("assets.json");
+		AssetConfig::getInstance().printAll();
 		AssetCache::getInstance().setAssetRootDirectory(GetResourceDir());
 
 		player = currentLevel.lock()->spawnActor<Player>("SpaceShooterRedux/PNG/playerShip1_blue.png");

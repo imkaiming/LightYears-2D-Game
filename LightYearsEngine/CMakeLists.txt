@@ -34,14 +34,16 @@ add_library (${LIGHT_YEARS_ENGINE_TARGET_NAME} STATIC
 target_include_directories(${LIGHT_YEARS_ENGINE_TARGET_NAME} 
 		PUBLIC
 		${CMAKE_CURRENT_SOURCE_DIR}/include
-)
+)	
 
 # specify the libraries to the linker 
 target_link_libraries(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC sfml-graphics)
 target_link_libraries(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC sfml-system)
 target_link_libraries(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC sfml-window)
 target_link_libraries(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC sfml-audio)
+target_link_libraries(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC nlohmann_json)
 
+## copying the SFML in 
 if(SFML_VERSION VERSION_LESS 3.0.0)
 	function(CopyLibToTarget LIB_NAME TARGET_NAME)
 		add_custom_command(

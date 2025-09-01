@@ -1,15 +1,8 @@
 #include "framework/AssetConfig.h"
 
-//#include <stdexcept>
-//#include <fstream>
-//#include <variant>
-//#include <sstream>
-//#include <algorithm>
+#include <fstream>
+#include <iostream> 
 
-#include <algorithm> // for std::find
-#include <fstream> // for std::ifstream
-#include <cassert> // for assert()
-#include <cctype> // for isdigit()
 
 namespace ly
 {
@@ -24,7 +17,7 @@ namespace ly
 		return instance;
 	}
 
-	void AssetConfig::loadResourceFromFile(const std::string& jsonPath)
+	void AssetConfig::loadFromFile(const std::string& jsonPath)
 	{
 		std::ifstream file(jsonPath);
 		if(!file.is_open())
@@ -32,57 +25,70 @@ namespace ly
 			throw std::runtime_error("Cannot open asset config file: " + jsonPath);
 		}
 
-		// Lire tout le fichier
-		std::string json((std::istreambuf_iterator<char>(file)),
-						 std::istreambuf_iterator<char>());
+		json j;
+		try
+		{
+			file >> j;
+		} catch(const json::parse_error& e)
+		{
+			throw std::runtime_error("JSON parse error : " + std::string(e.what()));
+		}
 
 		// Parser les sections
-		parseSection(json, "textures");
-		parseSection(json, "sounds");
-		parseSection(json, "fonts");
+		loadSection(j, "textures");
+		loadSection(j, "sounds");
+		loadSection(j, "fonts");
 
+		PRINT("Loaded " << mResourcePaths.size() << " resources from " << jsonPath << "\n");
 	}
 
-
-
-	std::string ly::AssetConfig::parseJsonString(const std::string& json, const std::string& key) const
+	void ly::AssetConfig::loadSection(const json& jsonObj, const std::string& section)
 	{
-		return std::string();
-	}
-	void ly::AssetConfig::parseSection(const std::string& json, const std::string& section)
-	{
-		std::string sectionStart = "\"" + section + "\""; // start between "..."
-		size_t sectionPos = json.find(sectionStart);
-		assert(sectionPos == std::string::npos && "sectionPos is not in the JSON file.");
-
-		// where the section start
-		size_t braceStart = json.find("{", sectionPos);
-		assert(braceStart == std::string::npos && "section doesnt start in the JSON file");
-
-		int braceCount = 1;
-		size_t pos = braceStart + 1;
-
-		// the end of the json object
-		while(pos < json.length() && braceCount > 0)
+		if(!jsonObj.contains(section))
 		{
-			if(json[pos] == '{') braceCount++;
-			else if(json[pos] == '}') braceCount--;
-			pos++;
+			throw std::runtime_error("Warning: Section '" + section + "' not found in json");
+			return;
+		} else if(!jsonObj[section].is_object())
+		{
+			throw std::runtime_error("Warning: Section '" + section + "' is not an object");
+			return;
+		}
+
+		for(auto& [key, value] : jsonObj[section].items())
+		{
+			if(value.is_string())
+			{
+				mResourcePaths[key] = value.get<std::string>();
+			} else
+			{
+				throw std::runtime_error("Warning: value for key '" + key + "' is not a string");
+			}
 		}
 
 	}
-	const std::string& AssetConfig::getResource(const std::string& resource) const
+
+	const std::string& AssetConfig::getResource(const std::string& key) const
 	{
 		//const std::string found = texturePaths.at(resource);
 		//if(found != "")
 		//	return found.c_str();
 		//else
 		//	throw std::runtime_error("cannot find resource : " + resource);
-		const auto it = mResourcePaths.find(resource);
+		const auto it = mResourcePaths.find(key);
 		if(it == mResourcePaths.end())
-			throw std::runtime_error("cannot find resource : " + resource);
+			throw std::runtime_error("cannot find resource : " + key);
 
 		return it->second;
+	}
+
+	void AssetConfig::printAll() const
+	{
+		LOG("========= printAll mResourcePaths =========\n");
+		for(auto key : mResourcePaths)
+		{
+			PRINT(key.first << "\t\t : " << key.second);
+		}
+		LOG("===========================================\n\n");
 	}
 
 }
