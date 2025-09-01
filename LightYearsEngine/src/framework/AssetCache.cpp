@@ -1,16 +1,17 @@
-#include "framework/AssetManager.h"
+#include "framework/AssetCache.h"
 
+#include <stdexcept>
 
 namespace ly
 {
-	AssetManager& AssetManager::getInstance()
+	AssetCache& AssetCache::getInstance()
 	{
 		//LOG("getInstance() called");
-		static AssetManager instance; // initialized only once with static keyword
+		static AssetCache instance; // initialized only once with static keyword
 		return instance;
 	}
 
-	shared<sf::Texture> AssetManager::loadTexture(const std::string& path)
+	shared<sf::Texture> AssetCache::loadTexture(const std::string& path)
 	{
 		//LOG("path: %s", paths);
 
@@ -41,12 +42,12 @@ namespace ly
 		return newTexture;
 	}
 
-	void AssetManager::setAssetRootDirectory(const std::string& path)
+	void AssetCache::setAssetRootDirectory(const std::string& path)
 	{
 		mRootDirectory = path;
 	}
 
-	std::string AssetManager::extractFileName(const std::string& path)
+	std::string AssetCache::extractFileName(const std::string& path)
 	{
 		size_t pos = path.find_last_of("/");
 		 if (pos != std::string::npos) 
@@ -54,7 +55,7 @@ namespace ly
 		return path;
 	}
 
-	void AssetManager::printAll()
+	void AssetCache::printAll()
 	{
 		PRINT("=========Loaded textures=========");
 		for(const auto& elem : mTextureMap)

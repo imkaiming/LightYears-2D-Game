@@ -18,9 +18,9 @@ namespace ly
 		void tickInternal(float deltaTime);
 		void beginPlayInternal();
 		void render(sf::RenderWindow& window);
-
-		template<typename ActorType>
-		weak<ActorType> SpawnActor(const std::string& texturePath);
+		
+		template<typename ActorType, typename... Args>
+		weak<ActorType> spawnActor(const std::string& texturePath, Args&&... args);
 
 		void printAll();
 		sf::Vector2u getWindowSize() const;

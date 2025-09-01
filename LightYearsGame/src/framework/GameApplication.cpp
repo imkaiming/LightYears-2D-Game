@@ -20,10 +20,10 @@ namespace ly
 		counter{0.f},
 		currentLevel{loadLevel<Level>()}
 	{
+		AssetConfig::getInstance().loadResourceFromFile("assets.json");
+		AssetCache::getInstance().setAssetRootDirectory(GetResourceDir());
 
-		AssetManager::getInstance().setAssetRootDirectory(GetResourceDir());
-
-		player = currentLevel.lock()->SpawnActor<Player>("SpaceShooterRedux/PNG/playerShip1_blue.png");
+		player = currentLevel.lock()->spawnActor<Player>("SpaceShooterRedux/PNG/playerShip1_blue.png");
 		player.lock()->setActorLocation(sf::Vector2f(getWindowSize().x / 2, getWindowSize().y / 2));
 		player.lock()->setActorRotation(sf::degrees(0.f));
 		//player.lock()->setVelocity(sf::Vector2f(0, -2.f));

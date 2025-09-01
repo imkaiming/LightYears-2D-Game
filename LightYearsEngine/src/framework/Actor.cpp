@@ -5,8 +5,8 @@
 
 namespace ly
 {
-	Actor::Actor(Level* mMasterLevel, shared<sf::Texture> texture):
-		mMasterLevel{mMasterLevel},
+	Actor::Actor(Level* level, shared<sf::Texture> texture):
+		mLevel{level},
 		mBeginPlay{false},
 		mTexture{texture},
 		mSprite{*texture}
@@ -16,16 +16,16 @@ namespace ly
 
 	Actor::Actor(Actor&& other) noexcept
 		:mBeginPlay{other.mBeginPlay},
-		mMasterLevel{other.mMasterLevel},
+		mLevel{other.mLevel},
 		mTexture{std::move(other.mTexture)},
 		mSprite{std::move(other.mSprite)}
 	{
-		other.mMasterLevel = nullptr;
+		other.mLevel = nullptr;
 	}
 
 	Actor::~Actor()
 	{
-		mMasterLevel = nullptr;
+		mLevel = nullptr;
 	}
 
 	void Actor::beginPlayInternal()
@@ -118,7 +118,12 @@ namespace ly
 
 	sf::Vector2u Actor::getWindowSize() const
 	{
-		return mMasterLevel->getWindowSize();
+		return mLevel->getWindowSize();
+	}
+
+	Level* Actor::getLevel() const
+	{
+		return mLevel;
 	}
 
 }

@@ -1,7 +1,8 @@
 #pragma once
 
 #include "framework/Object.h"
-#include "framework/AssetManager.h"
+#include "framework/AssetCache.h"
+#include "framework/AssetConfig.h"
 
 //#include <SFML/Graphics.hpp>
 
@@ -13,7 +14,7 @@ namespace ly
 	{
 	public:
 		//Actor(Level* mMasterLevel, const std::string& texturePath); // ="");
-		Actor(Level* mMasterLevel, shared<sf::Texture> texture);
+		Actor(Level* level, shared<sf::Texture> texture);
 		Actor(Actor&& other) noexcept;
 		~Actor();
 
@@ -37,9 +38,10 @@ namespace ly
 		void centerPivot();
 
 		sf::Vector2u getWindowSize() const;
+		Level* getLevel() const;
 
 	private:
-		Level* mMasterLevel;
+		Level* mLevel;
 		bool mBeginPlay;
 		
 		//std::string texturePath;

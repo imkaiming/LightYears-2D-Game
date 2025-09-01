@@ -1,6 +1,7 @@
 #include "weapon/Weapon.h"
+#include "weapon/Bullet.h"
 #include "framework/Core.h"
-//#include "framework/Actor.h"
+#include "framework/Level.h"
 #include <SFML/System/Time.hpp>
 
 namespace ly
@@ -22,6 +23,8 @@ namespace ly
 			LOG("shoot!");
 			// shoot implementation
 			mCoolDownClock.restart();
+			weak<Bullet> newBullet = mOwner->getLevel()->spawnActor<Bullet>("", this, 1.f, mDamage); 
+			
 		}
 	}
 

@@ -3,23 +3,25 @@
 
 namespace ly
 {
-	template<typename ActorType>
-	weak<ActorType> Level::SpawnActor(const std::string& texturePath)
+	template<typename ActorType, typename... Args>
+	weak<ActorType> Level::spawnActor(const std::string& texturePath, Args&&... args)
 	{
 		static_assert(std::is_base_of_v<Actor, ActorType>,
 					  "ActorType must inherit from Actor"); // is ActorType derived by the Actor class (is the child of)
 
-		//LOG("spawn actor from level");
-		shared<sf::Texture> texture = AssetManager::getInstance().loadTexture(texturePath);
+		shared<sf::Texture> texture = AssetCache::getInstance().loadTexture(texturePath);
 		if(texture)
 		{
 
-			shared<ActorType> newActor = std::make_shared<ActorType>(this, std::move(texture));
+			shared<ActorType> newActor = std::make_shared<ActorType>(this, std::move(texture), args...);
 			mPendingActors.emplace_back(newActor);
-			AssetManager::getInstance().printAll();
+			AssetCache::getInstance().printAll();
 			return newActor;
 		}
 		throw std::runtime_error("texture path returns nullptr");
 		//return weak<ActorType> empty{};
 	}
 }
+
+//new Actor { new ActorType {this} }; calling class initializer
+//new Actor { new ActorType (this) }; calling class constructor with one parameter

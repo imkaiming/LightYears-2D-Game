@@ -19,7 +19,6 @@ set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/Weapon.h 
 )
 
-
 add_executable (${LIGHT_YEARS_GAME_TARGET_NAME} 
 				${SOURCES}
 				${HEADERS})
@@ -49,6 +48,8 @@ if(SFML_VERSION VERSION_LESS 3.0.0)
 CopyLibDirectoryToTarget(${LIGHT_YEARS_ENGINE_TARGET_NAME} ${LIGHT_YEARS_GAME_TARGET_NAME})
 endif()
 
+
+## copy the assets folder into the build  ##
 set(RESOURCE_FOLDER_NAME "assets")
 set(RESOURCE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/${RESOURCE_FOLDER_NAME}")
 
@@ -61,8 +62,22 @@ add_custom_command(
 	$<TARGET_FILE_DIR:${LIGHT_YEARS_GAME_TARGET_NAME}>/${RESOURCE_FOLDER_NAME}
 )
 
+## add the config file to configure the path directory depending on the build mode
 configure_file(
 	"config.h.in"
 	"${CMAKE_CURRENT_SOURCE_DIR}/include/config.h"
 	ESCAPE_QUOTES
+)
+
+## copy the json file into the build folder 
+set(JSON_FILE_NAME "assets.json")
+
+add_custom_command(
+	TARGET ${LIGHT_YEARS_GAME_TARGET_NAME}
+	POST_BUILD
+	COMMAND 	
+	${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/${JSON_FILE_NAME}" 
+	"$<TARGET_FILE_DIR:${LIGHT_YEARS_GAME_TARGET_NAME}>/${JSON_FILE_NAME}" 
+    COMMENT "Copying ${ASSET_JSON_FILE_NAME} to build directory"
+
 )

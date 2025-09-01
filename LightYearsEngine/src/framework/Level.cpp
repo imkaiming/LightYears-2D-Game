@@ -165,7 +165,7 @@ namespace ly
 
 	void Level::printAll()
 	{
-		AssetManager::getInstance().printAll();
+		AssetCache::getInstance().printAll();
 	}
 
 }

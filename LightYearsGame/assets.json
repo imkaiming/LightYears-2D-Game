@@ -1,0 +1,18 @@
+{
+  "textures": {
+    "player": "textures/ships/player_ship.png",
+    "bullet": "textures/weapons/laser_bullet.png",
+    "enemy_ship": "textures/enemies/basic_fighter.png",
+    "background": "textures/backgrounds/space_nebula.png",
+    "explosion": "textures/effects/explosion_01.png"
+  },
+  "sounds": {
+    "laser_shot": "sounds/weapons/laser_fire.wav",
+    "explosion": "sounds/effects/ship_explosion.wav",
+    "engine": "sounds/ships/engine_hum.wav"
+  },
+  "fonts": {
+    "title_font": "fonts/orbitron_bold.ttf",
+    "ui_font": "fonts/orbitron_regular.ttf"
+  }
+}
