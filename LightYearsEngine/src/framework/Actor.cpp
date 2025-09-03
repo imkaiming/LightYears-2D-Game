@@ -103,12 +103,12 @@ namespace ly
 
 	sf::Vector2f Actor::getActorForwardDirection() const
 	{
-		return rotationToVector(getActorRotation().asDegrees());
+		return rotationToVector(getActorRotation().asDegrees() - 90);
 	}
 
 	sf::Vector2f Actor::getActorRightDirection() const
 	{
-		return rotationToVector(getActorRotation().asDegrees() + 90.f);
+		return rotationToVector(getActorRotation().asDegrees());
 	}
 
 	void Actor::centerPivot()
@@ -126,4 +126,14 @@ namespace ly
 		return mLevel;
 	}
 
+	sf::Vector2f Actor::getGlobalBounds() const
+	{
+		return mSprite.getGlobalBounds();
+	}
+
+	bool Actor::isOutOfWindowBounds() const
+	{
+
+	}
+	
 }

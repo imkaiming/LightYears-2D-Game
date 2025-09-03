@@ -1,6 +1,6 @@
-namespace AssetKeys
+namespace AssetKey
 {
-    namespace Textures
+    namespace Texture
     {
         constexpr const char* PLAYER = "player";
         constexpr const char* BULLET = "bullet";
@@ -9,14 +9,14 @@ namespace AssetKeys
         constexpr const char* EXPLOSION = "explosion";
     }
 
-    namespace Sounds
+    namespace Sound
     {
         constexpr const char* LASER_SHOT = "laser_shot";
         constexpr const char* EXPLOSION = "explosion";
         constexpr const char* ENGINE = "engine";
     }
 
-    namespace Fonts
+    namespace Font
     {
         constexpr const char* UI_FONT = "ui_font";
         constexpr const char* TITLE_FONT = "title_font";

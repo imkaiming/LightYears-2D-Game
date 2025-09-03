@@ -1,16 +1,9 @@
 #include "framework/utility.h"
-//#include <cmath>
+#include "framework/Core.h"
 
 namespace ly
 {
 	//const float PI = 3.1415926535;
-
-	sf::Vector2f rotationToVector(const float rotation) // degree to radians to vector
-	{
-		sf::Angle radians = sf::radians(rotation).wrapUnsigned();
-		return sf::Vector2f(std::cos(radians.asRadians()),
-							std::sin(radians.asRadians()));
-	}
 
 	float degreesToRadians(float degrees)
 	{
@@ -21,6 +14,13 @@ namespace ly
 	{
 		return radians * (180.f / M_PI);
 	}
+
+	sf::Vector2f rotationToVector(const float rotation) // degree to radians to vector
+	{
+		float radians = degreesToRadians(rotation);
+		return sf::Vector2f(std::cos(radians), std::sin(radians));
+	}
+
 
 
 }

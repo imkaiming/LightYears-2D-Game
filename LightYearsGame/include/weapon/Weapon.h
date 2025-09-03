@@ -27,5 +27,6 @@ namespace ly
 
 	private:
 		sf::Clock mCoolDownClock;
+		std::string texturePath;
 	};
 }

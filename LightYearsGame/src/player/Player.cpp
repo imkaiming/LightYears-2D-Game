@@ -1,13 +1,12 @@
-#include "player/Player.h"
 #include "framework/utility.h"
-//#include "sfml/System.hpp"
+#include "player/Player.h"
 #include "weapon/Weapon.h"
 
 namespace ly
 {
 	Player::Player(Level* currentLevel, shared<sf::Texture> mTexture):
 		Spaceship{currentLevel, mTexture},
-		mMoveInput{}, mWeapon{new Weapon{this}}
+		mMoveInput{}, mWeapon{new Weapon{this, 0.1f, 50.f}}
 	{
 	}
 

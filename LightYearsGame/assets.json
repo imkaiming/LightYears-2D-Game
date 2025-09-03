@@ -1,7 +1,7 @@
 {
   "textures": {
-    "player": "textures/ships/player_ship.png",
-    "bullet": "textures/weapons/laser_bullet.png",
+    "player": "SpaceShooterRedux/PNG/playerShip1_blue.png",
+    "bullet": "SpaceShooterRedux/PNG/Lasers/laserBlue01.png",
     "enemy_ship": "textures/enemies/basic_fighter.png",
     "background": "textures/backgrounds/space_nebula.png",
     "explosion": "textures/effects/explosion_01.png"

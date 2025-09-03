@@ -31,14 +31,19 @@ namespace ly
 		void setActorRotation(const sf::Angle rotation);
 		void addActorLocationOffset(const sf::Vector2f& offset);
 		void addActorRotationOffset(const sf::Angle offset);
+
 		sf::Vector2f getActorLocation() const;
 		sf::Angle getActorRotation() const ;
 		sf::Vector2f getActorForwardDirection() const;
 		sf::Vector2f getActorRightDirection() const;
+		sf::Vector2f getGlobalBounds() const;
+
 		void centerPivot();
 
 		sf::Vector2u getWindowSize() const;
 		Level* getLevel() const;
+
+		bool isOutOfWindowBounds() const; 
 
 	private:
 		Level* mLevel;

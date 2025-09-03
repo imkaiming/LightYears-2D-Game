@@ -3,22 +3,20 @@
 
 namespace ly
 {
-	template<typename ActorType, typename... Args>
+	template<typename ActorType, typename... Args> // variadic arguments
 	weak<ActorType> Level::spawnActor(const std::string& texturePath, Args&&... args)
 	{
 		static_assert(std::is_base_of_v<Actor, ActorType>,
 					  "ActorType must inherit from Actor"); // is ActorType derived by the Actor class (is the child of)
 
 		shared<sf::Texture> texture = AssetCache::getInstance().loadTexture(texturePath);
-		if(texture)
-		{
+		if(!texture)
+			throw std::runtime_error("Cannot spawnActor : " + texturePath + " is nullptr");
 
-			shared<ActorType> newActor = std::make_shared<ActorType>(this, std::move(texture), args...);
-			mPendingActors.emplace_back(newActor);
-			AssetCache::getInstance().printAll();
-			return newActor;
-		}
-		throw std::runtime_error("texture path returns nullptr");
+		shared<ActorType> newActor = std::make_shared<ActorType>(this, std::move(texture), args...);
+		mPendingActors.emplace_back(newActor);
+		AssetCache::getInstance().printAll();
+		return newActor;
 		//return weak<ActorType> empty{};
 	}
 }

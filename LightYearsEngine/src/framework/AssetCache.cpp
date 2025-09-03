@@ -25,10 +25,11 @@ namespace ly
 				return sharedTexture;
 			} else
 			{
-				mTextureMap.erase(it);
+				mTextureMap.erase(it); // texture is null pointer so we clean the cache
 			}
 		}
 
+		// loading a new texture 
 		shared<sf::Texture> newTexture{std::make_shared<sf::Texture>()};
 
 		if(!newTexture->loadFromFile(mRootDirectory + path))
