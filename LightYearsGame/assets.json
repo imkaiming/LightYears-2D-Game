@@ -1,17 +1,17 @@
 {
-  "textures": {
+  "texture": {
     "player": "SpaceShooterRedux/PNG/playerShip1_blue.png",
-    "bullet": "SpaceShooterRedux/PNG/Lasers/laserBlue01.png",
+    "bluelaser": "SpaceShooterRedux/PNG/Lasers/laserBlue01.png",
     "enemy_ship": "textures/enemies/basic_fighter.png",
     "background": "textures/backgrounds/space_nebula.png",
     "explosion": "textures/effects/explosion_01.png"
   },
-  "sounds": {
+  "sound": {
     "laser_shot": "sounds/weapons/laser_fire.wav",
     "explosion": "sounds/effects/ship_explosion.wav",
     "engine": "sounds/ships/engine_hum.wav"
   },
-  "fonts": {
+  "font": {
     "title_font": "fonts/orbitron_bold.ttf",
     "ui_font": "fonts/orbitron_regular.ttf"
   }

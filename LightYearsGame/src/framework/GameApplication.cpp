@@ -11,24 +11,29 @@ ly::Application* GetApplication()
 	return new ly::GameApplication{};
 }
 
-
-
 namespace ly
 {
 
 	// calling the application constructor because it is not the default one
 	GameApplication::GameApplication(): Application{980, 980, "Light Years", sf::Style::Titlebar | sf::Style::Close},
 		counter{0.f},
-		currentLevel{loadLevel<Level>()}
+		mLevel{loadLevel<Level>()}
 	{
 		AssetConfig::getInstance().loadFromFile("assets.json");
-		//AssetConfig::getInstance().printAll();
+		AssetConfig::getInstance().printAll();
 		AssetCache::getInstance().setAssetRootDirectory(GetResourceDir());
-
-		player = currentLevel.lock()->spawnActor<Player>(AssetConfig::getInstance().getResource(AssetKey::Texture::PLAYER));
+		//LOG("PLAYER = %s", AssetKey::Texture::PLAYER);
+		player = mLevel.lock()->spawnActor<Player>(AssetConfig::getInstance().getResource(AssetKey::Texture::PLAYER));
 		player.lock()->setActorLocation(sf::Vector2f(getWindowSize().x / 2, getWindowSize().y / 2));
 		player.lock()->setActorRotation(sf::degrees(0.f));
-		//player.lock()->setVelocity(sf::Vector2f(0, -2.f));
+		player.lock()->setVelocity(sf::Vector2f(0, -2.f));
+
+		//mLevel.lock()->test();
+		//weak<Actor> test = mLevel.lock()->spawnActor<Actor>(AssetConfig::getInstance().getResource(AssetKey::Texture::BLUELASER));
+		//test.lock()->setActorLocation({400, 400});
+		AssetCache::getInstance().printAll();
+
+
 	}
 
 	GameApplication::~GameApplication()
@@ -36,13 +41,12 @@ namespace ly
 	}
 
 
-	void GameApplication::tick(float deltaTime)
-	{
-
+	//void GameApplication::tickInternal(float deltaTime)
+	//{
 		//if(counter > 3.f)
 		//{
 		//	currentLevel.lock()->printAll();
 		//}
-	}
+	//}
 
 }

@@ -8,10 +8,8 @@ namespace ly
 	Application::Application(unsigned int windowWidth, unsigned int windowHeight, const std::string& title, std::uint32_t style):
 		mWindow{sf::VideoMode({windowWidth, windowHeight}), title, style},
 		mTargetFrameRate{60.f},
-		mTickClock{},
-		currentLevel{nullptr}
+		mTickClock{}, mLevel{nullptr}
 	{
-		//LOG("application constructor called");
 	}
 
 	Application::~Application() {}
@@ -22,7 +20,7 @@ namespace ly
 		// A fixed fps tick implementation 
 		float accumulatedTime = 0.f;
 		float targetDeltaTime = 1.f / mTargetFrameRate; // 1.f / 60.f = ~0.0166 s = ~16.666 ms
-		
+
 		mTickClock.restart();
 
 		while(mWindow.isOpen())
@@ -44,8 +42,8 @@ namespace ly
 			while(accumulatedTime > targetDeltaTime)
 			{
 				accumulatedTime -= targetDeltaTime;
-				tickInternal(targetDeltaTime);
-				renderInternal();
+				tick(targetDeltaTime);
+				render();
 			}
 
 			// console out the actual frame rate
@@ -55,59 +53,58 @@ namespace ly
 
 	}
 
-	sf::Vector2u Application::getWindowSize() const
-	{
-		return mWindow.getSize();
-	}
 
 	// this is the opportunity to re-implement and the child class is 
 	// in charge if whats happening  the tick function
-	void Application::tickInternal(float deltaTime)
+	void Application::tick(float deltaTime)
 	{
-		
-		tick(deltaTime);
-
-		if(currentLevel)
+		if(mLevel)
 		{
-			currentLevel->beginPlayInternal();
-			currentLevel->tickInternal(deltaTime);
+			mLevel->beginPlay();
+			mLevel->tick(deltaTime);
 		}
 	}
 
 	// system tick level
-	void Application::tick(float deltaTime)
-	{
+	//void Application::tickInternal(float deltaTime)
+	//{
 
-	}
+	//}
 
 
 	// template function. we set up what needs to be done
 	// and then the step is overwritten by the clients.
 	// the order is important
-	void Application::renderInternal()
+	void Application::render()
 	{
 		mWindow.clear();
-		render();
+		renderInternal();
 		mWindow.display();
 	}
 
-	void Application::render()
+	void Application::renderInternal()
 	{
-	
-		if(!currentLevel) return;
+		if(!mLevel) return;
+		mLevel->render(mWindow);
 
-		currentLevel->render(mWindow);
-
-	//	sf::RectangleShape rect{sf::Vector2f{100, 100}};
-	//	rect.setFillColor(sf::Color::Green);
-	//	rect.setOrigin(sf::Vector2f{50, 50});
-	//	rect.setPosition(sf::Vector2f{
-	//		mWindow.getSize().x / 2.f,
-	//		mWindow.getSize().y / 2.f}
-	//		);
-	//	mWindow.draw(rect);
+		//	sf::RectangleShape rect{sf::Vector2f{100, 100}};
+		//	rect.setFillColor(sf::Color::Green);
+		//	rect.setOrigin(sf::Vector2f{50, 50});
+		//	rect.setPosition(sf::Vector2f{
+		//		mWindow.getSize().x / 2.f,
+		//		mWindow.getSize().y / 2.f}
+		//		);
+		//	mWindow.draw(rect);
 
 	};
 
+	sf::Vector2u Application::getWindowSize() const
+	{
+		return mWindow.getSize();
+	}
 
+	sf::RenderWindow& Application::getWindow()
+	{
+		return mWindow;
+	}
 }

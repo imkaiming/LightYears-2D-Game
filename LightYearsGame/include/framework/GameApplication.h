@@ -14,11 +14,11 @@ namespace ly
 		GameApplication();
 		~GameApplication();
 
-		virtual void tick(float deltaTime) override;
+		//void tickInternal(float deltaTime) override;
 	private:
 		float counter;
 		weak<Spaceship> player;
-		weak<Level> currentLevel;
+		weak<Level> mLevel;
 	};
 }
 

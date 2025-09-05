@@ -37,7 +37,7 @@ namespace ly
 		AssetCache() = default;
 		~AssetCache() = default;
 
-		dictionnary<std::string, weak<sf::Texture>> mTextureMap;
+		dictionary<std::string, weak<sf::Texture>> mTextureMap;
 		// using weak pointers so the dictionnary doesnt hold a reference of the texture 
 		// only the living actors hold a reference 
 		std::string mRootDirectory{};

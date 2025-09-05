@@ -1,4 +1,5 @@
 #include "framework/AssetConfig.h"
+//#include "framework/Utility.h"
 
 #include <fstream>
 #include <iostream> 
@@ -35,9 +36,9 @@ namespace ly
 		}
 
 		// Parser les sections
-		loadSection(j, "textures");
-		loadSection(j, "sounds");
-		loadSection(j, "fonts");
+		loadSection(j, "texture");
+		loadSection(j, "sound");
+		loadSection(j, "font");
 
 		PRINT("Loaded " << mResourcePaths.size() << " resources from " << jsonPath << "\n");
 	}
@@ -58,7 +59,8 @@ namespace ly
 		{
 			if(value.is_string())
 			{
-				mResourcePaths[key] = value.get<std::string>();
+				//LOG("(section + . + key).c_str() %s", (section + "." + key).c_str());
+				mResourcePaths[(section + "." + key).c_str()] = value.get<std::string>();
 			} else
 			{
 				throw std::runtime_error("Warning: value for key '" + key + "' is not a string");
@@ -66,14 +68,15 @@ namespace ly
 		}
 
 	}
+	const std::string& AssetConfig::getResource(const char* key) const
+	{
+		std::string keyStr(key);
+		return getResource(keyStr);
+	}
 
 	const std::string& AssetConfig::getResource(const std::string& key) const
 	{
-		//const std::string found = texturePaths.at(resource);
-		//if(found != "")
-		//	return found.c_str();
-		//else
-		//	throw std::runtime_error("cannot find resource : " + resource);
+		//LOG("key = %s", key);
 		const auto it = mResourcePaths.find(key);
 		if(it == mResourcePaths.end())
 			throw std::runtime_error("cannot find resource : " + key);
@@ -83,12 +86,12 @@ namespace ly
 
 	void AssetConfig::printAll() const
 	{
-		LOG("========= printAll mResourcePaths =========\n");
-		for(auto key : mResourcePaths)
+		LOG("========= AssetConfig printAll mResourcePaths =========\n");
+		for(const auto& key : mResourcePaths)
 		{
 			PRINT(key.first << "\t\t : " << key.second);
 		}
-		LOG("===========================================\n\n");
+		LOG("=======================================================\n\n");
 	}
 
 }

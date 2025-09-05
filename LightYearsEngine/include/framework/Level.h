@@ -12,26 +12,29 @@ namespace ly
 	class Level
 	{
 	public:
-		Level(Application* mMasterApp);
+		Level(Application* app);
 		virtual ~Level();
 
-		void tickInternal(float deltaTime);
-		void beginPlayInternal();
+		void tick(float deltaTime);
+		void beginPlay();
 		void render(sf::RenderWindow& window);
 		
 		template<typename ActorType, typename... Args>
 		weak<ActorType> spawnActor(const std::string& texturePath, Args&&... args);
 
+		Application* getApplication() const;
 		void printAll();
 		sf::Vector2u getWindowSize() const;
+
+		//void test();
 
 	private:
 
 		void processPendingActors();
 		void updateActors(float deltaTime);
 
-		void beginPlay();
-		void tick(float deltaTime);
+		//void beginPlayInternal();
+		//void tickInternal(float deltaTime);
 
 		bool mBeginPlay;
 
@@ -44,7 +47,7 @@ namespace ly
 		// we will add the temp actors in the next tick
 		List<shared<Actor>> mPendingActors;
 
-		Application* mMasterApp; // circular ownership
+		Application* mApp; // circular ownership
 		List<shared<Actor>> mActors;
 	};
 }

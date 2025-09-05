@@ -1,12 +1,14 @@
 #include "framework/utility.h"
 #include "player/Player.h"
-#include "weapon/Weapon.h"
+#include "framework/Level.h"
+#include "framework/Application.h"
+#include "weapon/BlueLaserWeapon.h"
 
 namespace ly
 {
-	Player::Player(Level* currentLevel, shared<sf::Texture> mTexture):
-		Spaceship{currentLevel, mTexture},
-		mMoveInput{}, mWeapon{new Weapon{this, 0.1f, 50.f}}
+	Player::Player(Level* level, shared<sf::Texture> mTexture):
+		Spaceship{level, mTexture},
+		mMoveInput{}, mWeapon{new BlueLaserWeapon{level, this}}
 	{
 	}
 
@@ -16,8 +18,8 @@ namespace ly
 		handleInput();
 		move();
 		resetInputValue();
+		mWeapon.get()->update(deltaTime, getLevel()->getApplication()->getWindow());
 		//LOG("%d", mWeapon->isCoolingDown());
-
 	}
 
 	void Player::move()

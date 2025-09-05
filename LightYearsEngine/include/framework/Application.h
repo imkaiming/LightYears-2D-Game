@@ -21,19 +21,19 @@ namespace ly
 		weak<LevelType> loadLevel(); // load what to run
 
 		sf::Vector2u getWindowSize() const;
-
+		sf::RenderWindow& getWindow();
 	private:
-		void tickInternal(float deltaTime);
-		void renderInternal();
+		void render();
+		void tick(float deltaTime);
 
-		virtual void tick(float deltaTime);
-		virtual void render();
+		//virtual void tickInternal(float deltaTime);
+		virtual void renderInternal();
 
 		// member variables
 		float mTargetFrameRate; // frames per second
 		sf::Clock mTickClock;
 		sf::RenderWindow mWindow;
-		shared<Level> currentLevel;
+		shared<Level> mLevel;
 	};
 
 }

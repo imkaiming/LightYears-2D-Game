@@ -15,7 +15,6 @@ namespace ly
 
 		shared<ActorType> newActor = std::make_shared<ActorType>(this, std::move(texture), args...);
 		mPendingActors.emplace_back(newActor);
-		AssetCache::getInstance().printAll();
 		return newActor;
 		//return weak<ActorType> empty{};
 	}

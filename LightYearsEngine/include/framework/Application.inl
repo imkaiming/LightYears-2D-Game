@@ -12,7 +12,7 @@ namespace ly
 
 		// construction by copy
 		shared<LevelType> newLevel = std::make_shared<LevelType>(this);
-		currentLevel = newLevel; // the application is the owner of the level
+		mLevel = newLevel; // the application is the owner of the level
 
 		return  weak<LevelType>(newLevel); // return a weak pointer which act like an observer
 	}

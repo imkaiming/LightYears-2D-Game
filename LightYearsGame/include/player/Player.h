@@ -9,7 +9,7 @@ namespace ly
 	class Player: public Spaceship, public IWeaponHandler
 	{
 	public:
-		Player(Level* currentLevel, shared<sf::Texture> mTexture);
+		Player(Level* level, shared<sf::Texture> mTexture);
 		~Player() = default;
 
 		void tick(float deltaTime) override;

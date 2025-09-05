@@ -3,7 +3,7 @@
 #include "framework/Object.h"
 #include "framework/AssetCache.h"
 #include "framework/AssetConfig.h"
-
+//#include "framework/Level.h"
 //#include <SFML/Graphics.hpp>
 
 
@@ -21,8 +21,8 @@ namespace ly
 		void setTexture(shared<sf::Texture> texture);
 		void render(sf::RenderWindow& window);
 
-		void beginPlayInternal();
-		virtual void beginPlay();
+		//void beginPlayInternal();
+		void beginPlay();
 
 		//void tickInternal(float deltaTime);
 		virtual void tick(float deltaTime);
@@ -36,12 +36,13 @@ namespace ly
 		sf::Angle getActorRotation() const ;
 		sf::Vector2f getActorForwardDirection() const;
 		sf::Vector2f getActorRightDirection() const;
-		sf::Vector2f getGlobalBounds() const;
+		sf::FloatRect getGlobalBounds() const;
 
 		void centerPivot();
 
 		sf::Vector2u getWindowSize() const;
 		Level* getLevel() const;
+		sf::Sprite& getSprite();
 
 		bool isOutOfWindowBounds() const; 
 

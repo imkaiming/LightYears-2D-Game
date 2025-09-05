@@ -36,7 +36,7 @@ namespace ly
 
 	// the hash takes an object and returns an unique index
 	template<typename key, typename val, typename Hasher = std::hash<key>>
-	using dictionnary = std::unordered_map<key, val, Hasher>;
+	using dictionary = std::unordered_map<key, val, Hasher>;
 
 
 #define LOG(M,...) printf(M "\n", ##__VA_ARGS__)

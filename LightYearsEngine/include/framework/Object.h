@@ -8,7 +8,7 @@ namespace ly
 		Object();
 		~Object();
 
-		void Destroy();
+		void toDestroy();
 		bool IsPendingDestroy() const;
 
 	private:

@@ -1,13 +1,15 @@
 #include "framework/Level.h"
 #include "framework/Actor.h"
 #include "framework/Application.h"
+#include "framework/AssetKey.h"
+#include "framework/AssetCache.h"
 
 
 namespace ly
 {
 
-	Level::Level(Application* mMasterApp):
-		mMasterApp{mMasterApp},
+	Level::Level(Application* app):
+		mApp{app},
 		mBeginPlay{false},
 		mActors{}, mPendingActors{}
 
@@ -20,43 +22,57 @@ namespace ly
 
 	void Level::beginPlay()
 	{
-	}
-
-
-	void Level::beginPlayInternal()
-	{
 		if(!mBeginPlay)
 		{
 			mBeginPlay = true;
-			beginPlay();
+			//beginPlayInternal();
 		}
 	}
 
+	//void Level::beginPlayInternal()
+	//{
+	//}
 
+	// bring the newcomers into the main list
 	void Level::processPendingActors()
 	{
 		if(mPendingActors.empty()) return;
 
 		// we already know the maximum numbers of elements we are going to iterate
 		// so we can pre allocate the total amount of memory we need for better performance
+		size_t oldSize = mActors.size();
 		mActors.reserve(mActors.size() + mPendingActors.size());
+		mActors.insert(mActors.end(),
+					   std::make_move_iterator(mPendingActors.begin()),
+					   std::make_move_iterator(mPendingActors.end()));
 
 		// avoid copying each actors with a const reference
-		for(auto& actor : mPendingActors)
+		for(size_t i = oldSize; i < mActors.size(); ++i)
 		{
-			actor->beginPlayInternal();
-			mActors.emplace_back(std::move(actor));
+			mActors[i]->beginPlay();
+			//mActors.emplace_back(std::move(pending));
 		}
 
 		mPendingActors.clear();
-
 	}
 
 	void Level::updateActors(float deltaTime)
 	{
+		// std::remove_if combines all the deletion into a single pass O(N)
+		mActors.erase(std::remove_if(
+			mActors.begin(), mActors.end(),
+			[](const shared<Actor>& actor) { return actor->IsPendingDestroy(); }),
+			mActors.end());
+
+		for(const auto& actor : mActors)
+		{
+			actor->tick(deltaTime);
+		}
+
+		/*
 		for(size_t i = 0; i < mActors.size();)
 		{
-			const auto& actor = mActors[i];
+			const shared<Actor>& actor = mActors[i];
 			if(actor->IsPendingDestroy())
 			{
 				std::swap(mActors[i], mActors.back());
@@ -66,7 +82,7 @@ namespace ly
 				actor->tick(deltaTime);
 				++i;
 			}
-		}
+		}*/
 		/*
 		for(std::_Vector_iterator iterator = mActors.begin(); iterator != mActors.end();)
 		{
@@ -83,22 +99,22 @@ namespace ly
 		}*/
 	}
 
-	void Level::tickInternal(float deltaTime)
+	void Level::tick(float deltaTime)
 	{
 		//LOG("level tick internal");
 
 		processPendingActors();
 		updateActors(deltaTime);
-		tick(deltaTime);
+		//tickInternal(deltaTime);
+		//LOG("mActors.size = %d", (int) mActors.size());
 	}
 
 
 	// gameplay tick
-	void Level::tick(float deltaTime)
-	{
-		//LOG("ticking at frame rate %.f", 1.f / deltaTime);
-
-	}
+	//void Level::tickInternal(float deltaTime)
+	//{
+	//	//LOG("ticking at frame rate %.f", 1.f / deltaTime);
+	//}
 
 	bool Level::isTextureExtensionFileValid(const std::string& filename) const
 	{
@@ -145,9 +161,10 @@ namespace ly
 		//	return false;
 		//}
 	}
+
 	sf::Vector2u Level::getWindowSize() const
 	{
-		return mMasterApp->getWindowSize();
+		return mApp->getWindowSize();
 	}
 
 	bool Level::isTexturePathValid(const std::string& texturePath) const
@@ -157,7 +174,7 @@ namespace ly
 
 	void Level::render(sf::RenderWindow& window)
 	{
-		for(auto& actor : mActors)
+		for(const shared<Actor>& actor : mActors)
 		{
 			actor->render(window);
 		}
@@ -168,4 +185,18 @@ namespace ly
 		AssetCache::getInstance().printAll();
 	}
 
+	Application* Level::getApplication() const
+	{
+		return mApp;
+	}
+
+	//void Level::test()
+	//{
+	//	const std::string texturePath = AssetConfig::getInstance().getResource(AssetKey::Texture::BLUELASER);
+	//	static sf::Sprite test{*(AssetCache::getInstance().loadTexture(texturePath)).get()};
+	//	shared<Actor> actor = std::make_shared<Actor>(this, AssetCache::getInstance().loadTexture(texturePath));
+	//	actor.get()->setActorLocation({400, 400});
+	//	actor.get()->getSprite().setColor(sf::Color::Red);
+	//	mActors.emplace_back(actor);
+	//}
 }

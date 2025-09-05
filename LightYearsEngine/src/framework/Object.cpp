@@ -14,7 +14,7 @@ namespace ly
 		//LOG("object destroy");
 	}
 
-	void Object::Destroy()
+	void Object::toDestroy()
 	{
 		mIsPendingDestroy = true;
 	}

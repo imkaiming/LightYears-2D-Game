@@ -1,5 +1,5 @@
 #include "framework/AssetCache.h"
-
+//#include "framework/Utility.h"
 #include <stdexcept>
 
 namespace ly
@@ -13,7 +13,7 @@ namespace ly
 
 	shared<sf::Texture> AssetCache::loadTexture(const std::string& path)
 	{
-		//LOG("path: %s", paths);
+		//LOG("path: %s", path);
 
 		// checking if the textue is already loaded
 		auto it = mTextureMap.find(path); // return a iterator
@@ -58,14 +58,14 @@ namespace ly
 
 	void AssetCache::printAll()
 	{
-		PRINT("=========Loaded textures=========");
+		PRINT("========= AssetCache Loaded textures =========");
 		for(const auto& elem : mTextureMap)
 		{
 			if(elem.second.lock()) // checking if valid
 			{
-				PRINT(" ref Num = " << elem.second.use_count() << " : " << extractFileName(elem.first));
+				PRINT(" count : " << elem.second.use_count() << " \t " << extractFileName(elem.first));
 			}
 		}
-		PRINT("=================================");
+		PRINT("================================================");
 	}
 }

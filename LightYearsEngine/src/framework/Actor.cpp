@@ -7,8 +7,8 @@ namespace ly
 {
 	Actor::Actor(Level* level, shared<sf::Texture> texture):
 		mLevel{level},
-		mBeginPlay{false},
 		mTexture{texture},
+		mBeginPlay{false},
 		mSprite{*texture}
 	{
 		setTexture(mTexture);
@@ -28,18 +28,18 @@ namespace ly
 		mLevel = nullptr;
 	}
 
-	void Actor::beginPlayInternal()
+	//void Actor::beginPlayInternal()
+	//{
+	//}
+
+	void Actor::beginPlay()
 	{
 		if(!mBeginPlay)
 		{
 			mBeginPlay = true;
-			beginPlay();
+			//beginPlayInternal();
 		}
 
-	}
-
-	void Actor::beginPlay()
-	{
 		//LOG("actor begin play");/
 	}
 
@@ -47,7 +47,6 @@ namespace ly
 	//{
 	//	tick(deltaTime);
 	//}
-
 	void Actor::tick(float deltaTime)
 	{
 		if(IsPendingDestroy()) return;
@@ -126,14 +125,35 @@ namespace ly
 		return mLevel;
 	}
 
-	sf::Vector2f Actor::getGlobalBounds() const
+	sf::FloatRect Actor::getGlobalBounds() const
 	{
 		return mSprite.getGlobalBounds();
 	}
 
 	bool Actor::isOutOfWindowBounds() const
 	{
+		float windowWidth = mLevel->getWindowSize().x;
+		float windowHeight = mLevel->getWindowSize().y;
 
+		float actorWidth = mSprite.getGlobalBounds().size.x;
+		float actorHeight = mSprite.getGlobalBounds().size.y;
+
+		float posX = getActorLocation().x;
+		float posY = getActorLocation().y;
+
+		//LOG("posX = %.f", posX);
+		//LOG("posY = %.f", posY);
+
+		if(posX < - actorWidth || posX > windowWidth + actorWidth)
+			return true;
+
+		if(posY < - actorHeight || posY > windowHeight + actorHeight)
+			return true;
+		return false;
 	}
-	
+
+	sf::Sprite& Actor::getSprite()
+	{
+		return mSprite;
+	}
 }

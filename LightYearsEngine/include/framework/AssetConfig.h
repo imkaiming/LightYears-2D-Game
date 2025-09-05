@@ -29,7 +29,7 @@ namespace ly
 
 		void loadFromFile(const std::string& jsonPath);
 		const std::string& getResource(const std::string& key) const;
-
+		const std::string& getResource(const char* key) const;
 		void printAll() const;
 
 	private:
@@ -41,7 +41,7 @@ namespace ly
 
 		void loadSection(const json& jsonObj, const std::string& section);
 
-		dictionnary<std::string, std::string> mResourcePaths{};
+		dictionary<std::string, std::string> mResourcePaths{};
 
 
 	};
