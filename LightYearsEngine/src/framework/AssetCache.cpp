@@ -13,7 +13,7 @@ namespace ly
 
 	shared<sf::Texture> AssetCache::loadTexture(const std::string& path)
 	{
-		//LOG("path: %s", path);
+		//LOG("load texture path: %s", path.c_str());
 
 		// checking if the textue is already loaded
 		auto it = mTextureMap.find(path); // return a iterator

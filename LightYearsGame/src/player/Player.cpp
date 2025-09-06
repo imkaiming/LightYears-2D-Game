@@ -1,15 +1,18 @@
 #include "framework/utility.h"
 #include "player/Player.h"
+#include "framework/Actor.h"
 #include "framework/Level.h"
+#include "framework/AssetKey.h"
 #include "framework/Application.h"
 #include "weapon/BlueLaserWeapon.h"
 
 namespace ly
 {
 	Player::Player(Level* level, shared<sf::Texture> mTexture):
-		Spaceship{level, mTexture},
-		mMoveInput{}, mWeapon{new BlueLaserWeapon{level, this}}
+		Spaceship{level, mTexture, 20.f}, mRelativeWeaponPostion{sf::Vector2f{0.f, -40.f}},
+		mMoveInput{}, mWeapon{}//mWeapon{initWeapon()}
 	{
+		//initWeapon();
 	}
 
 	void Player::tick(float deltaTime)
@@ -18,13 +21,20 @@ namespace ly
 		handleInput();
 		move();
 		resetInputValue();
-		mWeapon.get()->update(deltaTime, getLevel()->getApplication()->getWindow());
+		//mWeapon.get()->update(deltaTime, getLevel()->getApplication()->getWindow());
 		//LOG("%d", mWeapon->isCoolingDown());
+	}
+
+	void Player::render(sf::RenderWindow& window)
+	{
+		Actor::render(window);
 	}
 
 	void Player::move()
 	{
 		setVelocity(mMoveInput * mSpeed);
+		//mWeapon.lock()->addActorLocationOffset(mMoveInput * mSpeed);
+		mWeapon.lock()->setActorLocation(getActorLocation() + mRelativeWeaponPostion);
 	}
 
 	// HANDLE PLAYER INPUTS //
@@ -73,18 +83,20 @@ namespace ly
 
 	void Player::fireWeapon()
 	{
-		if(mWeapon)
-			mWeapon->shoot();
+		if(mWeapon.lock())
+			mWeapon.lock()->shoot();
 	}
 
-	Weapon* Player::getWeapon() const
+	weak<Weapon> Player::getWeapon() const
 	{
-		return mWeapon.get();
+		return mWeapon;
 	}
 
-	void Player::equipWeapon(unique<Weapon> weapon)
+	void Player::equipWeapon(weak<Weapon> weapon)
 	{
+		mWeapon.reset();
 		mWeapon = std::move(weapon);
+		// the weapon is now a child of the player it should follow the parent
 	}
 
 	// Utility
@@ -124,4 +136,18 @@ namespace ly
 		return false;
 
 	}
+
+	void Player::initWeapon()
+	{
+		const std::string texturePath = AssetConfig::getInstance().getResource(AssetKey::Texture::GUN00);
+		weak<Weapon> initWeapon = getLevel()->spawnActor<BlueLaserWeapon>(texturePath, this);
+		initWeapon.lock()->setActorLocation({getActorLocation().x + 25, getActorLocation().y + 25});
+		equipWeapon(initWeapon);
+	}
 }
+
+
+//actor.get()->getSprite().setColor(sf::Color::Red);
+//static sf::Sprite test{*(AssetCache::getInstance().loadTexture(texturePath)).get()};
+//shared<Actor> initWeapon = std::make_shared<Weapon>(this, AssetCache::getInstance().loadTexture(texturePath));
+//shared<BlueLaserWeapon> initWeapon = std::make_shared<BlueLaserWeapon>(this, AssetCache::getInstance().loadTexture(texturePath));

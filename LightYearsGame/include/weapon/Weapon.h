@@ -1,5 +1,6 @@
 #pragma once
 #include "interface/IShootable.h"
+#include "framework/Actor.h"
 
 #include <SFML/System/Clock.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
@@ -7,14 +8,16 @@
 // weapon isnt visible itself so it hold the texture for the bullet only
 namespace ly
 {
-	class Actor;
+	//class Actor;
 	class Level;
-	class Weapon: public IShootable
+	class Weapon: public Actor, public IShootable
 	{
 	public:
-		Weapon(Level* level, Actor* owner, float fireRate, float damage, int ammoMag);
-		virtual ~Weapon() = default;
-		virtual void update(float deltaTime, sf::RenderWindow& window) = 0;
+		Weapon(Level* level, shared<sf::Texture> texture, Actor* owner, float fireRate, float damage, int ammoMag);
+		~Weapon() override = default;
+
+		virtual void tick(float deltaTime) = 0;
+		virtual void render(sf::RenderWindow& window) = 0;
 
 		virtual void shoot() = 0;
 		bool canShoot() const override;
@@ -23,14 +26,16 @@ namespace ly
 		float getFireRate() const override;
 		float getDamage() const override;
 		bool isActive() const override;
+		sf::Clock getClock() const;
 
 	protected:
-
+		float mFireRate;
+		float mDamage;
 		bool mCanShoot;
-		float mFireRate, mDamage;
 		int mAmmoMag;
 		Actor* mOwner;
-		Level* mLevel;
+		//Level* mLevel;
 		sf::Clock mCoolDownClock;
+
 	};
 }

@@ -53,7 +53,7 @@ namespace ly
 		{
 			getSprite().setColor(sf::Color(255, 255, 255, 0));
 		}
-		LOG("isActive = %d", isActive);
+		//LOG("isActive = %d", isActive);
 		mIsActive = isActive;
 	}
 

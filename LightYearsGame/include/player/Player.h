@@ -10,14 +10,16 @@ namespace ly
 	{
 	public:
 		Player(Level* level, shared<sf::Texture> mTexture);
-		~Player() = default;
+		~Player() override = default;
 
 		void tick(float deltaTime) override;
+		void render(sf::RenderWindow& window) override;
 
 		// IWeaponHandler
 		void fireWeapon() override;
-		void equipWeapon(unique<Weapon> weapon) override;
-		Weapon* getWeapon() const override;
+		void equipWeapon(weak<Weapon> weapon) override;
+		void initWeapon();
+		weak<Weapon> getWeapon() const override;
 
 		// IMOVABLE
 		void move() override;
@@ -40,9 +42,9 @@ namespace ly
 		bool isPressingInputKeyDown();
 		bool isPressingInputKeyFire();
 
-
 		sf::Vector2f mMoveInput;
-		unique<Weapon> mWeapon;
+		weak<Weapon> mWeapon;
+		sf::Vector2f mRelativeWeaponPostion;
 
 	};
 }

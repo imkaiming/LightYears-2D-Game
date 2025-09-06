@@ -22,11 +22,14 @@ namespace ly
 		AssetConfig::getInstance().loadFromFile("assets.json");
 		AssetConfig::getInstance().printAll();
 		AssetCache::getInstance().setAssetRootDirectory(GetResourceDir());
+
 		//LOG("PLAYER = %s", AssetKey::Texture::PLAYER);
 		player = mLevel.lock()->spawnActor<Player>(AssetConfig::getInstance().getResource(AssetKey::Texture::PLAYER));
 		player.lock()->setActorLocation(sf::Vector2f(getWindowSize().x / 2, getWindowSize().y / 2));
 		player.lock()->setActorRotation(sf::degrees(0.f));
 		player.lock()->setVelocity(sf::Vector2f(0, -2.f));
+		player.lock()->initWeapon();
+		
 
 		//mLevel.lock()->test();
 		//weak<Actor> test = mLevel.lock()->spawnActor<Actor>(AssetConfig::getInstance().getResource(AssetKey::Texture::BLUELASER));

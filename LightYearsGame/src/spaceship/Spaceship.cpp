@@ -3,9 +3,9 @@
 
 namespace ly
 {
-	Spaceship::Spaceship(Level* mMasterLevel, shared<sf::Texture> texture)
-		: Actor{mMasterLevel, texture},
-		mVelocity{}, mSpeed{20.f}
+	Spaceship::Spaceship(Level* mLevel, shared<sf::Texture> texture, float speed) 
+		: Actor{mLevel, texture},
+		mVelocity{}, mSpeed{speed} //,mSpeed{20.f}
 	{
 
 	}
@@ -14,6 +14,11 @@ namespace ly
 	{
 		Actor::tick(deltaTime);
 		addActorLocationOffset(mVelocity);
+	}
+
+	void Spaceship::render(sf::RenderWindow& window)
+	{
+		Actor::render(window);
 	}
 
 	// IMOVABLE 

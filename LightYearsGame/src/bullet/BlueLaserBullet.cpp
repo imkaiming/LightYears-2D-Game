@@ -4,7 +4,7 @@
 namespace ly
 {
 	BlueLaserBullet::BlueLaserBullet(Level* level, shared<sf::Texture> texture):
-		Bullet{level, texture, 400.f}
+		Bullet{level, texture, 500.f}
 	{
 	}
 }

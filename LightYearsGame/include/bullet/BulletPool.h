@@ -17,14 +17,25 @@ namespace ly
 		BulletPool(Level* level, shared<sf::Texture> texturePath, size_t lenght);
 
 		// every tick the active bullets still move even if we dont shoot
-		void update(float deltaTime, sf::RenderWindow& window)
+		void tick(float deltaTime)
 		{
 			std::for_each(mBullets.begin(), mBullets.end(),
-						  [deltaTime, &window](const unique<BulletType>& bullet)
+						  [deltaTime](const unique<BulletType>& bullet)
 			{
 				if(bullet.get()->isActive())
 				{
 					bullet.get()->tick(deltaTime);
+				}
+			});
+		}
+
+		void render(sf::RenderWindow& window)
+		{
+			std::for_each(mBullets.begin(), mBullets.end(),
+						  [&window](const unique<BulletType>& bullet)
+			{
+				if(bullet.get()->isActive())
+				{
 					bullet.get()->render(window);
 				}
 			});
@@ -42,14 +53,18 @@ namespace ly
 		void shoot(const sf::Vector2f& weaponPositions, sf::Angle weaponRotation)
 		{
 			if(mIterator == mBullets.end())
+			{
+				//LOG("reset");
 				mIterator = mBullets.begin();
+			}
 			if(mIterator->get()->isActive() == false)
 			{
+				//LOG("fire");
 				mIterator->get()->setActive(true);
 				mIterator->get()->setActorLocation(weaponPositions);
 				mIterator->get()->setActorRotation(weaponRotation);
-
 			}
+
 			if(mBullets.size() > 1)
 				++mIterator;
 		}

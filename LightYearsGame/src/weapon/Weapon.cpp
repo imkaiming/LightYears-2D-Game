@@ -6,9 +6,9 @@
 
 namespace ly
 {
-	Weapon::Weapon(Level* level, Actor* owner, float fireRate, float damage, int ammoMag):
-		mOwner{owner}, mFireRate{fireRate}, mDamage{damage}, mAmmoMag{ammoMag},
-		mCanShoot{true}, mCoolDownClock{}, mLevel{level}
+	Weapon::Weapon(Level* level, shared<sf::Texture> texture, Actor* owner, float fireRate, float damage, int ammoMag):
+		Actor{level, texture}, mOwner{owner}, mFireRate{fireRate}, mDamage{damage}, mAmmoMag{ammoMag},
+		mCanShoot{true}, mCoolDownClock{}//, mLevel{level}
 	{
 	}
 
@@ -21,9 +21,17 @@ namespace ly
 
 	bool Weapon::isActive() const
 	{
+		//LOG("firerate %.2f", mFireRate);
+		//LOG("clock %.2f", mCoolDownClock.getElapsedTime().asSeconds());
+
 		if(mCoolDownClock.getElapsedTime().asSeconds() > mFireRate)
 			return false;
 		return true;
+	}
+
+	sf::Clock Weapon::getClock() const
+	{
+		return mCoolDownClock;
 	}
 
 	void Weapon::setFireRate(float fireRate)

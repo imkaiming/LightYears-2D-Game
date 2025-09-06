@@ -9,8 +9,10 @@ namespace ly
 	class Spaceship: public Actor, public IMovable
 	{
 	public:
-		Spaceship(Level* mMasterLevel, shared<sf::Texture> texture);
+		Spaceship(Level* mLevel, shared<sf::Texture> texture, float speed);
+		~Spaceship() override = default;
 		void tick(float deltaTime) override;
+		void render(sf::RenderWindow& window) override;
 		//virtual void shoot() = 0;
 
 		// IMOVABLE

@@ -4,7 +4,6 @@
 #include "framework/AssetKey.h"
 #include "framework/AssetCache.h"
 
-
 namespace ly
 {
 
@@ -174,10 +173,11 @@ namespace ly
 
 	void Level::render(sf::RenderWindow& window)
 	{
-		for(const shared<Actor>& actor : mActors)
-		{
-			actor->render(window);
-		}
+		std::for_each(mActors.rbegin(), mActors.rend(),[&window](const shared<Actor>& actor) { actor->render(window); });
+		//for(const shared<Actor>& actor : mActors)
+		//{
+		//	actor->render(window);
+		//}
 	}
 
 	void Level::printAll()

@@ -7,7 +7,7 @@ ly::Application* GetApplication();
 namespace ly
 {
 	class Actor;
-	class Spaceship;
+	class Player;
 	class GameApplication:public Application
 	{
 	public:
@@ -17,7 +17,7 @@ namespace ly
 		//void tickInternal(float deltaTime) override;
 	private:
 		float counter;
-		weak<Spaceship> player;
+		weak<Player> player;
 		weak<Level> mLevel;
 	};
 }

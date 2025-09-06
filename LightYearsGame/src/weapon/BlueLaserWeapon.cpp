@@ -7,9 +7,9 @@
 
 namespace ly
 {
-	BlueLaserWeapon::BlueLaserWeapon(Level* level, Actor* owner):
+	BlueLaserWeapon::BlueLaserWeapon(Level* level, shared<sf::Texture> texture, Actor* owner):
 		//mTexturePath{},
-		Weapon{level, owner, 0.1f, 50.f, 100},
+		Weapon{level, texture, owner, 0.2f, 50.f, 100},
 		mPool{createPool(level)}
 	{
 		//shared<sf::Texture> texture = std::make_shared<sf::Texture>(mTexturePath);
@@ -17,17 +17,24 @@ namespace ly
 
 	}
 
+	//BlueLaserWeapon::~BlueLaserWeapon() {};
+
 	BulletPool<BlueLaserBullet> BlueLaserWeapon::createPool(Level* level)
 	{
 		const std::string texturePath = AssetConfig::getInstance().getResource(AssetKey::Texture::BLUELASER);
-		//LOG("bullet sprite load with : %s", texturePath.c_str());
 		shared<sf::Texture> texture = AssetCache::getInstance().loadTexture(texturePath);
-		return BulletPool<BlueLaserBullet>(level, texture, (size_t)1);
+		return BulletPool<BlueLaserBullet>(level, texture, (size_t)50);
 	}
 
-	void BlueLaserWeapon::update(float deltaTime, sf::RenderWindow& window)
+	void BlueLaserWeapon::tick(float deltaTime)
 	{
-		mPool.update(deltaTime, window);
+		mPool.tick(deltaTime);
+	}
+
+	void BlueLaserWeapon::render(sf::RenderWindow& window)
+	{
+		mPool.render(window);
+		Actor::render(window);
 	}
 
 	// ISHOOTABLE

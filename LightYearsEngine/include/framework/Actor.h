@@ -16,16 +16,16 @@ namespace ly
 		//Actor(Level* mMasterLevel, const std::string& texturePath); // ="");
 		Actor(Level* level, shared<sf::Texture> texture);
 		Actor(Actor&& other) noexcept;
-		~Actor();
+		virtual ~Actor() ;
+
+		virtual void render(sf::RenderWindow& window);
+		virtual void tick(float deltaTime);
 
 		void setTexture(shared<sf::Texture> texture);
-		void render(sf::RenderWindow& window);
-
-		//void beginPlayInternal();
 		void beginPlay();
 
+		//void beginPlayInternal();
 		//void tickInternal(float deltaTime);
-		virtual void tick(float deltaTime);
 
 		void setActorLocation(const sf::Vector2f& location);
 		void setActorRotation(const sf::Angle rotation);
@@ -49,7 +49,6 @@ namespace ly
 	private:
 		Level* mLevel;
 		bool mBeginPlay;
-		
 		//std::string texturePath;
 		shared<sf::Texture> mTexture; // we dont want to load the texture multiple times for each actors
 		sf::Sprite mSprite;
