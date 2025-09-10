@@ -60,7 +60,7 @@ namespace ly
 		// std::remove_if combines all the deletion into a single pass O(N)
 		mActors.erase(std::remove_if(
 			mActors.begin(), mActors.end(),
-			[](const shared<Actor>& actor) { return actor->IsPendingDestroy(); }),
+			[](const shared<Actor>& actor) { return actor->isPendingDestroy(); }),
 			mActors.end());
 
 		for(const auto& actor : mActors)
@@ -100,7 +100,7 @@ namespace ly
 
 	void Level::tick(float deltaTime)
 	{
-		//LOG("level tick internal");
+		if(!mBeginPlay) beginPlay();
 
 		processPendingActors();
 		updateActors(deltaTime);
@@ -117,7 +117,7 @@ namespace ly
 
 	bool Level::isTextureExtensionFileValid(const std::string& filename) const
 	{
-		static const set<std::string> validExtensions = {"png", "jpg", "jpeg"};
+		static const Set<std::string> validExtensions = {"png", "jpg", "jpeg"};
 
 		std::filesystem::path filepath(filename);
 		std::string extension = filepath.extension().string();
@@ -173,7 +173,7 @@ namespace ly
 
 	void Level::render(sf::RenderWindow& window)
 	{
-		std::for_each(mActors.rbegin(), mActors.rend(),[&window](const shared<Actor>& actor) { actor->render(window); });
+		std::for_each(mActors.rbegin(), mActors.rend(), [&window](const shared<Actor>& actor) { actor->render(window); });
 		//for(const shared<Actor>& actor : mActors)
 		//{
 		//	actor->render(window);

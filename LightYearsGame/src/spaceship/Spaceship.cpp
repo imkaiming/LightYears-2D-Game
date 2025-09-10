@@ -3,8 +3,8 @@
 
 namespace ly
 {
-	Spaceship::Spaceship(Level* mLevel, shared<sf::Texture> texture, float speed) 
-		: Actor{mLevel, texture},
+	Spaceship::Spaceship(Level* level, shared<sf::Texture> texture, float speed)
+		: Actor{level, texture},
 		mVelocity{}, mSpeed{speed} //,mSpeed{20.f}
 	{
 
@@ -37,6 +37,11 @@ namespace ly
 	sf::Vector2f Spaceship::getVelocity() const
 	{
 		return mVelocity;
+	}
+
+	void Spaceship::beginPlay()
+	{
+		Actor::beginPlay();
 	}
 
 	void Spaceship::setSpeed(const float speed)

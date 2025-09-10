@@ -4,6 +4,8 @@
 
 namespace ly
 {
+	//AssetCache* AssetCache::instance = nullptr;
+
 	AssetCache& AssetCache::getInstance()
 	{
 		//LOG("getInstance() called");

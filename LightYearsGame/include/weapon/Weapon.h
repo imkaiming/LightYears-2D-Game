@@ -34,7 +34,7 @@ namespace ly
 		bool mCanShoot;
 		int mAmmoMag;
 		Actor* mOwner;
-		//Level* mLevel;
+		//weak<Level> mLevel;
 		sf::Clock mCoolDownClock;
 
 	};

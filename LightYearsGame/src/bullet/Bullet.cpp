@@ -9,6 +9,12 @@ namespace ly
 		setActive(false);
 	}
 
+	void Bullet::beginPlay()
+	{
+		Actor::beginPlay();
+		
+	}
+
 	void Bullet::tick(float deltaTime)
 	{
 		//Actor::tick(deltaTime);

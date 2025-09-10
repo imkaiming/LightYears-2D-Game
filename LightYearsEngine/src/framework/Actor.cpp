@@ -3,29 +3,36 @@
 #include "framework/Core.h"
 #include "framework/Utility.h"
 
+#include <box2d/box2d.h>
+
 namespace ly
 {
 	Actor::Actor(Level* level, shared<sf::Texture> texture):
 		mLevel{level},
 		mTexture{texture},
 		mBeginPlay{false},
-		mSprite{*texture}
+		mSprite{*texture},
+		mPhysicEnable{false},
+		mPhysicBody{b2_nullBodyId}
 	{
 		setTexture(mTexture);
 	}
 
 	Actor::Actor(Actor&& other) noexcept
 		:mBeginPlay{other.mBeginPlay},
-		mLevel{other.mLevel},
+		mLevel{std::move(mLevel)},
+		mPhysicEnable{other.mPhysicEnable},
 		mTexture{std::move(other.mTexture)},
-		mSprite{std::move(other.mSprite)}
+		mSprite{std::move(other.mSprite)},
+		mPhysicBody{other.mPhysicBody}
 	{
-		other.mLevel = nullptr;
+		//other.mLevel = nullptr;
 	}
 
 	Actor::~Actor()
 	{
-		mLevel = nullptr;
+		PhysicSystem::getInstance().removeListener(mPhysicBody);
+		//mLevel = nullptr;
 	}
 
 	//void Actor::beginPlayInternal()
@@ -37,9 +44,8 @@ namespace ly
 		if(!mBeginPlay)
 		{
 			mBeginPlay = true;
-			//beginPlayInternal();
+			setEnablePhysic(true);
 		}
-
 		//LOG("actor begin play");/
 	}
 
@@ -49,14 +55,19 @@ namespace ly
 	//}
 	void Actor::tick(float deltaTime)
 	{
-		if(IsPendingDestroy()) return;
+		if(isPendingDestroy()) return;
 		//LOG("actor tick");
 	}
 
+	void Actor::toDestroy()
+	{
+		Object::toDestroy();
+		setEnablePhysic(false);
+	}
 
 	void Actor::render(sf::RenderWindow& window)
 	{
-		if(IsPendingDestroy()) return;
+		if(isPendingDestroy()) return;
 		window.draw(mSprite);
 	}
 
@@ -73,11 +84,13 @@ namespace ly
 	void Actor::setActorLocation(const sf::Vector2f& location)
 	{
 		mSprite.setPosition(location);
+		updatePhysicBodyTransform();
 	}
 
 	void Actor::setActorRotation(const sf::Angle rotation)
 	{
 		mSprite.setRotation(rotation);
+		updatePhysicBodyTransform();
 	}
 
 	void Actor::addActorLocationOffset(const sf::Vector2f& offset)
@@ -144,10 +157,10 @@ namespace ly
 		//LOG("posX = %.f", posX);
 		//LOG("posY = %.f", posY);
 
-		if(posX < - actorWidth || posX > windowWidth + actorWidth)
+		if(posX < -actorWidth || posX > windowWidth + actorWidth)
 			return true;
 
-		if(posY < - actorHeight || posY > windowHeight + actorHeight)
+		if(posY < -actorHeight || posY > windowHeight + actorHeight)
 			return true;
 		return false;
 	}
@@ -155,5 +168,43 @@ namespace ly
 	sf::Sprite& Actor::getSprite()
 	{
 		return mSprite;
+	}
+
+	void Actor::setEnablePhysic(bool enable)
+	{
+		mPhysicEnable = enable;
+		if(mPhysicEnable && B2_IS_NULL(mPhysicBody))
+		{
+			mPhysicBody = PhysicSystem::getInstance().addListener(this);
+
+		} else if(!mPhysicEnable && B2_IS_NON_NULL(mPhysicBody))
+		{
+			PhysicSystem::getInstance().removeListener(mPhysicBody);
+			mPhysicBody = b2_nullBodyId;
+		}
+	}
+
+	void Actor::updatePhysicBodyTransform()
+	{
+		if(B2_IS_NON_NULL(mPhysicBody))
+		{
+			float physicScale = PhysicSystem::getInstance().getPhysicScale();
+			b2Vec2 position{getActorLocation().x * physicScale, getActorLocation().y * physicScale};
+
+			sf::Vector2 vectRotation = rotationToVector(getActorRotation().asDegrees());
+			b2Rot rotation{vectRotation.x, vectRotation.y};
+			//LOG("position x = %f, position x = %f", position.x, position.y);
+			b2Body_SetTransform(mPhysicBody, position, rotation);
+		}
+	}
+
+
+	void Actor::onActorBeginOverlap(Actor* actor)
+	{
+		LOG("begin overlap");
+	}
+	void Actor::onActorEndOverlap(Actor* actor)
+	{
+		LOG("end overlap");
 	}
 }

@@ -10,7 +10,7 @@ namespace ly
 
 	//AssetConfig* AssetConfig::instance = nullptr;
 	//using jsonValue = std::variant<std::string, int, double, bool>;
-	AssetConfig* AssetConfig::instance = nullptr;
+	//AssetConfig* AssetConfig::instance = nullptr;
 
 	AssetConfig& AssetConfig::getInstance()
 	{

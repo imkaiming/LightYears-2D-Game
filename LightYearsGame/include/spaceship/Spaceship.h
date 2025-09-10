@@ -9,7 +9,7 @@ namespace ly
 	class Spaceship: public Actor, public IMovable
 	{
 	public:
-		Spaceship(Level* mLevel, shared<sf::Texture> texture, float speed);
+		Spaceship(Level* level, shared<sf::Texture> texture, float speed);
 		~Spaceship() override = default;
 		void tick(float deltaTime) override;
 		void render(sf::RenderWindow& window) override;
@@ -23,7 +23,7 @@ namespace ly
 		sf::Vector2f getVelocity() const override;
 
 		//void attack();
-
+		void beginPlay() override;
 	protected:
 
 		sf::Vector2f mVelocity;

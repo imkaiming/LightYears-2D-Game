@@ -37,11 +37,11 @@ namespace ly
 		AssetConfig() = default;
 		~AssetConfig() = default;
 
-		static AssetConfig* instance;
+		//static AssetConfig* instance;
 
 		void loadSection(const json& jsonObj, const std::string& section);
 
-		dictionary<std::string, std::string> mResourcePaths{};
+		Dictionary<std::string, std::string> mResourcePaths{};
 
 
 	};

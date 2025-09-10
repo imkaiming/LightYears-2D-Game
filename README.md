@@ -35,3 +35,9 @@ the code.
 
 
 Added Interfaces for code modularity for polymorphism.
+
+
+There might be some coupling
+
+we use 2dbox 3.1.1 instead of the 2.4.1
+I used sfml 3.0.0 instead of 2.5.1

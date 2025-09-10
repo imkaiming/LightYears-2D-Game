@@ -8,14 +8,16 @@ namespace ly
 {
 	class Actor;
 	class Player;
+	class Spaceship; // temp
 	class GameApplication:public Application
 	{
 	public:
 		GameApplication();
 		~GameApplication();
 
-		//void tickInternal(float deltaTime) override;
+		void tick(float deltaTime) override;
 	private:
+		weak<Spaceship> meteor2; // temp
 		float counter;
 		weak<Player> player;
 		weak<Level> mLevel;

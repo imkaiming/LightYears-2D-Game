@@ -32,31 +32,6 @@ set(FETCHCONTENT_FULLY_DISCONNECTED OFF)  # After first download : set this to O
 set(BUILD_SHARED_LIBS OFF)
 
 
-FetchContent_Declare(
-	${SFML_LIB_NAME}
-	GIT_REPOSITORY	https://github.com/SFML/SFML	# the master sfml
-	GIT_TAG 3.0.0								# the version of git
-	GIT_SHALLOW TRUE								# repos can link to other repos : deep copy
-	SOURCE_DIR ${CMAKE_SOURCE_DIR}/external/sfml
-)
-
-
-set(JSON_LIB_NAME json)
-set(JSON_BuildTests OFF CACHE INTERNAL "")
-set(JSON_Install OFF CACHE INTERNAL "")
-
-FetchContent_Declare(
-	${JSON_LIB_NAME}
-    GIT_REPOSITORY https://github.com/nlohmann/json
-    GIT_TAG v3.11.3
-	GIT_SHALLOW TRUE
-	SOURCE_DIR ${CMAKE_SOURCE_DIR}/external/json
-)
-
-#message(STATUS "Downloading external dependencies...")
-FetchContent_MakeAvailable(${SFML_LIB_NAME} ${JSON_LIB_NAME})
-
-
 # create a custom variable.
 set(LIGHT_YEARS_ENGINE_TARGET_NAME LightYearsEngine)
 set(LIGHT_YEARS_GAME_TARGET_NAME LightYearsGame)

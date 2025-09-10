@@ -3,7 +3,7 @@
     "player": "SpaceShooterRedux/PNG/playerShip1_blue.png",
     "bluelaser": "SpaceShooterRedux/PNG/Lasers/laserBlue01.png",
     "gun00": "SpaceShooterRedux/PNG/Parts/gun00.png",
-    "background": "textures/backgrounds/space_nebula.png",
+    "meteorbrownbig1": "SpaceShooterRedux/PNG/Meteors/meteorBrown_big1.png",
     "explosion": "textures/effects/explosion_01.png"
   },
   "sound": {

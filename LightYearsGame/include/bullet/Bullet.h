@@ -8,6 +8,7 @@ namespace ly
 	{
 	public:
 		Bullet(Level* level, shared<sf::Texture> texture, float speed);
+		void beginPlay() override;
 
 		void tick(float deltaTime) override;
 		void reset();

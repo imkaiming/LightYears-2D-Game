@@ -22,7 +22,7 @@ namespace ly
 	// we dont want to destroy right away the object cause 
 	// we dont want to mess with the current loop iteration
 	// it'll be called the next tick
-	bool Object::IsPendingDestroy() const
+	bool Object::isPendingDestroy() const
 	{
 		return mIsPendingDestroy;
 	}

@@ -14,6 +14,7 @@ namespace ly
 			throw std::runtime_error("Cannot spawnActor : " + texturePath + " is nullptr");
 
 		//LOG("actor created : texturePath = %s", texturePath.c_str());
+		//weak<Level> level = std::make_shared<Level>(*this);
 		shared<ActorType> newActor = std::make_shared<ActorType>(this, std::move(texture), args...);
 		mPendingActors.emplace_back(newActor);
 		return newActor;

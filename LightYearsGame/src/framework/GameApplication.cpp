@@ -19,6 +19,7 @@ namespace ly
 		counter{0.f},
 		mLevel{loadLevel<Level>()}
 	{
+
 		AssetConfig::getInstance().loadFromFile("assets.json");
 		AssetConfig::getInstance().printAll();
 		AssetCache::getInstance().setAssetRootDirectory(GetResourceDir());
@@ -28,15 +29,16 @@ namespace ly
 		player.lock()->setActorLocation(sf::Vector2f(getWindowSize().x / 2, getWindowSize().y / 2));
 		player.lock()->setActorRotation(sf::degrees(0.f));
 		player.lock()->setVelocity(sf::Vector2f(0, -2.f));
-		player.lock()->initWeapon();
-		
+		//player.lock()->initWeapon();
 
-		//mLevel.lock()->test();
-		//weak<Actor> test = mLevel.lock()->spawnActor<Actor>(AssetConfig::getInstance().getResource(AssetKey::Texture::BLUELASER));
-		//test.lock()->setActorLocation({400, 400});
+		weak<Spaceship> meteor1 = mLevel.lock()->spawnActor<Spaceship>(AssetConfig::getInstance().getResource(AssetKey::Texture::METEORBROWNBIG1), 20.f);
+		meteor1.lock()->setActorLocation(sf::Vector2f{100.f, 100.f});
+
+		meteor2 = mLevel.lock()->spawnActor<Spaceship>(AssetConfig::getInstance().getResource(AssetKey::Texture::METEORBROWNBIG1), 20.f);
+		meteor2.lock()->setActorLocation(sf::Vector2f{150.f, 150.f});
+
+
 		AssetCache::getInstance().printAll();
-
-
 	}
 
 	GameApplication::~GameApplication()
@@ -44,12 +46,16 @@ namespace ly
 	}
 
 
-	//void GameApplication::tickInternal(float deltaTime)
-	//{
-		//if(counter > 3.f)
-		//{
-		//	currentLevel.lock()->printAll();
-		//}
-	//}
+	void GameApplication::tick(float deltaTime)
+	{
+		Application::tick(deltaTime);
+
+		counter += deltaTime;
+		if(counter >= 3.f && meteor2.lock()) 
+		{
+			meteor2.lock()->toDestroy();
+			meteor2.reset(); 
+		}
+	}
 
 }

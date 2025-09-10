@@ -22,9 +22,10 @@ namespace ly
 
 		sf::Vector2u getWindowSize() const;
 		sf::RenderWindow& getWindow();
+
+		virtual void tick(float deltaTime);
 	private:
 		void render();
-		void tick(float deltaTime);
 
 		//virtual void tickInternal(float deltaTime);
 		virtual void renderInternal();

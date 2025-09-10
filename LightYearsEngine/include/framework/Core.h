@@ -28,19 +28,19 @@ namespace ly
 	// this is an ordered map
 	// Pr is a predicat/rule that sort the map
 	template<typename key, typename val, typename Pr = std::less<key>>
-	using map = std::map<key, val, Pr>;
+	using Map = std::map<key, val, Pr>;
 
+	// if you want to avoid potential duplicates in your data structure
 	template <typename Key, typename Hash = std::hash<Key>, typename KeyEqual = std::equal_to<Key>, typename Allocator = std::allocator<Key>>
-	using set = std::unordered_set<Key, Hash, KeyEqual, Allocator>;
-
+	using Set = std::unordered_set<Key, Hash, KeyEqual, Allocator>;
 
 	// the hash takes an object and returns an unique index
 	template<typename key, typename val, typename Hasher = std::hash<key>>
-	using dictionary = std::unordered_map<key, val, Hasher>;
+	using Dictionary = std::unordered_map<key, val, Hasher>;
 
 
 #define LOG(M,...) printf(M "\n", ##__VA_ARGS__)
-//#define PRINTLN(...) std::println(__VA_ARGS__)
+	//#define PRINTLN(...) std::println(__VA_ARGS__)
 #define PRINT(...) (std::cout << __VA_ARGS__ << std::endl)
 
 }

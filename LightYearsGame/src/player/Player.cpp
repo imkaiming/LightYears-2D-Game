@@ -34,7 +34,8 @@ namespace ly
 	{
 		setVelocity(mMoveInput * mSpeed);
 		//mWeapon.lock()->addActorLocationOffset(mMoveInput * mSpeed);
-		mWeapon.lock()->setActorLocation(getActorLocation() + mRelativeWeaponPostion);
+		if(mWeapon.lock())
+			mWeapon.lock()->setActorLocation(getActorLocation() + mRelativeWeaponPostion);
 	}
 
 	// HANDLE PLAYER INPUTS //

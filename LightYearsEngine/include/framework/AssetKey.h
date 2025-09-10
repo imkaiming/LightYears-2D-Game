@@ -5,7 +5,7 @@ namespace AssetKey
         constexpr const char* PLAYER = "texture.player";
         constexpr const char* BLUELASER = "texture.bluelaser";
         constexpr const char* GUN00 = "texture.gun00";
-        constexpr const char* BACKGROUND = "texture.background";
+        constexpr const char* METEORBROWNBIG1 = "texture.meteorbrownbig1";
         constexpr const char* EXPLOSION = "texture.explosion";
     }
 

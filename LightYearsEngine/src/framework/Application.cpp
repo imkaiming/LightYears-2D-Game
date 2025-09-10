@@ -1,7 +1,7 @@
 #include "framework/Application.h"
 #include "framework/Core.h"
 #include "framework/Level.h"
-
+#include "framework/PhysicSystem.h"
 
 namespace ly
 {
@@ -60,9 +60,10 @@ namespace ly
 	{
 		if(mLevel)
 		{
-			mLevel->beginPlay();
 			mLevel->tick(deltaTime);
 		}
+		PhysicSystem::getInstance().update(deltaTime);
+
 	}
 
 	// system tick level
