@@ -1,6 +1,6 @@
 #pragma once
 #include "framework/Actor.h"
-//#include "framework/Core.h"
+#include "gameplay/Health.h"
 #include "interface/IMovable.h"
 
 /* Spaceship class is responsible of the moving part of the actor */
@@ -28,7 +28,7 @@ namespace ly
 
 		sf::Vector2f mVelocity;
 		float mSpeed;
-
+		Health mHealth;
 	private:
 	};
 }

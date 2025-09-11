@@ -44,7 +44,6 @@ namespace ly
 		if(!mBeginPlay)
 		{
 			mBeginPlay = true;
-			setEnablePhysic(true);
 		}
 		//LOG("actor begin play");/
 	}
