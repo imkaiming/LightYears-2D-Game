@@ -1,19 +1,19 @@
 #include "framework/Actor.h"
 #include "framework/Level.h"
-#include "framework/Core.h"
 #include "framework/Utility.h"
 
 #include <box2d/box2d.h>
 
 namespace ly
 {
-	Actor::Actor(Level* level, shared<sf::Texture> texture):
+	Actor::Actor(weak<Level>  level, shared<sf::Texture> texture):
 		mLevel{level},
 		mTexture{texture},
 		mBeginPlay{false},
 		mSprite{*texture},
 		mPhysicEnable{false},
-		mPhysicBody{b2_nullBodyId}
+		mPhysicBody{b2_nullBodyId},
+		mTeamId{getNeutralTeamId()}
 	{
 		setTexture(mTexture);
 	}
@@ -24,7 +24,8 @@ namespace ly
 		mPhysicEnable{other.mPhysicEnable},
 		mTexture{std::move(other.mTexture)},
 		mSprite{std::move(other.mSprite)},
-		mPhysicBody{other.mPhysicBody}
+		mPhysicBody{other.mPhysicBody},
+		mTeamId{other.mTeamId}
 	{
 		//other.mLevel = nullptr;
 	}
@@ -129,10 +130,10 @@ namespace ly
 
 	sf::Vector2u Actor::getWindowSize() const
 	{
-		return mLevel->getWindowSize();
+		return mLevel.lock()->getWindowSize();
 	}
 
-	Level* Actor::getLevel() const
+	weak<Level> Actor::getLevel() const
 	{
 		return mLevel;
 	}
@@ -144,8 +145,8 @@ namespace ly
 
 	bool Actor::isOutOfWindowBounds() const
 	{
-		float windowWidth = mLevel->getWindowSize().x;
-		float windowHeight = mLevel->getWindowSize().y;
+		float windowWidth = mLevel.lock()->getWindowSize().x;
+		float windowHeight = mLevel.lock()->getWindowSize().y;
 
 		float actorWidth = mSprite.getGlobalBounds().size.x;
 		float actorHeight = mSprite.getGlobalBounds().size.y;
@@ -197,13 +198,25 @@ namespace ly
 		}
 	}
 
-
 	void Actor::onActorBeginOverlap(Actor* actor)
 	{
 		LOG("begin overlap");
 	}
+
 	void Actor::onActorEndOverlap(Actor* actor)
 	{
 		LOG("end overlap");
 	}
+
+	bool Actor::isOtherHostile(Actor* other) const
+	{
+		if(getTeamId() == getNeutralTeamId() || other->getTeamId() == getNeutralTeamId())
+		{
+			return false;
+		}
+
+		return getTeamId() != other->getTeamId();
+	}
+
+	void Actor::damageTaken(float amount) {}
 }

@@ -4,21 +4,26 @@
 
 namespace ly
 {
+	class Weapon;
 	class Bullet: public Actor
 	{
 	public:
-		Bullet(Level* level, shared<sf::Texture> texture, float speed);
+		Bullet(weak<Level>  level, weak<Weapon> weapon, shared<sf::Texture> texture, uint8_t mTeamId = getNeutralTeamId(), float speed = 1.f);
 		void beginPlay() override;
 
 		void tick(float deltaTime) override;
 		void reset();
-		//void render(sf::RenderWindow& window) override;
 		bool isActive() const;
 		void setActive(bool isActive);
-		//void setActorLocation(const sf::Vector2f& location) override;
+
+		void onActorBeginOverlap(Actor* actor) override;
+		void onActorEndOverlap(Actor* actor) override;
+
+		float getDamage();
 	protected:
 
 		void move(float deltaTime);
+		weak<Weapon> mWeapon;
 		float mSpeed;
 		bool mIsActive;
 	};

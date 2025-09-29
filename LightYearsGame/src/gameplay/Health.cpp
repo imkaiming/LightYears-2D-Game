@@ -27,6 +27,8 @@ namespace ly
 		{
 			healing(amount);
 		}
+
+		onHealthChanged.broadcast(amount, mHealth, mMaxHealth);
 	}
 
 	void Health::healing(float amount)
@@ -36,8 +38,14 @@ namespace ly
 
 	void Health::damaging(float amount)
 	{
-		LOG("damage: %f \thealth: %f", amount, mHealth);
+		//LOG("damage: %f \thealth: %f", amount, mHealth);
+		onDamageTaken.broadcast(amount, mHealth, mMaxHealth);
 
+	}
+
+	void Health::healthEmpty()
+	{
+		onHealthEmpty.broadcast();
 	}
 
 	void Health::setAlive(bool alive)

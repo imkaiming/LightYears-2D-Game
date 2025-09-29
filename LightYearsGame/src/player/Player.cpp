@@ -8,11 +8,11 @@
 
 namespace ly
 {
-	Player::Player(Level* level, shared<sf::Texture> mTexture):
+	Player::Player(weak<Level> level, shared<sf::Texture> mTexture):
 		Spaceship{level, mTexture, 20.f}, mRelativeWeaponPostion{sf::Vector2f{0.f, -40.f}},
 		mMoveInput{}, mWeapon{}//mWeapon{initWeapon()}
 	{
-		//initWeapon();
+		setTeamId(1);
 	}
 
 	void Player::tick(float deltaTime)
@@ -141,7 +141,9 @@ namespace ly
 	void Player::initWeapon()
 	{
 		const std::string texturePath = AssetConfig::getInstance().getResource(AssetKey::Texture::GUN00);
-		weak<Weapon> initWeapon = getLevel()->spawnActor<BlueLaserWeapon>(texturePath, this);
+		weak<Weapon> initWeapon = getLevel().lock()->spawnActor<BlueLaserWeapon>(
+			texturePath, 
+			std::static_pointer_cast<Actor>(getWeakFromThis().lock()));
 		initWeapon.lock()->setActorLocation({getActorLocation().x + 25, getActorLocation().y + 25});
 		equipWeapon(initWeapon);
 	}

@@ -1,18 +1,20 @@
 #include "bullet/Bullet.h"
 #include "framework/Actor.h"
+#include "weapon/Weapon.h"
 
 namespace ly
 {
-	Bullet::Bullet(Level* level, shared<sf::Texture> texture, float speed):
-		Actor{level, texture}, mSpeed{speed}, mIsActive{false}
+	Bullet::Bullet(weak<Level>  level, weak<Weapon> weapon, shared<sf::Texture> texture, uint8_t teamId, float speed):
+		Actor{level, texture}, mSpeed{speed}, mIsActive{false}, mWeapon{weapon}
 	{
+		setTeamId(teamId);
 		setActive(false);
 	}
 
 	void Bullet::beginPlay()
 	{
 		Actor::beginPlay();
-		
+
 	}
 
 	void Bullet::tick(float deltaTime)
@@ -62,6 +64,25 @@ namespace ly
 		//LOG("isActive = %d", isActive);
 		mIsActive = isActive;
 	}
+
+	void Bullet::onActorBeginOverlap(Actor* actor)
+	{
+		if(isOtherHostile(actor))
+		{
+			actor->damageTaken(getDamage());
+		}
+	}
+
+	void Bullet::onActorEndOverlap(Actor* actor)
+	{
+	}
+
+	float Bullet::getDamage()
+	{
+		return mWeapon.lock()->getDamage();
+	}
+
+
 
 	//void Bullet::setActorLocation(const sf::Vector2f& location)
 	//{

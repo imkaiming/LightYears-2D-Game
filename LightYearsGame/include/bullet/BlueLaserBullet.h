@@ -6,8 +6,8 @@ namespace ly
 {
 	class BlueLaserBullet: public Bullet
 	{
-	public : 
-		BlueLaserBullet(Level* level, shared<sf::Texture> texture);
-	private :
+	public:
+		BlueLaserBullet(weak<Level>  level, weak<Weapon> weapon, shared<sf::Texture> texture, uint8_t teamId);
+	private:
 	};
 }

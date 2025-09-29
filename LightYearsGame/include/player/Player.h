@@ -1,6 +1,7 @@
 #pragma once
 #include "spaceship/Spaceship.h"
 #include "interface/IWeaponHandler.h"
+#include "framework/Core.h"
 
 namespace ly
 {
@@ -9,7 +10,7 @@ namespace ly
 	class Player: public Spaceship, public IWeaponHandler
 	{
 	public:
-		Player(Level* level, shared<sf::Texture> mTexture);
+		Player(weak<Level> level, shared<sf::Texture> mTexture);
 		~Player() override = default;
 
 		void tick(float deltaTime) override;

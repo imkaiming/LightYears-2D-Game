@@ -17,7 +17,7 @@ namespace ly
 
 		void tick(float deltaTime) override;
 	private:
-		weak<Spaceship> meteor2; // temp
+		weak<Actor> meteor2; // temp
 		float counter;
 		weak<Player> player;
 		weak<Level> mLevel;

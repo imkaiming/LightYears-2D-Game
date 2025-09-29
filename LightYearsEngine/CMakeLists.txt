@@ -9,6 +9,7 @@ set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/AssetConfig.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/AssetCache.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/PhysicSystem.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Delegate.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Utility.cpp)
 
 set(HEADERS
@@ -19,6 +20,7 @@ set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Level.inl
     ${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Level.h
     ${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Actor.h 
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Delegate.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Object.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/AssetCache.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/AssetConfig.h

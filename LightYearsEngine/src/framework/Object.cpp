@@ -1,5 +1,4 @@
 #include "framework/Object.h"
-//#include "framework/Core.h"
 
 
 namespace ly
@@ -17,6 +16,7 @@ namespace ly
 	void Object::toDestroy()
 	{
 		mIsPendingDestroy = true;
+		onDestroy.broadcast(this);
 	}
 
 	// we dont want to destroy right away the object cause 
@@ -25,5 +25,16 @@ namespace ly
 	bool Object::isPendingDestroy() const
 	{
 		return mIsPendingDestroy;
+	}
+
+	weak<Object> Object::getWeakFromThis() 
+	{
+		return weak_from_this();
+	}
+
+	weak<const Object> Object::getWeakFromThis() const
+	{
+		return weak_from_this();
+
 	}
 }

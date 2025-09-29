@@ -15,7 +15,7 @@ namespace ly
 
 		//LOG("actor created : texturePath = %s", texturePath.c_str());
 		//weak<Level> level = std::make_shared<Level>(*this);
-		shared<ActorType> newActor = std::make_shared<ActorType>(this, std::move(texture), args...);
+		shared<ActorType> newActor = std::make_shared<ActorType>(this->weak_from_this(), std::move(texture), args...);
 		mPendingActors.emplace_back(newActor);
 		return newActor;
 		//return weak<ActorType> empty{};

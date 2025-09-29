@@ -1,15 +1,15 @@
 #pragma once
-#include "framework/Core.h"
-
 #include <SFML/Graphics/Vertex.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <memory>
 
+#include "framework/Core.h"
 namespace ly
 {// eviter les dependances circulaires. Compilation plus rapide
 	class Actor;
 	class Application; // forward declaration : utile pour les pointeurs ou les references
 
-	class Level
+	class Level : public std::enable_shared_from_this<Level>
 	{
 	public:
 		Level(Application* app);
@@ -26,7 +26,7 @@ namespace ly
 		void printAll();
 		sf::Vector2u getWindowSize() const;
 
-		//void test();
+		weak<Level> getWeakFromThis();
 
 	private:
 

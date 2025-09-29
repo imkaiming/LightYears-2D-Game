@@ -6,7 +6,7 @@
 
 namespace ly
 {
-	Weapon::Weapon(Level* level, shared<sf::Texture> texture, Actor* owner, float fireRate, float damage, int ammoMag):
+	Weapon::Weapon(weak<Level> level, shared<sf::Texture> texture, weak<Actor> owner, float fireRate, float damage, int ammoMag):
 		Actor{level, texture}, mOwner{owner}, mFireRate{fireRate}, mDamage{damage}, mAmmoMag{ammoMag},
 		mCanShoot{true}, mCoolDownClock{}//, mLevel{level}
 	{

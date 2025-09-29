@@ -1,6 +1,7 @@
 #pragma once
 
 #include "framework/Object.h"
+#include "framework/Core.h"
 #include "framework/AssetCache.h"
 #include "framework/AssetConfig.h"
 #include "framework/PhysicSystem.h"
@@ -18,30 +19,29 @@ namespace ly
 
 	class Level;
 	//class b2BodyId;
-	class Actor : public Object
+	class Actor: public Object
 	{
 	public:
 		//Actor(Level* mMasterLevel, const std::string& texturePath); // ="");
-		Actor(Level* level, shared<sf::Texture> texture);
+		Actor(weak<Level>  level, shared<sf::Texture> texture);
 		Actor(Actor&& other) noexcept;
-		virtual ~Actor() ;
+		virtual ~Actor();
 
 		virtual void render(sf::RenderWindow& window);
 		virtual void tick(float deltaTime);
 
 		void setTexture(shared<sf::Texture> texture);
 		virtual void beginPlay();
+		void toDestroy() override;
 
-		//void beginPlayInternal();
-		//void tickInternal(float deltaTime);
-
+		// SFML
 		void setActorLocation(const sf::Vector2f& location);
 		void setActorRotation(const sf::Angle rotation);
 		void addActorLocationOffset(const sf::Vector2f& offset);
 		void addActorRotationOffset(const sf::Angle offset);
 
 		sf::Vector2f getActorLocation() const;
-		sf::Angle getActorRotation() const ;
+		sf::Angle getActorRotation() const;
 		sf::Vector2f getActorForwardDirection() const;
 		sf::Vector2f getActorRightDirection() const;
 		sf::FloatRect getGlobalBounds() const;
@@ -49,19 +49,27 @@ namespace ly
 		void centerPivot();
 
 		sf::Vector2u getWindowSize() const;
-		Level* getLevel() const;
+		weak<Level> getLevel() const;
 		sf::Sprite& getSprite();
 
-		bool isOutOfWindowBounds() const; 
+		bool isOutOfWindowBounds() const;
 
+		// box2d
 		void setEnablePhysic(bool enable);
 		virtual void onActorBeginOverlap(Actor* actor);
 		virtual void onActorEndOverlap(Actor* actor);
 
-		void toDestroy() override;
+		// team managment 
+		static uint8_t getNeutralTeamId() { return neutralTeamId; }
+		uint8_t getTeamId() const { return mTeamId; }
+		bool isOtherHostile(Actor* other) const;
+		void setTeamId(uint8_t teamId) { mTeamId = teamId; }
+		virtual void damageTaken(float amount);
+
+
 	private:
 		void updatePhysicBodyTransform();
-		Level* mLevel;
+		weak<Level> mLevel;
 		bool mBeginPlay;
 		//std::string texturePath;
 		shared<sf::Texture> mTexture; // we dont want to load the texture multiple times for each actors
@@ -69,5 +77,9 @@ namespace ly
 
 		bool mPhysicEnable;
 		b2BodyId mPhysicBody;
+
+		uint8_t mTeamId;
+
+		const static uint8_t neutralTeamId = 255;
 	};
 }

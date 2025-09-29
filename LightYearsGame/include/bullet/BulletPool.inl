@@ -5,7 +5,7 @@
 namespace ly
 {
 	template<typename BulletType>
-	inline BulletPool<BulletType>::BulletPool(Level* level, shared<sf::Texture> texture, size_t length):
+	inline BulletPool<BulletType>::BulletPool(weak<Level> level, weak<Actor>owner, weak<Weapon> weapon, shared<sf::Texture> texture, size_t length):
 		mLevel{level}, mLength{length}//, mTexturePath{texturePath}
 	{
 		//LOG("texture path : %s", texturePath.c_str());
@@ -16,7 +16,7 @@ namespace ly
 		//shared<sf::Texture> texture = AssetCache::getInstance().loadTexture(mTexturePath);
 		mBullets.reserve(length);
 		std::generate_n(std::back_inserter(mBullets), mLength,
-						[level, texture]() { return std::make_unique<BulletType>(level, texture); }
+						[level, owner, weapon, texture]() { return std::make_unique<BulletType>(level, weapon, texture, owner.lock()->getTeamId()); }
 		);
 
 		std::for_each(mBullets.begin(), mBullets.end(),

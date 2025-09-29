@@ -1,4 +1,5 @@
 #pragma once
+#include "framework/Delegate.h"
 
 namespace ly
 {
@@ -12,9 +13,17 @@ namespace ly
 		bool isAlive() const;
 		void setAlive(bool alive);
 
+		Delegate<float, float, float> onHealthChanged;
+		Delegate<float, float, float> onDamageTaken;
+		Delegate<> onHealthEmpty;
+
 	private:
 		void healing(float amount);
 		void damaging(float amount);
+		void healthEmpty();
+
+
+
 
 		bool mAlive;
 		float mHealth, mMaxHealth;

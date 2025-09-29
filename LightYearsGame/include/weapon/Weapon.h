@@ -13,7 +13,7 @@ namespace ly
 	class Weapon: public Actor, public IShootable
 	{
 	public:
-		Weapon(Level* level, shared<sf::Texture> texture, Actor* owner, float fireRate, float damage, int ammoMag);
+		Weapon(weak<Level> level, shared<sf::Texture> texture, weak<Actor> owner, float fireRate, float damage, int ammoMag);
 		~Weapon() override = default;
 
 		virtual void tick(float deltaTime) = 0;
@@ -24,6 +24,7 @@ namespace ly
 
 		void setFireRate(float fireRate) override;
 		float getFireRate() const override;
+		weak<Actor> getOwner() const { return mOwner; };
 		float getDamage() const override;
 		bool isActive() const override;
 		sf::Clock getClock() const;
@@ -33,7 +34,7 @@ namespace ly
 		float mDamage;
 		bool mCanShoot;
 		int mAmmoMag;
-		Actor* mOwner;
+		weak<Actor> mOwner;
 		//weak<Level> mLevel;
 		sf::Clock mCoolDownClock;
 

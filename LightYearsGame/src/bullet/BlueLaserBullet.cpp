@@ -3,8 +3,8 @@
 
 namespace ly
 {
-	BlueLaserBullet::BlueLaserBullet(Level* level, shared<sf::Texture> texture):
-		Bullet{level, texture, 500.f}
+	BlueLaserBullet::BlueLaserBullet(weak<Level>  level, weak<Weapon> weapon, shared<sf::Texture> texture, uint8_t teamId):
+		Bullet{level, weapon, texture, teamId, 500.f}
 	{
 	}
 }

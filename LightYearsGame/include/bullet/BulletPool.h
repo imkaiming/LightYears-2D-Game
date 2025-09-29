@@ -14,7 +14,7 @@ namespace ly
 	{
 	public:
 		//BulletPool(Level* level, const std::string& texturePath, size_t lenght);
-		BulletPool(Level* level, shared<sf::Texture> texturePath, size_t lenght);
+		BulletPool(weak<Level> level, weak<Actor> owner, weak<Weapon> weapon, shared<sf::Texture> texturePath, size_t lenght);
 
 		// every tick the active bullets still move even if we dont shoot
 		void tick(float deltaTime)
@@ -72,7 +72,7 @@ namespace ly
 	private:
 		List<unique<BulletType>> mBullets;
 		typename List<unique<BulletType>>::iterator mIterator;
-		Level* mLevel;
+		weak<Level> mLevel;
 		size_t mLength;
 		//const std::string& mTexturePath;
 		// bullets managment here

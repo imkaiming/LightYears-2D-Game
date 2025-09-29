@@ -180,6 +180,11 @@ namespace ly
 		//}
 	}
 
+	weak<Level> Level::getWeakFromThis()
+	{
+		return shared_from_this();
+	}
+
 	void Level::printAll()
 	{
 		AssetCache::getInstance().printAll();

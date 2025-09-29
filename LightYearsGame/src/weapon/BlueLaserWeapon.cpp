@@ -7,10 +7,9 @@
 
 namespace ly
 {
-	BlueLaserWeapon::BlueLaserWeapon(Level* level, shared<sf::Texture> texture, Actor* owner):
-		//mTexturePath{},
+	BlueLaserWeapon::BlueLaserWeapon(weak<Level> level, shared<sf::Texture> texture, weak<Actor> owner):
 		Weapon{level, texture, owner, 0.2f, 50.f, 100},
-		mPool{createPool(level)}
+		mPool{createPool(level, owner)}
 	{
 		//shared<sf::Texture> texture = std::make_shared<sf::Texture>(mTexturePath);
 		//BlueLaserBullet b(level, std::move(texture));
@@ -19,11 +18,11 @@ namespace ly
 
 	//BlueLaserWeapon::~BlueLaserWeapon() {};
 
-	BulletPool<BlueLaserBullet> BlueLaserWeapon::createPool(Level* level)
+	BulletPool<BlueLaserBullet> BlueLaserWeapon::createPool(weak<Level> level, weak<Actor> owner)
 	{
 		const std::string texturePath = AssetConfig::getInstance().getResource(AssetKey::Texture::BLUELASER);
 		shared<sf::Texture> texture = AssetCache::getInstance().loadTexture(texturePath);
-		return BulletPool<BlueLaserBullet>(level, texture, (size_t)50);
+		return BulletPool<BlueLaserBullet>(level, owner, std::static_pointer_cast<Weapon>(getWeakFromThis().lock()), texture, (size_t)50);
 	}
 
 	void BlueLaserWeapon::tick(float deltaTime)
@@ -44,7 +43,7 @@ namespace ly
 		if(canShoot() && !isActive())
 		{
 			mCoolDownClock.restart();
-			mPool.shoot(mOwner->getActorLocation(), mOwner->getActorRotation());
+			mPool.shoot(mOwner.lock()->getActorLocation(), mOwner.lock()->getActorRotation());
 		}
 	}
 }
