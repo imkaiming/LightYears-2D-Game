@@ -9,12 +9,12 @@ namespace ly
 	{
 		setTeamId(teamId);
 		setActive(false);
+		setEnablePhysic(false);
 	}
 
 	void Bullet::beginPlay()
 	{
 		Actor::beginPlay();
-
 	}
 
 	void Bullet::tick(float deltaTime)
@@ -22,12 +22,10 @@ namespace ly
 		//Actor::tick(deltaTime);
 		if(!mIsActive) return;
 		move(deltaTime);
+
 		if(isOutOfWindowBounds())
 		{
-			//toDestroy();
-			//setActive(false);
 			setActive(false);
-
 		}
 	}
 
@@ -61,20 +59,23 @@ namespace ly
 		{
 			getSprite().setColor(sf::Color(255, 255, 255, 0));
 		}
-		//LOG("isActive = %d", isActive);
 		mIsActive = isActive;
 	}
 
 	void Bullet::onActorBeginOverlap(Actor* actor)
 	{
+		Actor::onActorBeginOverlap(actor);
 		if(isOtherHostile(actor))
 		{
 			actor->damageTaken(getDamage());
 		}
+
+		//setActive(false);
 	}
 
 	void Bullet::onActorEndOverlap(Actor* actor)
 	{
+		//Actor::onActorEndOverlap(actor);
 	}
 
 	float Bullet::getDamage()

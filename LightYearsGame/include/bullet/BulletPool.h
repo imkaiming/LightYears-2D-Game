@@ -13,7 +13,6 @@ namespace ly
 	class BulletPool
 	{
 	public:
-		//BulletPool(Level* level, const std::string& texturePath, size_t lenght);
 		BulletPool(weak<Level> level, weak<Actor> owner, weak<Weapon> weapon, shared<sf::Texture> texturePath, size_t lenght);
 
 		// every tick the active bullets still move even if we dont shoot
@@ -54,13 +53,12 @@ namespace ly
 		{
 			if(mIterator == mBullets.end())
 			{
-				//LOG("reset");
 				mIterator = mBullets.begin();
 			}
 			if(mIterator->get()->isActive() == false)
 			{
-				//LOG("fire");
 				mIterator->get()->setActive(true);
+				mIterator->get()->setEnablePhysic(true);
 				mIterator->get()->setActorLocation(weaponPositions);
 				mIterator->get()->setActorRotation(weaponRotation);
 			}
@@ -74,7 +72,6 @@ namespace ly
 		typename List<unique<BulletType>>::iterator mIterator;
 		weak<Level> mLevel;
 		size_t mLength;
-		//const std::string& mTexturePath;
 		// bullets managment here
 	};
 }

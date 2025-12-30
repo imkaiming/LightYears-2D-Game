@@ -24,8 +24,8 @@ namespace ly
 
 		void damageTaken(float amount) override;
 		void beginPlay() override;
-	protected:
 
+	protected:
 		virtual void onHealthChanged(float amount, float health, float maxHealth);
 		virtual void onDamageTaken(float amount, float health, float maxHealth);
 		virtual void explode();
@@ -34,8 +34,8 @@ namespace ly
 		float mSpeed;
 		Health mHealth;
 		weak<Object> selfReference;
+	
 	private:
-
 
 	};
 }

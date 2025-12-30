@@ -49,18 +49,13 @@ namespace ly
 	{
 		Actor::beginPlay();
 		setEnablePhysic(true);
-		mHealth.onHealthChanged.addListener(getWeakFromThis(), &Spaceship::onHealthChanged); // with the parenthese we call the function, without parenthesis we are passing the function by reference
-		//mHealth.onHealthChanged.broadcast(11, 89, 100);
+		// with the parenthese we call the function, without parenthesis we are passing the function by reference
+		mHealth.onHealthChanged.addListener(getWeakFromThis(), &Spaceship::onHealthChanged);
 		mHealth.onDamageTaken.addListener(getWeakFromThis(), &Spaceship::onDamageTaken);
-		mHealth.onHealthEmpty.addListener(getWeakFromThis(), &Spaceship::explode); 
+		mHealth.onHealthEmpty.addListener(getWeakFromThis(), &Spaceship::explode);
 		//selfReference = getWeakFromThis();
-		//std::function<void(float, float)> func = [](float var1, float var2)
-		//{
-		//	LOG("value of var1 is : %f", var1);
-		//	LOG("value of var2 is : %f", var2);
-		//};
 
-		//func(12.f, 24.f);
+
 	}
 
 	void Spaceship::onHealthChanged(float amount, float health, float maxHealth)

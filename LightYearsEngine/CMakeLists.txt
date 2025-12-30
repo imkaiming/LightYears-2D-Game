@@ -9,7 +9,7 @@ set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/AssetConfig.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/AssetCache.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/PhysicSystem.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Delegate.cpp
+	
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Utility.cpp)
 
 set(HEADERS

@@ -11,9 +11,6 @@ namespace ly
 		Weapon{level, texture, owner, 0.2f, 50.f, 100},
 		mPool{createPool(level, owner)}
 	{
-		//shared<sf::Texture> texture = std::make_shared<sf::Texture>(mTexturePath);
-		//BlueLaserBullet b(level, std::move(texture));
-
 	}
 
 	//BlueLaserWeapon::~BlueLaserWeapon() {};

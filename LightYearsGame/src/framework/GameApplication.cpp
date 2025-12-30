@@ -39,9 +39,12 @@ namespace ly
 
 		weak<Actor> meteor1 = mLevel.lock()->spawnActor<Actor>(AssetConfig::getInstance().getResource(AssetKey::Texture::METEORBROWNBIG1));
 		meteor1.lock()->setActorLocation(sf::Vector2f{100.f, 100.f});
+		meteor1.lock()->setEnablePhysic(true);
 
 		meteor2 = mLevel.lock()->spawnActor<Actor>(AssetConfig::getInstance().getResource(AssetKey::Texture::METEORBROWNBIG1));
 		meteor2.lock()->setActorLocation(sf::Vector2f{150.f, 150.f});
+		meteor2.lock()->setEnablePhysic(true);
+		
 
 
 		AssetCache::getInstance().printAll();

@@ -10,7 +10,7 @@ namespace ly
 {
 	Player::Player(weak<Level> level, shared<sf::Texture> mTexture):
 		Spaceship{level, mTexture, 20.f}, mRelativeWeaponPostion{sf::Vector2f{0.f, -40.f}},
-		mMoveInput{}, mWeapon{}//mWeapon{initWeapon()}
+		mMoveInput{}, mWeapon{}
 	{
 		setTeamId(1);
 	}
@@ -21,8 +21,6 @@ namespace ly
 		handleInput();
 		move();
 		resetInputValue();
-		//mWeapon.get()->update(deltaTime, getLevel()->getApplication()->getWindow());
-		//LOG("%d", mWeapon->isCoolingDown());
 	}
 
 	void Player::render(sf::RenderWindow& window)
@@ -33,7 +31,6 @@ namespace ly
 	void Player::move()
 	{
 		setVelocity(mMoveInput * mSpeed);
-		//mWeapon.lock()->addActorLocationOffset(mMoveInput * mSpeed);
 		if(mWeapon.lock())
 			mWeapon.lock()->setActorLocation(getActorLocation() + mRelativeWeaponPostion);
 	}

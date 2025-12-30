@@ -22,9 +22,6 @@ namespace ly
 		void damaging(float amount);
 		void healthEmpty();
 
-
-
-
 		bool mAlive;
 		float mHealth, mMaxHealth;
 	};

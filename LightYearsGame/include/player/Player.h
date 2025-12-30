@@ -24,11 +24,6 @@ namespace ly
 
 		// IMOVABLE
 		void move() override;
-		//void setSpeed(float speed) override;
-		//float getSpeed() const override;
-		//void setVelocity(const sf::Vector2f velocity) override;
-		//sf::Vector2f getVelocity() const override;
-
 
 	private:
 		// HANDLE PLAYER INPUTS

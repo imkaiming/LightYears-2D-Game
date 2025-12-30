@@ -7,4 +7,13 @@ namespace ly
 		Bullet{level, weapon, texture, teamId, 500.f}
 	{
 	}
+
+	void BlueLaserBullet::onActorBeginOverlap(Actor* actor)
+	{
+		Bullet::onActorBeginOverlap(actor);
+	}
+	void BlueLaserBullet::onActorEndOverlap(Actor* actor)
+	{
+		Bullet::onActorEndOverlap(actor);
+	}
 }

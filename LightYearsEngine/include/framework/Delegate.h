@@ -2,12 +2,15 @@
 #include <functional>
 
 #include "framework/Core.h"
-//#include "framework/Object.h"
 
-// delegaes enable loose coupling and flexible event handling and customizable behavior
+// MulticastDelegate
+// delegates enable loose coupling and flexible event handling and customizable behavior
+// have a little overhead concerning performance
+
 namespace ly
 {
-	class Object;
+	class Object; // using pointers here
+
 	template<typename... Args>
 	class Delegate
 	{
@@ -15,7 +18,7 @@ namespace ly
 		template<typename ClassName>
 		void addListener(weak<Object> obj, void(ClassName::* callback)(Args...))
 		{
-			std::function<bool(Args...)> function = [obj, callback](Args... args)->bool
+			mCallbacks.emplace_back([obj, callback](Args... args)->bool
 			{
 				if(!obj.expired())
 				{
@@ -23,9 +26,7 @@ namespace ly
 					return true;
 				}
 				return false;
-			};
-
-			mCallbacks.push_back(function);
+			});
 		}
 
 		void broadcast(Args... args)
@@ -41,7 +42,9 @@ namespace ly
 				}
 			}
 		}
+
 	private:
 		List<std::function<bool(Args...)>> mCallbacks;
 	};
+
 }

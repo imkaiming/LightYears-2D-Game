@@ -6,12 +6,10 @@
 
 namespace ly
 {
-
 	Level::Level(Application* app):
 		mApp{app},
 		mBeginPlay{false},
 		mActors{}, mPendingActors{}
-
 	{
 	}
 
@@ -24,13 +22,8 @@ namespace ly
 		if(!mBeginPlay)
 		{
 			mBeginPlay = true;
-			//beginPlayInternal();
 		}
 	}
-
-	//void Level::beginPlayInternal()
-	//{
-	//}
 
 	// bring the newcomers into the main list
 	void Level::processPendingActors()
@@ -104,16 +97,7 @@ namespace ly
 
 		processPendingActors();
 		updateActors(deltaTime);
-		//tickInternal(deltaTime);
-		//LOG("mActors.size = %d", (int) mActors.size());
 	}
-
-
-	// gameplay tick
-	//void Level::tickInternal(float deltaTime)
-	//{
-	//	//LOG("ticking at frame rate %.f", 1.f / deltaTime);
-	//}
 
 	bool Level::isTextureExtensionFileValid(const std::string& filename) const
 	{

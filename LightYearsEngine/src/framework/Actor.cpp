@@ -27,18 +27,12 @@ namespace ly
 		mPhysicBody{other.mPhysicBody},
 		mTeamId{other.mTeamId}
 	{
-		//other.mLevel = nullptr;
 	}
 
 	Actor::~Actor()
 	{
 		PhysicSystem::getInstance().removeListener(mPhysicBody);
-		//mLevel = nullptr;
 	}
-
-	//void Actor::beginPlayInternal()
-	//{
-	//}
 
 	void Actor::beginPlay()
 	{
@@ -46,7 +40,6 @@ namespace ly
 		{
 			mBeginPlay = true;
 		}
-		//LOG("actor begin play");/
 	}
 
 	//void Actor::tickInternal(float deltaTime)
@@ -56,7 +49,6 @@ namespace ly
 	void Actor::tick(float deltaTime)
 	{
 		if(isPendingDestroy()) return;
-		//LOG("actor tick");
 	}
 
 	void Actor::toDestroy()
