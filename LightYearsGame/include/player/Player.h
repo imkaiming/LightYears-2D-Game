@@ -10,7 +10,7 @@ namespace ly
 	class Player: public Spaceship, public IWeaponHandler
 	{
 	public:
-		Player(weak<Level> level, shared<sf::Texture> mTexture);
+		Player(weak<Level> level);
 		~Player() override = default;
 
 		void tick(float deltaTime) override;
@@ -26,6 +26,10 @@ namespace ly
 		void move() override;
 
 	private:
+		//inline static const std::string defaultTexureKey = AssetKey::Texture::PLAYER;
+
+	private:
+
 		// HANDLE PLAYER INPUTS
 		void handleInput();
 		void resetInputValue();
@@ -42,5 +46,10 @@ namespace ly
 		weak<Weapon> mWeapon;
 		sf::Vector2f mRelativeWeaponPostion;
 
+		//const char* defaultTextureKey = AssetKey::Texture::PLAYER;
+		//const char* getDefaultTextureKey() const override
+		//{
+		//	return AssetKey::Texture::PLAYER;
+		//}
 	};
 }

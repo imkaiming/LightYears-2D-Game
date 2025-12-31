@@ -1,4 +1,4 @@
-#include "framework/AssetConfig.h"
+#include "framework/AssetLookUp.h"
 //#include "framework/Utility.h"
 
 #include <fstream>
@@ -8,17 +8,17 @@
 namespace ly
 {
 
-	//AssetConfig* AssetConfig::instance = nullptr;
+	//AssetLookUp* AssetLookUp::instance = nullptr;
 	//using jsonValue = std::variant<std::string, int, double, bool>;
-	//AssetConfig* AssetConfig::instance = nullptr;
+	//AssetLookUp* AssetLookUp::instance = nullptr;
 
-	AssetConfig& AssetConfig::getInstance()
+	AssetLookUp& AssetLookUp::getInstance()
 	{
-		static AssetConfig instance;
+		static AssetLookUp instance;
 		return instance;
 	}
 
-	void AssetConfig::loadFromFile(const std::string& jsonPath)
+	void AssetLookUp::loadFromFile(const std::string& jsonPath)
 	{
 		std::ifstream file(jsonPath);
 		if(!file.is_open())
@@ -43,7 +43,7 @@ namespace ly
 		PRINT("Loaded " << mResourcePaths.size() << " resources from " << jsonPath << "\n");
 	}
 
-	void ly::AssetConfig::loadSection(const json& jsonObj, const std::string& section)
+	void ly::AssetLookUp::loadSection(const json& jsonObj, const std::string& section)
 	{
 		if(!jsonObj.contains(section))
 		{
@@ -68,13 +68,13 @@ namespace ly
 		}
 
 	}
-	const std::string& AssetConfig::getResource(const char* key) const
+	const std::string& AssetLookUp::getResource(const char* key) const
 	{
 		std::string keyStr(key);
 		return getResource(keyStr);
 	}
 
-	const std::string& AssetConfig::getResource(const std::string& key) const
+	const std::string& AssetLookUp::getResource(const std::string& key) const
 	{
 		//LOG("key = %s", key);
 		const auto it = mResourcePaths.find(key);
@@ -84,7 +84,7 @@ namespace ly
 		return it->second;
 	}
 
-	void AssetConfig::printAll() const
+	void AssetLookUp::printAll() const
 	{
 		LOG("========= AssetConfig printAll mResourcePaths =========\n");
 		for(const auto& key : mResourcePaths)

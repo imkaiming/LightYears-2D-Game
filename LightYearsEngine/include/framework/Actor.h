@@ -3,8 +3,9 @@
 #include "framework/Object.h"
 #include "framework/Core.h"
 #include "framework/AssetCache.h"
-#include "framework/AssetConfig.h"
+#include "framework/AssetLookUp.h"
 #include "framework/PhysicSystem.h"
+#include "framework/AssetKey.h"
 //#include <SFML/Graphics.hpp>
 
 class b2World;
@@ -23,7 +24,7 @@ namespace ly
 	{
 	public:
 		//Actor(Level* mMasterLevel, const std::string& texturePath); // ="");
-		Actor(weak<Level>  level, shared<sf::Texture> texture);
+		Actor(weak<Level>  level, const char* textureKey);
 		Actor(Actor&& other) noexcept;
 		virtual ~Actor();
 
@@ -81,5 +82,6 @@ namespace ly
 		uint8_t mTeamId;
 
 		const static uint8_t neutralTeamId = 255;
+
 	};
 }

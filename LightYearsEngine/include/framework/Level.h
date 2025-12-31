@@ -20,7 +20,7 @@ namespace ly
 		void render(sf::RenderWindow& window);
 		
 		template<typename ActorType, typename... Args>
-		weak<ActorType> spawnActor(const std::string& texturePath, Args&&... args);
+		weak<ActorType> spawnActor(Args&&... args);
 
 		Application* getApplication() const;
 		void printAll();

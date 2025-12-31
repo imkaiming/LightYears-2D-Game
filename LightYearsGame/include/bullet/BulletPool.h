@@ -13,7 +13,7 @@ namespace ly
 	class BulletPool
 	{
 	public:
-		BulletPool(weak<Level> level, weak<Actor> owner, weak<Weapon> weapon, shared<sf::Texture> texturePath, size_t lenght);
+		BulletPool(weak<Level> level, weak<Actor> owner, weak<Weapon> weapon, size_t lenght);
 
 		// every tick the active bullets still move even if we dont shoot
 		void tick(float deltaTime)

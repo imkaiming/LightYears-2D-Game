@@ -2,14 +2,13 @@
 #include "player/Player.h"
 #include "framework/Actor.h"
 #include "framework/Level.h"
-#include "framework/AssetKey.h"
 #include "framework/Application.h"
 #include "weapon/BlueLaserWeapon.h"
 
 namespace ly
 {
-	Player::Player(weak<Level> level, shared<sf::Texture> mTexture):
-		Spaceship{level, mTexture, 20.f}, mRelativeWeaponPostion{sf::Vector2f{0.f, -40.f}},
+	Player::Player(weak<Level> level):
+		Spaceship{level, AssetKey::Texture::PLAYER, 20.f}, mRelativeWeaponPostion{sf::Vector2f{0.f, -40.f}},
 		mMoveInput{}, mWeapon{}
 	{
 		setTeamId(1);
@@ -137,9 +136,8 @@ namespace ly
 
 	void Player::initWeapon()
 	{
-		const std::string texturePath = AssetConfig::getInstance().getResource(AssetKey::Texture::GUN00);
+		/*const std::string texturePath = AssetLookUp::getInstance().getResource(AssetKey::Texture::GUN00);*/
 		weak<Weapon> initWeapon = getLevel().lock()->spawnActor<BlueLaserWeapon>(
-			texturePath, 
 			std::static_pointer_cast<Actor>(getWeakFromThis().lock()));
 		initWeapon.lock()->setActorLocation({getActorLocation().x + 25, getActorLocation().y + 25});
 		equipWeapon(initWeapon);

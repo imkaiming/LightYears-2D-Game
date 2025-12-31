@@ -1,7 +1,6 @@
 #include "framework/Level.h"
 #include "framework/Actor.h"
 #include "framework/Application.h"
-#include "framework/AssetKey.h"
 #include "framework/AssetCache.h"
 
 namespace ly
@@ -181,7 +180,7 @@ namespace ly
 
 	//void Level::test()
 	//{
-	//	const std::string texturePath = AssetConfig::getInstance().getResource(AssetKey::Texture::BLUELASER);
+	//	const std::string texturePath = AssetLookUp::getInstance().getResource(AssetKey::Texture::BLUELASER);
 	//	static sf::Sprite test{*(AssetCache::getInstance().loadTexture(texturePath)).get()};
 	//	shared<Actor> actor = std::make_shared<Actor>(this, AssetCache::getInstance().loadTexture(texturePath));
 	//	actor.get()->setActorLocation({400, 400});

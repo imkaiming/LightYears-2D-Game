@@ -6,16 +6,17 @@
 
 namespace ly
 {
-	Actor::Actor(weak<Level>  level, shared<sf::Texture> texture):
+	Actor::Actor(weak<Level>  level, const char* textureKey):
 		mLevel{level},
-		mTexture{texture},
+		mTexture{AssetCache::getInstance().loadTexture(AssetLookUp::getInstance().getResource(textureKey))},
 		mBeginPlay{false},
-		mSprite{*texture},
+		mSprite{*mTexture},
 		mPhysicEnable{false},
 		mPhysicBody{b2_nullBodyId},
 		mTeamId{getNeutralTeamId()}
 	{
 		setTexture(mTexture);
+
 	}
 
 	Actor::Actor(Actor&& other) noexcept
@@ -42,10 +43,6 @@ namespace ly
 		}
 	}
 
-	//void Actor::tickInternal(float deltaTime)
-	//{
-	//	tick(deltaTime);
-	//}
 	void Actor::tick(float deltaTime)
 	{
 		if(isPendingDestroy()) return;

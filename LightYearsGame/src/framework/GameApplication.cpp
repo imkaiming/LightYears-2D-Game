@@ -1,7 +1,6 @@
 #include "framework/GameApplication.h"
 #include "framework/Level.h"
 #include "framework/Core.h"
-#include "framework/AssetKey.h"
 #include "player/Player.h"
 #include "config.h"
 
@@ -20,30 +19,30 @@ namespace ly
 		mLevel{loadLevel<Level>()}
 	{
 
-		AssetConfig::getInstance().loadFromFile("assets.json");
-		AssetConfig::getInstance().printAll();
+		AssetLookUp::getInstance().loadFromFile("assets.json");
+		AssetLookUp::getInstance().printAll();
 		AssetCache::getInstance().setAssetRootDirectory(GetResourceDir());
 
 		//LOG("PLAYER = %s", AssetKey::Texture::PLAYER);
-		player = mLevel.lock()->spawnActor<Player>(AssetConfig::getInstance().getResource(AssetKey::Texture::PLAYER));
+		player = mLevel.lock()->spawnActor<Player>();
 		player.lock()->setActorLocation(sf::Vector2f(getWindowSize().x / 2, getWindowSize().y / 2));
 		player.lock()->setActorRotation(sf::degrees(0.f));
 		//player.lock()->setVelocity(sf::Vector2f(0, -2.f));
 		player.lock()->initWeapon();
 
-		weak<Spaceship> spaceship = mLevel.lock()->spawnActor<Spaceship>(AssetConfig::getInstance().getResource(AssetKey::Texture::PLAYER), 20.f);
+		weak<Spaceship> spaceship = mLevel.lock()->spawnActor<Spaceship>(20.f);
 		spaceship.lock()->setActorLocation(sf::Vector2f(400.f, 100.f));
 		spaceship.lock()->setActorRotation(sf::degrees(-90.f));
 		spaceship.lock()->setTeamId(2);
 		//spaceship.lock()->setVelocity(sf::Vector2f(0, -2.f));
 
-		weak<Actor> meteor1 = mLevel.lock()->spawnActor<Actor>(AssetConfig::getInstance().getResource(AssetKey::Texture::METEORBROWNBIG1));
-		meteor1.lock()->setActorLocation(sf::Vector2f{100.f, 100.f});
-		meteor1.lock()->setEnablePhysic(true);
+		//weak<Actor> meteor1 = mLevel.lock()->spawnActor<Actor>(AssetLookUp::getInstance().getResource(AssetKey::Texture::METEORBROWNBIG1));
+		//meteor1.lock()->setActorLocation(sf::Vector2f{100.f, 100.f});
+		//meteor1.lock()->setEnablePhysic(true);
 
-		meteor2 = mLevel.lock()->spawnActor<Actor>(AssetConfig::getInstance().getResource(AssetKey::Texture::METEORBROWNBIG1));
-		meteor2.lock()->setActorLocation(sf::Vector2f{150.f, 150.f});
-		meteor2.lock()->setEnablePhysic(true);
+		//meteor2 = mLevel.lock()->spawnActor<Actor>(AssetLookUp::getInstance().getResource(AssetKey::Texture::METEORBROWNBIG1));
+		//meteor2.lock()->setActorLocation(sf::Vector2f{150.f, 150.f});
+		//meteor2.lock()->setEnablePhysic(true);
 		
 
 

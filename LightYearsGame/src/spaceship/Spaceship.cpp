@@ -4,8 +4,15 @@
 
 namespace ly
 {
-	Spaceship::Spaceship(weak<Level>  level, shared<sf::Texture> texture, float speed)
-		: Actor{level, texture},
+	Spaceship::Spaceship(weak<Level>  level, float speed)
+		: Actor{level, AssetKey::Texture::PLAYER},
+		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f}
+	{
+
+	}
+
+	Spaceship::Spaceship(weak<Level>  level, const char* textureKey, float speed)
+		: Actor{level, textureKey},
 		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f}
 	{
 

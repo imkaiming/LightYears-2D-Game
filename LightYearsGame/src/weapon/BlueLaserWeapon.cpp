@@ -1,14 +1,21 @@
 #include "weapon/BlueLaserWeapon.h"
 #include "framework/Core.h"
 //#include "framework/Level.h"
-#include "framework/AssetKey.h"
+
 
 #include <SFML/System/Time.hpp>
 
 namespace ly
 {
-	BlueLaserWeapon::BlueLaserWeapon(weak<Level> level, shared<sf::Texture> texture, weak<Actor> owner):
-		Weapon{level, texture, owner, 0.2f, 50.f, 100},
+
+	//const std::string BlueLaserWeapon::defaultTextureKey = AssetKey::Texture::GUN00;
+	//static const std::string loadDefaultTexture()
+	//{
+	//	return AssetLookUp::getInstance().getResource(AssetKey::Texture::GUN00);
+	//}
+
+	BlueLaserWeapon::BlueLaserWeapon(weak<Level> level, weak<Actor> owner):
+		Weapon{level, AssetKey::Texture::GUN00, owner, 0.2f, 50.f, 100},
 		mPool{createPool(level, owner)}
 	{
 	}
@@ -17,9 +24,8 @@ namespace ly
 
 	BulletPool<BlueLaserBullet> BlueLaserWeapon::createPool(weak<Level> level, weak<Actor> owner)
 	{
-		const std::string texturePath = AssetConfig::getInstance().getResource(AssetKey::Texture::BLUELASER);
-		shared<sf::Texture> texture = AssetCache::getInstance().loadTexture(texturePath);
-		return BulletPool<BlueLaserBullet>(level, owner, std::static_pointer_cast<Weapon>(getWeakFromThis().lock()), texture, (size_t)50);
+
+		return BulletPool<BlueLaserBullet>(level, owner, std::static_pointer_cast<Weapon>(getWeakFromThis().lock()), (size_t)50);
 	}
 
 	void BlueLaserWeapon::tick(float deltaTime)

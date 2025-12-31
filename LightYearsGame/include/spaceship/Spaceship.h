@@ -9,7 +9,8 @@ namespace ly
 	class Spaceship: public Actor, public IMovable
 	{
 	public:
-		Spaceship(weak<Level>  level, shared<sf::Texture> texture, float speed);
+		Spaceship(weak<Level>  level, float speed);
+		Spaceship(weak<Level>  level, const char* textureKey, float speed);
 		~Spaceship() override = default;
 		void tick(float deltaTime) override;
 		void render(sf::RenderWindow& window) override;
@@ -25,6 +26,9 @@ namespace ly
 		void damageTaken(float amount) override;
 		void beginPlay() override;
 
+	private:
+		//inline static const std::string defaultTexureKey = AssetKey::Texture::PLAYER;
+
 	protected:
 		virtual void onHealthChanged(float amount, float health, float maxHealth);
 		virtual void onDamageTaken(float amount, float health, float maxHealth);
@@ -34,8 +38,15 @@ namespace ly
 		float mSpeed;
 		Health mHealth;
 		weak<Object> selfReference;
-	
-	private:
+
+
+		/*const char* defaultTextureKey = AssetKey::Texture::PLAYER;*/
+
+		//const char* getDefaultTextureKey() const override
+		//{
+		//	return AssetKey::Texture::PLAYER;
+		//}
+
 
 	};
 }

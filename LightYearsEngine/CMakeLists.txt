@@ -6,11 +6,11 @@ set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Level.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Actor.cpp 
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Object.cpp 
-	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/AssetConfig.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/AssetLookUp.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/AssetCache.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/PhysicSystem.cpp
-	
-	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Utility.cpp)
+	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Utility.cpp
+)
 
 set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/EntryPoint.h
@@ -23,7 +23,7 @@ set(HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Delegate.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Object.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/AssetCache.h
-	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/AssetConfig.h
+	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/AssetLookUp.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Utility.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/PhysicSystem.h
 )

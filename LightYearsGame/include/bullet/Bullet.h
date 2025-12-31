@@ -8,7 +8,9 @@ namespace ly
 	class Bullet: public Actor
 	{
 	public:
-		Bullet(weak<Level>  level, weak<Weapon> weapon, shared<sf::Texture> texture, uint8_t mTeamId = getNeutralTeamId(), float speed = 1.f);
+		Bullet(weak<Level>  level, weak<Weapon> weapon, const char* textureKey, uint8_t mTeamId = getNeutralTeamId(), float speed = 1.f);
+		~Bullet() override = default; // can't destroy a base class
+
 		void beginPlay() override;
 
 		void tick(float deltaTime) override;
