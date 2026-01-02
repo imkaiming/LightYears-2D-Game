@@ -1,10 +1,10 @@
 #pragma once
 
 #include "framework/Actor.h"
+#include "bullet/BulletPool.h"
 
 namespace ly
 {
-	class Weapon;
 	class Bullet: public Actor
 	{
 	public:
@@ -26,6 +26,7 @@ namespace ly
 
 		void move(float deltaTime);
 		weak<Weapon> mWeapon;
+		
 		float mSpeed;
 		bool mIsActive;
 	};

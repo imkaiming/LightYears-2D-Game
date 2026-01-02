@@ -6,6 +6,8 @@ namespace ly
 {
 	Bullet::Bullet(weak<Level>  level, weak<Weapon> weapon, const char* textureKey, uint8_t teamId, float speed):
 		Actor{level, textureKey}, mSpeed{speed}, mIsActive{false}, mWeapon{weapon}
+	//Bullet::Bullet(weak<Level>  level, const char* textureKey, uint8_t teamId, float speed):
+	//	Actor{level, textureKey}, mSpeed{speed}, mIsActive{false}
 	{
 		setTeamId(teamId);
 		setActive(false);
@@ -28,20 +30,6 @@ namespace ly
 			setActive(false);
 		}
 	}
-
-	//void Bullet::reset()
-	//{
-	//	setActive(false);
-	//	// set position, rotation according to weapon
-	//	// turn on la texture
-	//	// setactive
-	//}
-
-	//void Bullet::render(sf::RenderWindow& window)
-	//{
-	//	LOG("render window in bullet");
-	//	Actor::render(window);
-	//}
 
 	bool Bullet::isActive() const
 	{
@@ -67,6 +55,8 @@ namespace ly
 		Actor::onActorBeginOverlap(actor);
 		if(isOtherHostile(actor))
 		{
+			//std::cout << "actor texture key :" << actor->getTextureKey() << std::endl;
+			//std::cout << "bullet texture key :" << getTextureKey() << std::endl;
 			actor->damageTaken(getDamage());
 		}
 
@@ -80,24 +70,15 @@ namespace ly
 
 	float Bullet::getDamage()
 	{
+		//if(mWeapon.expired())
+		//	return;
 		return mWeapon.lock()->getDamage();
 	}
 
-
-
-	//void Bullet::setActorLocation(const sf::Vector2f& location)
-	//{
-	//	LOG("location.x = %.f", location.x);
-	//	LOG("location.y = %.f", location.y);
-	//	Actor::setActorLocation(location);
-	//	//getSprite().setPosition(location);
-	//}
 
 	void Bullet::move(float deltaTime)
 	{
 		if(!mIsActive) return;
 		Actor::addActorLocationOffset(getActorForwardDirection() * mSpeed * deltaTime);
-		//LOG("x = %.f", getActorLocation().x);
-		//LOG("y = %.f", getActorLocation().y);
 	}
 }

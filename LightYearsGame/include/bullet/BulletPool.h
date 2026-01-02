@@ -2,6 +2,7 @@
 
 #include "framework/Core.h"
 #include "bullet/Bullet.h"
+#include "weapon/Weapon.h"
 
 #include <SFML/Graphics/Texture.hpp>
 
@@ -13,7 +14,8 @@ namespace ly
 	class BulletPool
 	{
 	public:
-		BulletPool(weak<Level> level, weak<Actor> owner, weak<Weapon> weapon, size_t lenght);
+		BulletPool() = delete;
+		BulletPool(weak<Level> level, weak<Weapon> weapon, size_t lenght);
 
 		// every tick the active bullets still move even if we dont shoot
 		void tick(float deltaTime)
@@ -51,11 +53,11 @@ namespace ly
 
 		void shoot(const sf::Vector2f& weaponPositions, sf::Angle weaponRotation)
 		{
-			if(mIterator == mBullets.end())
+			if(mIterator == mBullets.end()) // looping
 			{
 				mIterator = mBullets.begin();
 			}
-			if(mIterator->get()->isActive() == false)
+			if(mIterator->get()->isActive() == false) // reinitialisation
 			{
 				mIterator->get()->setActive(true);
 				mIterator->get()->setEnablePhysic(true);
@@ -68,6 +70,7 @@ namespace ly
 		}
 
 	private:
+
 		List<unique<BulletType>> mBullets;
 		typename List<unique<BulletType>>::iterator mIterator;
 		weak<Level> mLevel;

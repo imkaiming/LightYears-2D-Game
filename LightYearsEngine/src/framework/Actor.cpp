@@ -13,6 +13,7 @@ namespace ly
 		mSprite{*mTexture},
 		mPhysicEnable{false},
 		mPhysicBody{b2_nullBodyId},
+		mTextureKey{textureKey},
 		mTeamId{getNeutralTeamId()}
 	{
 		setTexture(mTexture);
@@ -68,6 +69,11 @@ namespace ly
 		int textureHeight = mTexture->getSize().y;
 		mSprite.setTextureRect(sf::IntRect(sf::Vector2i{0,0}, sf::Vector2i{textureWidth,textureHeight}));
 		centerPivot();
+	}
+
+	const char* Actor::getTextureKey() const
+	{
+		return mTextureKey;
 	}
 
 	void Actor::setActorLocation(const sf::Vector2f& location)

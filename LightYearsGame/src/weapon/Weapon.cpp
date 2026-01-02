@@ -5,7 +5,7 @@
 
 namespace ly
 {
-	Weapon::Weapon(weak<Level> level, const char* textureKey, weak<Actor> owner, float fireRate, float damage, int ammoMag):
+	Weapon::Weapon(weak<Level> level, weak<Actor> owner, const char* textureKey, float fireRate, float damage, int ammoMag):
 		Actor{level, textureKey}, mOwner{owner}, mFireRate{fireRate}, mDamage{damage}, mAmmoMag{ammoMag},
 		mCanShoot{true}, mCoolDownClock{}//, mLevel{level}
 	{

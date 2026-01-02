@@ -15,27 +15,37 @@ namespace ly
 	//}
 
 	BlueLaserWeapon::BlueLaserWeapon(weak<Level> level, weak<Actor> owner):
-		Weapon{level, AssetKey::Texture::GUN00, owner, 0.2f, 50.f, 100},
-		mPool{createPool(level, owner)}
+		Weapon{level, owner, AssetKey::Texture::GUN00, 0.2f, 50.f, 100},
+		mPoolSize{50},
+		mPool{nullptr}
 	{
+	}
+
+	void BlueLaserWeapon::beginPlay()
+	{
+		Weapon::beginPlay();
+		mPool = std::make_unique<BulletPool<BlueLaserBullet>>(getLevel(),
+															  std::static_pointer_cast<Weapon>(getWeakFromThis().lock()), mPoolSize);
 	}
 
 	//BlueLaserWeapon::~BlueLaserWeapon() {};
 
-	BulletPool<BlueLaserBullet> BlueLaserWeapon::createPool(weak<Level> level, weak<Actor> owner)
-	{
+	//BulletPool<BlueLaserBullet> BlueLaserWeapon::createPool(weak<Level> level, weak<Actor> owner)
+	//{
 
-		return BulletPool<BlueLaserBullet>(level, owner, std::static_pointer_cast<Weapon>(getWeakFromThis().lock()), (size_t)50);
-	}
+	//	return BulletPool<BlueLaserBullet>(getLevel(), getOwner(), mPoolSize); //(size_t)50);
+	//}
 
 	void BlueLaserWeapon::tick(float deltaTime)
 	{
-		mPool.tick(deltaTime);
+		if(mPool)
+			mPool->tick(deltaTime);
 	}
 
 	void BlueLaserWeapon::render(sf::RenderWindow& window)
 	{
-		mPool.render(window);
+		if(mPool)
+			mPool->render(window);
 		Actor::render(window);
 	}
 
@@ -43,10 +53,21 @@ namespace ly
 
 	void BlueLaserWeapon::shoot()
 	{
-		if(canShoot() && !isActive())
+		if(canShoot() && !isActive() && mPool)
 		{
 			mCoolDownClock.restart();
-			mPool.shoot(mOwner.lock()->getActorLocation(), mOwner.lock()->getActorRotation());
+			mPool->shoot(mOwner.lock()->getActorLocation(), mOwner.lock()->getActorRotation());
 		}
 	}
+	//void BlueLaserWeapon::setPool(BulletPool<BlueLaserBullet> newPool)
+	//{
+	//	mPool = newPool;
+	//}
+
+
+	size_t BlueLaserWeapon::getPoolSize() const
+	{
+		return mPoolSize;
+	}
+
 }

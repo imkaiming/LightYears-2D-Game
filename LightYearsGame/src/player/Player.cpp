@@ -91,9 +91,20 @@ namespace ly
 
 	void Player::equipWeapon(weak<Weapon> weapon)
 	{
+		if(weapon.expired())
+			return;
 		mWeapon.reset();
+		weapon.lock()->setActorLocation({getActorLocation().x + 25, getActorLocation().y + 25});
 		mWeapon = std::move(weapon);
+		//LOG("weapon equipped");
 		// the weapon is now a child of the player it should follow the parent
+	}
+
+	void Player::initWeapon()
+	{
+		/*const std::string texturePath = AssetLookUp::getInstance().getResource(AssetKey::Texture::GUN00);*/
+		weak<Weapon> blueLaserWeapon = getLevel().lock()->spawnActor<BlueLaserWeapon>(std::static_pointer_cast<Actor>(getWeakFromThis().lock()));
+		equipWeapon(blueLaserWeapon);
 	}
 
 	// Utility
@@ -134,14 +145,6 @@ namespace ly
 
 	}
 
-	void Player::initWeapon()
-	{
-		/*const std::string texturePath = AssetLookUp::getInstance().getResource(AssetKey::Texture::GUN00);*/
-		weak<Weapon> initWeapon = getLevel().lock()->spawnActor<BlueLaserWeapon>(
-			std::static_pointer_cast<Actor>(getWeakFromThis().lock()));
-		initWeapon.lock()->setActorLocation({getActorLocation().x + 25, getActorLocation().y + 25});
-		equipWeapon(initWeapon);
-	}
 }
 
 

@@ -5,16 +5,17 @@
 namespace ly
 {
 	template<typename BulletType>
-	inline BulletPool<BulletType>::BulletPool(weak<Level> level, weak<Actor>owner, weak<Weapon> weapon, size_t length):
+	inline BulletPool<BulletType>::BulletPool(weak<Level> level, weak<Weapon> weapon, size_t length):
 		mLevel{level}, mLength{length}
 	{
 		static_assert(std::is_base_of_v<Bullet, BulletType>, "BulletType must inherit from Bullet");
 
 		mBullets.reserve(length);
 		std::generate_n(std::back_inserter(mBullets), mLength,
-						[level, owner, weapon]() { return std::make_unique<BulletType>(level, weapon, owner.lock()->getTeamId()); }
+						[level, weapon] { return std::make_unique<BulletType>(level, weapon, weapon.lock()->getTeamId()); }
 		);
 
+		// initialisation des bullets
 		std::for_each(mBullets.begin(), mBullets.end(),
 					  [](unique<BulletType>& val) { val.get()->beginPlay(); });
 

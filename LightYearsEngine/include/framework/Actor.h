@@ -52,6 +52,7 @@ namespace ly
 		sf::Vector2u getWindowSize() const;
 		weak<Level> getLevel() const;
 		sf::Sprite& getSprite();
+		const char* getTextureKey() const;
 
 		bool isOutOfWindowBounds() const;
 
@@ -78,7 +79,7 @@ namespace ly
 
 		bool mPhysicEnable;
 		b2BodyId mPhysicBody;
-
+		const char* mTextureKey;
 		uint8_t mTeamId;
 
 		const static uint8_t neutralTeamId = 255;

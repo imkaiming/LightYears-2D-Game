@@ -46,10 +46,5 @@ namespace ly
 		weak<Weapon> mWeapon;
 		sf::Vector2f mRelativeWeaponPostion;
 
-		//const char* defaultTextureKey = AssetKey::Texture::PLAYER;
-		//const char* getDefaultTextureKey() const override
-		//{
-		//	return AssetKey::Texture::PLAYER;
-		//}
 	};
 }

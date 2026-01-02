@@ -13,7 +13,7 @@ namespace ly
 	class Weapon: public Actor, public IShootable
 	{
 	public:
-		Weapon(weak<Level> level, const char* textureKey, weak<Actor> owner, float fireRate, float damage, int ammoMag);
+		Weapon(weak<Level> level, weak<Actor> owner, const char* textureKey, float fireRate, float damage, int ammoMag);
 		~Weapon() override = default;
 
 		virtual void tick(float deltaTime) = 0;
