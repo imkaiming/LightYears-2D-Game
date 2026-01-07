@@ -32,4 +32,9 @@ namespace ly
 		scaleVector<T>(vector, 1 / magnitude);
 		//return vector;
 	}
+
+	sf::Color lerpColor(const sf::Color a, const  sf::Color b, float alpha);
+	float lerpFloat(float a, float b, float alpha);
+	sf::Vector2f lerpVector2(const sf::Vector2f a, const sf::Vector2f b, float alpha);
+
 }

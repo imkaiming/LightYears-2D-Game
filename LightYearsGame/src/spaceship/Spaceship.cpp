@@ -7,14 +7,15 @@ namespace ly
 	Spaceship::Spaceship(weak<Level>  level, float speed)
 		: Actor{level, AssetKey::Texture::PLAYER},
 		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f},
-		mBlinkColorOffset{255, 0, 0, 255}, mBlinkDuration{2.f}, mBlinkTime{1.f}
+		mBlinkDuration{.2f}, mBlinkTime{0.f}
 	{
 
 	}
 
 	Spaceship::Spaceship(weak<Level>  level, const char* textureKey, float speed)
 		: Actor{level, textureKey},
-		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f}
+		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f},
+		mBlinkDuration{.2f}, mBlinkTime{0.f}
 	{
 
 	}
@@ -23,6 +24,7 @@ namespace ly
 	{
 		Actor::tick(deltaTime);
 		addActorLocationOffset(mVelocity);
+		updateBlink(deltaTime);
 	}
 
 	void Spaceship::render(sf::RenderWindow& window)
@@ -76,6 +78,7 @@ namespace ly
 	void Spaceship::onDamageTaken(float amount, float health, float maxHealth)
 	{
 		//onHealthChanged(amount, health, maxHealth);
+		blink();
 	}
 
 	void Spaceship::explode()
@@ -93,4 +96,24 @@ namespace ly
 		return mSpeed;
 	}
 
+	void Spaceship::blink()
+	{
+		if(mBlinkTime == 0.f)
+			mBlinkTime = mBlinkDuration;
+	}
+
+
+	void Spaceship::updateBlink(float deltaTime)
+	{
+		if(mBlinkTime > 0.f)
+		{
+			mBlinkTime -= deltaTime;
+			mBlinkTime = mBlinkTime > 0.f ? mBlinkTime : 0.f;
+			float speedBlink = 5.f;
+			float alpha = std::abs(std::sin(mBlinkTime * speedBlink));
+			getSprite().setColor(lerpColor(sf::Color::White, sf::Color::Red, alpha));
+		} else
+			getSprite().setColor(sf::Color::White);
+
+	}
 }

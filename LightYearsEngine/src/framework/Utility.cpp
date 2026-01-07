@@ -21,6 +21,33 @@ namespace ly
 		return sf::Vector2f(std::cos(radians), std::sin(radians));
 	}
 
+	sf::Color lerpColor(const sf::Color a, const  sf::Color b, float alpha)
+	{
+		int lerpR = lerpFloat(a.r, b.r, alpha);
+		int lerpG = lerpFloat(a.g, b.g, alpha);
+		int lerpB = lerpFloat(a.b, b.b, alpha);
+		int lerpA = lerpFloat(a.a, b.a, alpha);
 
+		return sf::Color(lerpR, lerpG, lerpB, lerpA);
+	}
+
+
+	sf::Vector2f lerpVector2(const sf::Vector2f a, const sf::Vector2f b, float alpha)
+	{
+		int lerpX = lerpFloat(a.x, b.x, alpha);
+		int lerpY = lerpFloat(a.y, b.y, alpha);
+
+		return sf::Vector2f(lerpX, lerpY);
+	}
+
+	float lerpFloat(float a, float b, float alpha)
+	{
+		if(alpha > 1.f)
+			alpha = 1.f;
+		if(alpha < 0.f)
+			alpha = 0.f;
+
+		return a + (b - a) * alpha;
+	}
 
 }

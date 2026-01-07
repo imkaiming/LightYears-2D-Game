@@ -1,5 +1,6 @@
 #pragma once
 #include "framework/Actor.h"
+#include "framework/Utility.h"
 #include "gameplay/HealthComponent.h"
 #include "interface/IMovable.h"
 
@@ -38,9 +39,12 @@ namespace ly
 		weak<Object> selfReference;
 
 		float mBlinkDuration, mBlinkTime;
-		sf::Color mBlinkColorOffset;
+		//sf::Color mBlinkColorOffset;
 
+		void blink();
+		void updateBlink(float deltaTime);
 	private:
+
 		//inline static const std::string defaultTexureKey = AssetKey::Texture::PLAYER;
 
 	};

@@ -165,6 +165,8 @@ namespace ly
 		return mSprite;
 	}
 
+	const sf::Sprite& Actor::getSprite() const { return mSprite; }
+
 	void Actor::setEnablePhysic(bool enable)
 	{
 		mPhysicEnable = enable;
