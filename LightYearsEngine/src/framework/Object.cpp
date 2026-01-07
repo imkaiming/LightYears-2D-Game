@@ -16,7 +16,7 @@ namespace ly
 	void Object::toDestroy()
 	{
 		mIsPendingDestroy = true;
-		onDestroy.broadcast(this);
+		//onDestroy.broadcast(this);
 	}
 
 	// we dont want to destroy right away the object cause 

@@ -6,7 +6,8 @@ namespace ly
 {
 	Spaceship::Spaceship(weak<Level>  level, float speed)
 		: Actor{level, AssetKey::Texture::PLAYER},
-		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f}
+		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f},
+		mBlinkColorOffset{255, 0, 0, 255}, mBlinkDuration{2.f}, mBlinkTime{1.f}
 	{
 
 	}
@@ -47,22 +48,24 @@ namespace ly
 		return mVelocity;
 	}
 
-	void Spaceship::damageTaken(float amount)
-	{
-		mHealth.changeHealth(-amount);
-	}
 
 	void Spaceship::beginPlay()
 	{
 		Actor::beginPlay();
 		setEnablePhysic(true);
+
+
 		// with the parenthese we call the function, without parenthesis we are passing the function by reference
 		mHealth.onHealthChanged.addListener(getWeakFromThis(), &Spaceship::onHealthChanged);
 		mHealth.onDamageTaken.addListener(getWeakFromThis(), &Spaceship::onDamageTaken);
 		mHealth.onHealthEmpty.addListener(getWeakFromThis(), &Spaceship::explode);
-		//selfReference = getWeakFromThis();
 
 
+	}
+
+	void Spaceship::damageTaken(float amount)
+	{
+		mHealth.changeHealth(-amount);
 	}
 
 	void Spaceship::onHealthChanged(float amount, float health, float maxHealth)
@@ -72,6 +75,7 @@ namespace ly
 
 	void Spaceship::onDamageTaken(float amount, float health, float maxHealth)
 	{
+		//onHealthChanged(amount, health, maxHealth);
 	}
 
 	void Spaceship::explode()

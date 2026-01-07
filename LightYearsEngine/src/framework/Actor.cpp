@@ -195,12 +195,13 @@ namespace ly
 
 	void Actor::onActorBeginOverlap(Actor* actor)
 	{
-		LOG("begin overlap");
+		//if()
+		//LOG("begin overlap");
 	}
 
 	void Actor::onActorEndOverlap(Actor* actor)
 	{
-		LOG("end overlap");
+		//LOG("end overlap");
 	}
 
 	bool Actor::isOtherHostile(Actor* other) const

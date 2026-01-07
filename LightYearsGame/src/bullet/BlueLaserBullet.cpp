@@ -3,10 +3,10 @@
 
 namespace ly
 {
-	BlueLaserBullet::BlueLaserBullet(weak<Level>  level, weak<Weapon> weapon, uint8_t teamId):
-		Bullet{level, weapon, AssetKey::Texture::BLUELASER, teamId, 500.f}
-	//BlueLaserBullet::BlueLaserBullet(weak<Level>  level, weak<BulletPool<BlueLaserBullet>> pool, uint8_t teamId):
-		//Bullet{level, AssetKey::Texture::BLUELASER, teamId, 500.f}, mPool{pool}
+	BlueLaserBullet::BlueLaserBullet(weak<Level>  level, uint8_t teamId, float damage):
+		Bullet{level, AssetKey::Texture::BLUELASER, teamId, 1500.f, damage}
+	//BlueLaserBullet::BlueLaserBullet(weak<Level>  level, weak<Weapon> weapon, uint8_t teamId):
+	//	Bullet{level, weapon, AssetKey::Texture::BLUELASER, teamId, 1500.f}
 	{
 	}
 

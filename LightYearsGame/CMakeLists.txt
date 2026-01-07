@@ -7,7 +7,7 @@ set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/bullet/Bullet.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/bullet/BlueLaserBullet.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/Weapon.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/gameplay/Health.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/gameplay/HealthComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/BlueLaserWeapon.cpp
 )
 
@@ -24,7 +24,7 @@ set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/bullet/BlueLaserBullet.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/bullet/BulletPool.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/Weapon.h 
-	${CMAKE_CURRENT_SOURCE_DIR}/include/gameplay/Health.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/gameplay/HealthComponent.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/BlueLaserWeapon.h 
 )
 

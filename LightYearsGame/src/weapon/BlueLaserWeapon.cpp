@@ -15,15 +15,19 @@ namespace ly
 	//}
 
 	BlueLaserWeapon::BlueLaserWeapon(weak<Level> level, weak<Actor> owner):
-		Weapon{level, owner, AssetKey::Texture::GUN00, 0.2f, 50.f, 100},
+		Weapon{level, owner, AssetKey::Texture::GUN00, 0.2f, 20.f, 100},
 		mPoolSize{50},
 		mPool{nullptr}
 	{
 	}
 
-	void BlueLaserWeapon::beginPlay()
+	//void BlueLaserWeapon::beginPlay()
+	//{
+	//	Weapon::beginPlay();
+	//}
+
+	void BlueLaserWeapon::initialisation()
 	{
-		Weapon::beginPlay();
 		mPool = std::make_unique<BulletPool<BlueLaserBullet>>(getLevel(),
 															  std::static_pointer_cast<Weapon>(getWeakFromThis().lock()), mPoolSize);
 	}
@@ -57,6 +61,7 @@ namespace ly
 		{
 			mCoolDownClock.restart();
 			mPool->shoot(mOwner.lock()->getActorLocation(), mOwner.lock()->getActorRotation());
+
 		}
 	}
 	//void BlueLaserWeapon::setPool(BulletPool<BlueLaserBullet> newPool)

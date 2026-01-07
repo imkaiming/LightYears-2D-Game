@@ -1,6 +1,6 @@
 #pragma once
 #include "framework/Actor.h"
-#include "gameplay/Health.h"
+#include "gameplay/HealthComponent.h"
 #include "interface/IMovable.h"
 
 /* Spaceship class is responsible of the moving part of the actor */
@@ -26,8 +26,6 @@ namespace ly
 		void damageTaken(float amount) override;
 		void beginPlay() override;
 
-	private:
-		//inline static const std::string defaultTexureKey = AssetKey::Texture::PLAYER;
 
 	protected:
 		virtual void onHealthChanged(float amount, float health, float maxHealth);
@@ -36,17 +34,14 @@ namespace ly
 
 		sf::Vector2f mVelocity;
 		float mSpeed;
-		Health mHealth;
+		HealthComponent mHealth;
 		weak<Object> selfReference;
 
+		float mBlinkDuration, mBlinkTime;
+		sf::Color mBlinkColorOffset;
 
-		/*const char* defaultTextureKey = AssetKey::Texture::PLAYER;*/
-
-		//const char* getDefaultTextureKey() const override
-		//{
-		//	return AssetKey::Texture::PLAYER;
-		//}
-
+	private:
+		//inline static const std::string defaultTexureKey = AssetKey::Texture::PLAYER;
 
 	};
 }

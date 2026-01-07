@@ -18,19 +18,12 @@ namespace ly
 		void tick(float deltaTime) override;
 		void render(sf::RenderWindow& window) override;
 		void shoot() override;
-		//void setPool(BulletPool<BlueLaserBullet> newPool);
+		void initialisation() override;
 		size_t getPoolSize() const;
-		void beginPlay() override;
-		//weak<Actor> getOwner() const { return Weapon::getOwner(); };
+		//void beginPlay() override;
 
 	private:
-
 		size_t mPoolSize;
-		//BulletPool<BlueLaserBullet> createPool(weak<Level> level, weak<Actor> owner);
-
-		//const std::string mTexturePath;
-		//shared<sf::Texture> defaultTexture;
-
 		unique<BulletPool<BlueLaserBullet>> mPool;
 
 	};

@@ -3,10 +3,11 @@
 
 namespace ly
 {
-	class Health
+	class HealthComponent
 	{
 	public:
-		Health(float health, float maxHealth);
+		HealthComponent(float health, float maxHealth);
+
 		void changeHealth(float amount);
 		float getHealth() const;
 		float getMaxHealth() const;

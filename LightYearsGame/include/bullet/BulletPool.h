@@ -63,6 +63,7 @@ namespace ly
 				mIterator->get()->setEnablePhysic(true);
 				mIterator->get()->setActorLocation(weaponPositions);
 				mIterator->get()->setActorRotation(weaponRotation);
+
 			}
 
 			if(mBullets.size() > 1)

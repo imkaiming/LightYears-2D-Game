@@ -17,7 +17,7 @@ namespace ly
 
 		weak<Object> getWeakFromThis() ;
 		weak<const Object> getWeakFromThis() const ;
-		Delegate<Object*> onDestroy;
+		//Delegate<Object*> onDestroy;
 	private:
 		bool mIsPendingDestroy;
 	};

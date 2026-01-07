@@ -12,7 +12,7 @@ namespace ly
 
 		mBullets.reserve(length);
 		std::generate_n(std::back_inserter(mBullets), mLength,
-						[level, weapon] { return std::make_unique<BulletType>(level, weapon, weapon.lock()->getTeamId()); }
+						[level, weapon] { return std::make_unique<BulletType>(level, weapon.lock()->getTeamId(), weapon.lock()->getDamage()); }
 		);
 
 		// initialisation des bullets

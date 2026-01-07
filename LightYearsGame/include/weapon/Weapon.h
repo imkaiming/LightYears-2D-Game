@@ -18,6 +18,7 @@ namespace ly
 
 		virtual void tick(float deltaTime) = 0;
 		virtual void render(sf::RenderWindow& window) = 0;
+		virtual void initialisation() = 0; // initialize the bullet pool when equipped
 
 		virtual void shoot() = 0;
 		bool canShoot() const override;
@@ -35,7 +36,6 @@ namespace ly
 		bool mCanShoot;
 		int mAmmoMag;
 		weak<Actor> mOwner;
-		//weak<Level> mLevel;
 		sf::Clock mCoolDownClock;
 
 	};

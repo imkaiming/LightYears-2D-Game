@@ -96,6 +96,8 @@ namespace ly
 		mWeapon.reset();
 		weapon.lock()->setActorLocation({getActorLocation().x + 25, getActorLocation().y + 25});
 		mWeapon = std::move(weapon);
+		mWeapon.lock()->setTeamId(getTeamId());
+		mWeapon.lock()->initialisation();
 		//LOG("weapon equipped");
 		// the weapon is now a child of the player it should follow the parent
 	}

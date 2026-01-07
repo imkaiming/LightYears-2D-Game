@@ -66,6 +66,7 @@ namespace ly
 		uint8_t getTeamId() const { return mTeamId; }
 		bool isOtherHostile(Actor* other) const;
 		void setTeamId(uint8_t teamId) { mTeamId = teamId; }
+
 		virtual void damageTaken(float amount);
 
 
@@ -80,9 +81,9 @@ namespace ly
 		bool mPhysicEnable;
 		b2BodyId mPhysicBody;
 		const char* mTextureKey;
-		uint8_t mTeamId;
 
 		const static uint8_t neutralTeamId = 255;
+		uint8_t mTeamId;
 
 	};
 }
