@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cmath>
-//#include <math.h>
 #include <SFML/Graphics/Vertex.hpp>
 
 #define M_PI 3.14159265358979323846
@@ -24,6 +23,7 @@ namespace ly
 		vector.y *= amt;
 	}
 
+	// convert vectors into unit vectors (vector length is always 1)
 	template<typename T>
 	void normalizeVector(sf::Vector2<T>& vector)
 	{
@@ -36,5 +36,6 @@ namespace ly
 	sf::Color lerpColor(const sf::Color a, const  sf::Color b, float alpha);
 	float lerpFloat(float a, float b, float alpha);
 	sf::Vector2f lerpVector2(const sf::Vector2f a, const sf::Vector2f b, float alpha);
-
+	sf::Vector2f randomUnitVector();
+	float randomRange(float min, float max);
 }

@@ -9,6 +9,7 @@ set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/Weapon.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/gameplay/HealthComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/BlueLaserWeapon.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/VFX/Explosion.cpp
 )
 
 set(HEADERS
@@ -26,12 +27,12 @@ set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/Weapon.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/gameplay/HealthComponent.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/BlueLaserWeapon.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/VFX/Explosion.h 
 )
 
 add_executable (${LIGHT_YEARS_GAME_TARGET_NAME} 
 				${SOURCES}
-				${HEADERS}
-)
+				${HEADERS})
 
 
 # specify the headers location to the pre processor

@@ -1,5 +1,6 @@
 #include "framework/utility.h"
 #include "framework/Core.h"
+#include <random>
 
 namespace ly
 {
@@ -48,6 +49,25 @@ namespace ly
 			alpha = 0.f;
 
 		return a + (b - a) * alpha;
+	}
+
+	// standard method to generate random values 
+	float randomRange(float min, float max)
+	{
+		std::random_device rd;
+		std::mt19937 gen(rd());
+		std::uniform_real_distribution<float> distribution{min, max};
+		return distribution(gen);
+	}
+
+	sf::Vector2f randomUnitVector()
+	{
+		float rX = randomRange(-1, 1);
+		float rY = randomRange(-1, 1);
+		sf::Vector2f randomVector2{rX, rY};
+		normalizeVector(randomVector2);
+		return randomVector2;
+
 	}
 
 }

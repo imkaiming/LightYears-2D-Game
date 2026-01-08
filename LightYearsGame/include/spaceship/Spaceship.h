@@ -14,7 +14,7 @@ namespace ly
 		Spaceship(weak<Level>  level, const char* textureKey, float speed);
 		~Spaceship() override = default;
 		void tick(float deltaTime) override;
-		void render(sf::RenderWindow& window) override;
+
 		//virtual void shoot() = 0;
 
 		// IMOVABLE

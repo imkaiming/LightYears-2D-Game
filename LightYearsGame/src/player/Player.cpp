@@ -22,10 +22,6 @@ namespace ly
 		resetInputValue();
 	}
 
-	void Player::render(sf::RenderWindow& window)
-	{
-		Actor::render(window);
-	}
 
 	void Player::move()
 	{

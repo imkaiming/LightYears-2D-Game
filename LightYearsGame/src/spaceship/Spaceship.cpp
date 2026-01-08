@@ -1,4 +1,5 @@
 #include "spaceship/Spaceship.h"
+#include "VFX/Explosion.h"
 
 
 
@@ -27,10 +28,6 @@ namespace ly
 		updateBlink(deltaTime);
 	}
 
-	void Spaceship::render(sf::RenderWindow& window)
-	{
-		Actor::render(window);
-	}
 
 	// IMOVABLE 
 
@@ -56,13 +53,10 @@ namespace ly
 		Actor::beginPlay();
 		setEnablePhysic(true);
 
-
 		// with the parenthese we call the function, without parenthesis we are passing the function by reference
 		mHealth.onHealthChanged.addListener(getWeakFromThis(), &Spaceship::onHealthChanged);
 		mHealth.onDamageTaken.addListener(getWeakFromThis(), &Spaceship::onDamageTaken);
 		mHealth.onHealthEmpty.addListener(getWeakFromThis(), &Spaceship::explode);
-
-
 	}
 
 	void Spaceship::damageTaken(float amount)
@@ -77,12 +71,13 @@ namespace ly
 
 	void Spaceship::onDamageTaken(float amount, float health, float maxHealth)
 	{
-		//onHealthChanged(amount, health, maxHealth);
 		blink();
 	}
 
 	void Spaceship::explode()
 	{
+		shared<Explosion> explosion = std::make_shared<Explosion>();
+		explosion.get()->spawnExplosion(getLevel(), getActorLocation());
 		toDestroy();
 	}
 
@@ -95,9 +90,9 @@ namespace ly
 	{
 		return mSpeed;
 	}
-
 	void Spaceship::blink()
 	{
+
 		if(mBlinkTime == 0.f)
 			mBlinkTime = mBlinkDuration;
 	}
@@ -109,7 +104,7 @@ namespace ly
 		{
 			mBlinkTime -= deltaTime;
 			mBlinkTime = mBlinkTime > 0.f ? mBlinkTime : 0.f;
-			float speedBlink = 5.f;
+			float speedBlink = 2.f;
 			float alpha = std::abs(std::sin(mBlinkTime * speedBlink));
 			getSprite().setColor(lerpColor(sf::Color::White, sf::Color::Red, alpha));
 		} else

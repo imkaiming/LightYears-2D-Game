@@ -14,7 +14,6 @@ namespace ly
 		~Player() override = default;
 
 		void tick(float deltaTime) override;
-		void render(sf::RenderWindow& window) override;
 
 		// IWeaponHandler
 		void fireWeapon() override;

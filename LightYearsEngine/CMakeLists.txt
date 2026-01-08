@@ -10,6 +10,7 @@ set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/AssetCache.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/PhysicSystem.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Utility.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/VFX/Particle.cpp
 )
 
 set(HEADERS
@@ -26,6 +27,7 @@ set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/AssetLookUp.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Utility.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/framework/PhysicSystem.h
+	${CMAKE_CURRENT_SOURCE_DIR}/include/VFX/Particle.h
 )
 
 add_library (${LIGHT_YEARS_ENGINE_TARGET_NAME} STATIC

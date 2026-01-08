@@ -43,8 +43,8 @@ namespace ly
 			{
 				accumulatedTime -= targetDeltaTime;
 				tick(targetDeltaTime);
-				render();
 			}
+			render();
 
 			// console out the actual frame rate
 			// LOG("ticking at frame rate %.f", 1.f / deltaTime);
@@ -97,7 +97,7 @@ namespace ly
 		//		);
 		//	mWindow.draw(rect);
 
-	};
+	}
 
 	sf::Vector2u Application::getWindowSize() const
 	{

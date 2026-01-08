@@ -52,7 +52,7 @@ namespace ly
 		sf::Vector2u getWindowSize() const;
 		weak<Level> getLevel() const;
 		sf::Sprite& getSprite();
-		const sf::Sprite& getSprite() const ;
+		//const sf::Sprite& getSprite() const ;
 		const char* getTextureKey() const;
 
 		bool isOutOfWindowBounds() const;

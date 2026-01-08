@@ -4,7 +4,9 @@
     "bluelaser": "SpaceShooterRedux/PNG/Lasers/laserBlue01.png",
     "gun00": "SpaceShooterRedux/PNG/Parts/gun00.png",
     "meteorbrownbig1": "SpaceShooterRedux/PNG/Meteors/meteorBrown_big1.png",
-    "explosion": "textures/effects/explosion_01.png"
+    "explosion1": "SpaceShooterRedux/PNG/Effects/star1.png",
+    "explosion2": "SpaceShooterRedux/PNG/Effects/star2.png",
+    "explosion3": "SpaceShooterRedux/PNG/Effects/star3.png"
   },
   "sound": {
     "laser_shot": "sounds/weapons/laser_fire.wav",

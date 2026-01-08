@@ -8,7 +8,9 @@ namespace ly
 			constexpr const char* BLUELASER = "texture.bluelaser";
 			constexpr const char* GUN00 = "texture.gun00";
 			constexpr const char* METEORBROWNBIG1 = "texture.meteorbrownbig1";
-			constexpr const char* EXPLOSION = "texture.explosion";
+			constexpr const char* EXPLOSION1 = "texture.explosion1";
+			constexpr const char* EXPLOSION2 = "texture.explosion2";
+			constexpr const char* EXPLOSION3 = "texture.explosion3";
 		}
 
 		namespace Sound

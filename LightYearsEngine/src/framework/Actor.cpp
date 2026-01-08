@@ -160,12 +160,9 @@ namespace ly
 		return false;
 	}
 
-	sf::Sprite& Actor::getSprite()
-	{
-		return mSprite;
-	}
+	sf::Sprite& Actor::getSprite() { return mSprite; }
 
-	const sf::Sprite& Actor::getSprite() const { return mSprite; }
+	//const sf::Sprite& Actor::getSprite() const { return mSprite; }
 
 	void Actor::setEnablePhysic(bool enable)
 	{
