@@ -15,7 +15,7 @@ namespace ly
 		void onActorEndOverlap(Actor* actor) override;
 		weak<BulletPool<BlueLaserBullet>> getBulletPool() const;
 	private:
-
+		//float mSpriteSizeX;
 		weak<BulletPool<BlueLaserBullet>> mPool;
 	};
 }

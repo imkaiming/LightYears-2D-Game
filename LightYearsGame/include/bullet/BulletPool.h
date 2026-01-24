@@ -51,6 +51,7 @@ namespace ly
 			//);
 		//}
 
+		// weapon position is always local 
 		void shoot(const sf::Vector2f& weaponPositions, sf::Angle weaponRotation)
 		{
 			if(mIterator == mBullets.end()) // looping

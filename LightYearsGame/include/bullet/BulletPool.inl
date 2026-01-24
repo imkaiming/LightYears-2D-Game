@@ -10,9 +10,15 @@ namespace ly
 	{
 		static_assert(std::is_base_of_v<Bullet, BulletType>, "BulletType must inherit from Bullet");
 
+		shared<Weapon> w = weapon.lock();
+		assert(w);
+
+		uint8_t teamId = w->getTeamId();
+		float damage = w->getDamage();
+
 		mBullets.reserve(length);
 		std::generate_n(std::back_inserter(mBullets), mLength,
-						[level, weapon] { return std::make_unique<BulletType>(level, weapon.lock()->getTeamId(), weapon.lock()->getDamage()); }
+						[level, teamId, damage] { return std::make_unique<BulletType>(level, teamId, damage); }
 		);
 
 		// initialisation des bullets
@@ -24,6 +30,5 @@ namespace ly
 #ifdef DEBUG
 		LOG("Created %zu bullets", mBullets.size());
 #endif
-
 	}
 }

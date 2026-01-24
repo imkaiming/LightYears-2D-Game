@@ -55,7 +55,7 @@ namespace ly
 			[](const shared<Actor>& actor) { return actor->isPendingDestroy(); }),
 			mActors.end());
 
-		for(const auto& actor : mActors)
+		for(const shared<Actor>& actor : mActors)
 		{
 			actor->tick(deltaTime);
 		}

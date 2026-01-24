@@ -31,11 +31,13 @@ namespace ly
 
 	// IMOVABLE 
 
-	void Spaceship::move()
+	void Spaceship::updatePosition()
 	{
 		// @TODO
 		// need updateIA, getActorLocation() et calculer le vecteur
 	}
+
+	void Spaceship::updateRotation() {}
 
 	void Spaceship::setVelocity(const sf::Vector2f velocity)
 	{

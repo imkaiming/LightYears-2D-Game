@@ -28,8 +28,7 @@ namespace ly
 		void move(float deltaTime);
 		//weak<Weapon> mWeapon;
 		
-		float mDamage;
-		float mSpeed;
+		float mDamage, mSpeed;
 		bool mIsActive;
 	};
 }

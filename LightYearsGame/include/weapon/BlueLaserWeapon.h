@@ -11,20 +11,20 @@ namespace ly
 	{
 	public:
 		BlueLaserWeapon(weak<Level> level, weak<Actor> owner);
+		BlueLaserWeapon(weak<Level> level, weak<Actor> owner, size_t poolSize);
 		~BlueLaserWeapon() override = default;
+		//~BlueLaserWeapon() override;
 
-		//void beginPlay() override;
+		void beginPlay() override;
 
 		void tick(float deltaTime) override;
 		void render(sf::RenderWindow& window) override;
 		void shoot() override;
 		void initialisation() override;
 		size_t getPoolSize() const;
-		//void beginPlay() override;
 
 	private:
 		size_t mPoolSize;
 		unique<BulletPool<BlueLaserBullet>> mPool;
-
 	};
 }

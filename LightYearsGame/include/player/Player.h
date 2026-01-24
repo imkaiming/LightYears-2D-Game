@@ -11,7 +11,7 @@ namespace ly
 	{
 	public:
 		Player(weak<Level> level);
-		~Player() override = default;
+		~Player() override;
 
 		void tick(float deltaTime) override;
 
@@ -21,10 +21,20 @@ namespace ly
 		void initWeapon();
 		weak<Weapon> getWeapon() const override;
 
-		// IMOVABLE
-		void move() override;
 
-	private:
+		// IMOVABLE
+		void updatePosition() override;
+		void updateRotation() override;
+
+		// getter
+		sf::Vector2f getWeaponOffsetPosition() const { return mWeaponOffsetPosition; }
+		void setWeaponOffsetPosition(sf::Vector2f newPosition) { mWeaponOffsetPosition = newPosition; }
+		sf::Vector2f getWeaponOffsetRotation() const { return mWeaponOffsetRotation; }
+		void setWeaponOffsetRotation(sf::Vector2f newRotation)
+		{
+			normalizeVector(newRotation);
+			mWeaponOffsetRotation = newRotation;
+		}
 		//inline static const std::string defaultTexureKey = AssetKey::Texture::PLAYER;
 
 	private:
@@ -40,10 +50,11 @@ namespace ly
 		bool isPressingInputKeyRight();
 		bool isPressingInputKeyDown();
 		bool isPressingInputKeyFire();
+		bool isPressingInputKeyRotateRight();
+		bool isPressingInputKeyRotateLeft();
 
-		sf::Vector2f mMoveInput;
 		weak<Weapon> mWeapon;
-		sf::Vector2f mRelativeWeaponPostion;
+		sf::Vector2f mMoveInput, mWeaponOffsetRotation, mWeaponOffsetPosition;
 
 	};
 }

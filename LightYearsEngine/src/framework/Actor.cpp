@@ -8,26 +8,27 @@ namespace ly
 {
 	Actor::Actor(weak<Level>  level, const char* textureKey):
 		mLevel{level},
+		mTextureKey{textureKey},
 		mTexture{AssetCache::getInstance().loadTexture(AssetLookUp::getInstance().getResource(textureKey))},
 		mBeginPlay{false},
 		mSprite{*mTexture},
 		mPhysicEnable{false},
 		mPhysicBody{b2_nullBodyId},
-		mTextureKey{textureKey},
 		mTeamId{getNeutralTeamId()}
 	{
 		setTexture(mTexture);
 
 	}
 
-	Actor::Actor(Actor&& other) noexcept
-		:mBeginPlay{other.mBeginPlay},
+	Actor::Actor(Actor&& other) noexcept:
+		mBeginPlay{other.mBeginPlay},
 		mLevel{std::move(mLevel)},
 		mPhysicEnable{other.mPhysicEnable},
 		mTexture{std::move(other.mTexture)},
 		mSprite{std::move(other.mSprite)},
 		mPhysicBody{other.mPhysicBody},
-		mTeamId{other.mTeamId}
+		mTeamId{other.mTeamId},
+		mTextureKey{other.mTextureKey}
 	{
 	}
 
@@ -63,6 +64,7 @@ namespace ly
 
 	void Actor::setTexture(shared<sf::Texture> texture)
 	{
+		mTexture = std::move(texture);
 		mSprite.setTexture(*mTexture);
 
 		int textureWidth = mTexture->getSize().x;
@@ -138,7 +140,7 @@ namespace ly
 		return mSprite.getGlobalBounds();
 	}
 
-	bool Actor::isOutOfWindowBounds() const
+	bool Actor::isOutOfWindowBounds(float allowance) const
 	{
 		float windowWidth = mLevel.lock()->getWindowSize().x;
 		float windowHeight = mLevel.lock()->getWindowSize().y;
@@ -149,20 +151,15 @@ namespace ly
 		float posX = getActorLocation().x;
 		float posY = getActorLocation().y;
 
-		//LOG("posX = %.f", posX);
-		//LOG("posY = %.f", posY);
-
-		if(posX < -actorWidth || posX > windowWidth + actorWidth)
+		if(posX < -actorWidth - allowance || posX > windowWidth + actorWidth + allowance)
 			return true;
 
-		if(posY < -actorHeight || posY > windowHeight + actorHeight)
+		if(posY < -actorHeight - allowance || posY > windowHeight + actorHeight + allowance)
 			return true;
 		return false;
 	}
 
 	sf::Sprite& Actor::getSprite() { return mSprite; }
-
-	//const sf::Sprite& Actor::getSprite() const { return mSprite; }
 
 	void Actor::setEnablePhysic(bool enable)
 	{
@@ -178,7 +175,7 @@ namespace ly
 		}
 	}
 
-	void Actor::updatePhysicBodyTransform()
+	void Actor::updatePhysicBodyTransform() const
 	{
 		if(B2_IS_NON_NULL(mPhysicBody))
 		{
@@ -192,19 +189,9 @@ namespace ly
 		}
 	}
 
-	void Actor::onActorBeginOverlap(Actor* actor)
-	{
-		//if()
-		//LOG("begin overlap");
-	}
-
-	void Actor::onActorEndOverlap(Actor* actor)
-	{
-		//LOG("end overlap");
-	}
-
 	bool Actor::isOtherHostile(Actor* other) const
 	{
+		if(other == nullptr) return false;
 		if(getTeamId() == getNeutralTeamId() || other->getTeamId() == getNeutralTeamId())
 		{
 			return false;
@@ -213,5 +200,4 @@ namespace ly
 		return getTeamId() != other->getTeamId();
 	}
 
-	void Actor::damageTaken(float amount) {}
 }

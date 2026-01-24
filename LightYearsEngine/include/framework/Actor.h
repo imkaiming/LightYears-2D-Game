@@ -28,11 +28,11 @@ namespace ly
 		Actor(Actor&& other) noexcept;
 		virtual ~Actor();
 
-		virtual void render(sf::RenderWindow& window);
+		virtual void beginPlay();
 		virtual void tick(float deltaTime);
+		virtual void render(sf::RenderWindow& window);
 
 		void setTexture(shared<sf::Texture> texture);
-		virtual void beginPlay();
 		void toDestroy() override;
 
 		// SFML
@@ -55,36 +55,37 @@ namespace ly
 		//const sf::Sprite& getSprite() const ;
 		const char* getTextureKey() const;
 
-		bool isOutOfWindowBounds() const;
+		bool isOutOfWindowBounds(float allowance = 10) const;
 
 		// box2d
 		void setEnablePhysic(bool enable);
-		virtual void onActorBeginOverlap(Actor* actor);
-		virtual void onActorEndOverlap(Actor* actor);
+		virtual void onActorBeginOverlap(Actor* actor) {} ; // virtual allow derived classes to implements its own definition
+		virtual void onActorEndOverlap(Actor* actor) {} ;
 
 		// team managment 
 		static uint8_t getNeutralTeamId() { return neutralTeamId; }
-		uint8_t getTeamId() const { return mTeamId; }
+		static uint8_t getEnemyTeamId() { return enemyTeamId; }
+		static uint8_t getPlayerTeamId() { return playerTeamId; }
 		bool isOtherHostile(Actor* other) const;
+		uint8_t getTeamId() const { return mTeamId; }
 		void setTeamId(uint8_t teamId) { mTeamId = teamId; }
 
-		virtual void damageTaken(float amount);
+		virtual void damageTaken(float amount) {} ;
 
 
 	private:
-		void updatePhysicBodyTransform();
+		void updatePhysicBodyTransform() const;
 		weak<Level> mLevel;
-		bool mBeginPlay;
-		//std::string texturePath;
+		bool mBeginPlay, mPhysicEnable;
+		const char* mTextureKey;
 		shared<sf::Texture> mTexture; // we dont want to load the texture multiple times for each actors
 		sf::Sprite mSprite;
 
-		bool mPhysicEnable;
 		b2BodyId mPhysicBody;
-		const char* mTextureKey;
 
-		const static uint8_t neutralTeamId = 255;
 		uint8_t mTeamId;
+
+		const static uint8_t neutralTeamId = 255, enemyTeamId = 2, playerTeamId = 1;
 
 	};
 }

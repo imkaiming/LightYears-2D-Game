@@ -9,6 +9,6 @@ std::string GetResourceDir()
 #ifdef NDEBUG // release mode
 	return "assets/"; // it refers to the variables name in CMake
 #else // in debug mode
-	return "C:/Users/user/source/repos/LightYears/LightYearsGame/assets/";
+	return "C:/Users/kai/source/repos/LightYears/LightYearsGame/assets/";
 #endif
 }

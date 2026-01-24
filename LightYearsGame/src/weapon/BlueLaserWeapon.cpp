@@ -8,12 +8,6 @@
 namespace ly
 {
 
-	//const std::string BlueLaserWeapon::defaultTextureKey = AssetKey::Texture::GUN00;
-	//static const std::string loadDefaultTexture()
-	//{
-	//	return AssetLookUp::getInstance().getResource(AssetKey::Texture::GUN00);
-	//}
-
 	BlueLaserWeapon::BlueLaserWeapon(weak<Level> level, weak<Actor> owner):
 		Weapon{level, owner, AssetKey::Texture::GUN00, 0.2f, 20.f, 100},
 		mPoolSize{50},
@@ -21,24 +15,31 @@ namespace ly
 	{
 	}
 
-	//void BlueLaserWeapon::beginPlay()
+	BlueLaserWeapon::BlueLaserWeapon(weak<Level> level, weak<Actor> owner, size_t poolSize):
+		Weapon{level, owner, AssetKey::Texture::GUN00, 0.2f, 20.f, 100},
+		mPoolSize{poolSize},
+		mPool{nullptr}
+	{
+	}
+
+	//BlueLaserWeapon::~BlueLaserWeapon()
 	//{
-	//	Weapon::beginPlay();
+	//	LOG("blue laser weapon destroyed");
 	//}
 
 	void BlueLaserWeapon::initialisation()
 	{
-		mPool = std::make_unique<BulletPool<BlueLaserBullet>>(getLevel(),
-															  std::static_pointer_cast<Weapon>(getWeakFromThis().lock()), mPoolSize);
+		if(mPool) return;   // init une seule fois
+		shared<Weapon> sharedWeapon = std::static_pointer_cast<Weapon>(getWeakFromThis().lock());
+		if(!sharedWeapon) throw std::runtime_error("BlueLaserWeapon initialisation weak expired!");
+		mPool = std::make_unique<BulletPool<BlueLaserBullet>>(getLevel(), sharedWeapon, mPoolSize);
 	}
 
-	//BlueLaserWeapon::~BlueLaserWeapon() {};
-
-	//BulletPool<BlueLaserBullet> BlueLaserWeapon::createPool(weak<Level> level, weak<Actor> owner)
-	//{
-
-	//	return BulletPool<BlueLaserBullet>(getLevel(), getOwner(), mPoolSize); //(size_t)50);
-	//}
+	void BlueLaserWeapon::beginPlay()
+	{
+		Weapon::beginPlay();
+		initialisation();
+	}
 
 	void BlueLaserWeapon::tick(float deltaTime)
 	{
@@ -57,18 +58,12 @@ namespace ly
 
 	void BlueLaserWeapon::shoot()
 	{
-		if(canShoot() && !isActive() && mPool)
-		{
-			mCoolDownClock.restart();
-			mPool->shoot(mOwner.lock()->getActorLocation(), mOwner.lock()->getActorRotation());
+		if(!mPool)initialisation();
+		if(!canShoot() || isActive()) return;
 
-		}
+		mCoolDownClock.restart();
+		mPool->shoot(getActorLocation(), getActorRotation());
 	}
-	//void BlueLaserWeapon::setPool(BulletPool<BlueLaserBullet> newPool)
-	//{
-	//	mPool = newPool;
-	//}
-
 
 	size_t BlueLaserWeapon::getPoolSize() const
 	{

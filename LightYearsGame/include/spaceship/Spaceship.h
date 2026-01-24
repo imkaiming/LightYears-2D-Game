@@ -15,10 +15,9 @@ namespace ly
 		~Spaceship() override = default;
 		void tick(float deltaTime) override;
 
-		//virtual void shoot() = 0;
-
 		// IMOVABLE
-		void move() override;
+		void updatePosition() override;
+		void updateRotation() override;
 		void setSpeed(const float speed) override;
 		float getSpeed() const override;
 		void setVelocity(const sf::Vector2f velocity) override;
@@ -39,7 +38,6 @@ namespace ly
 		weak<Object> selfReference;
 
 		float mBlinkDuration, mBlinkTime;
-		//sf::Color mBlinkColorOffset;
 
 		void blink();
 		void updateBlink(float deltaTime);

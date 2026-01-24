@@ -7,7 +7,8 @@ namespace ly
 	{
 	public:
 		virtual ~IMovable() = default;
-		virtual void move() = 0;
+		virtual void updatePosition() = 0;
+		virtual void updateRotation() = 0;
 		virtual void setSpeed(const float speed) = 0;
 		virtual float getSpeed() const = 0;
 		virtual void setVelocity(const sf::Vector2f velocity) = 0;

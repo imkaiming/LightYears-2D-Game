@@ -6,8 +6,6 @@ namespace ly
 {
 	Bullet::Bullet(weak<Level>  level, const char* textureKey, uint8_t teamId, float speed, float damage):
 		Actor{level, textureKey}, mSpeed{speed}, mIsActive{false}, mDamage{damage}
-	//Bullet::Bullet(weak<Level>  level, weak<Weapon> weapon, const char* textureKey, uint8_t teamId, float speed):
-	//	Actor{level, textureKey}, mSpeed{speed}, mIsActive{false}, mWeapon{weapon}
 	{
 		setTeamId(teamId);
 		setActive(false);

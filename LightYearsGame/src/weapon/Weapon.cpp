@@ -7,7 +7,7 @@ namespace ly
 {
 	Weapon::Weapon(weak<Level> level, weak<Actor> owner, const char* textureKey, float fireRate, float damage, int ammoMag):
 		Actor{level, textureKey}, mOwner{owner}, mFireRate{fireRate}, mDamage{damage}, mAmmoMag{ammoMag},
-		mCanShoot{true}, mCoolDownClock{}//, mLevel{level}
+		mCanShoot{true}, mCoolDownClock{}
 	{
 	}
 
@@ -20,9 +20,6 @@ namespace ly
 
 	bool Weapon::isActive() const
 	{
-		//LOG("firerate %.2f", mFireRate);
-		//LOG("clock %.2f", mCoolDownClock.getElapsedTime().asSeconds());
-
 		if(mCoolDownClock.getElapsedTime().asSeconds() > mFireRate)
 			return false;
 		return true;
