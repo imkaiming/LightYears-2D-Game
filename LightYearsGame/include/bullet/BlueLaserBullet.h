@@ -11,8 +11,8 @@ namespace ly
 		//BlueLaserBullet(weak<Level>  level, weak<Weapon> weapon, uint8_t teamId);
 		BlueLaserBullet(weak<Level>  level, uint8_t teamId, float damage);
 
-		void onActorBeginOverlap(Actor* actor) override;
-		void onActorEndOverlap(Actor* actor) override;
+		//void onActorBeginOverlap(Actor* actor) override;
+		//void onActorEndOverlap(Actor* actor) override;
 		weak<BulletPool<BlueLaserBullet>> getBulletPool() const;
 	private:
 		//float mSpriteSizeX;

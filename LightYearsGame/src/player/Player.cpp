@@ -46,6 +46,7 @@ namespace ly
 			input.x = 1.f;
 
 		if(isPressingInputKeyRotateLeft()) { /* rotate left */ }
+
 		if(isPressingInputKeyRotateRight()) { /* rotate right */ }
 
 		if(isPressingInputKeyFire())

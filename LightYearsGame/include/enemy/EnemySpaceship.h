@@ -15,7 +15,7 @@ namespace ly
 		virtual void fireWeapon() {};
 
 	private:
-		virtual void OnActorBeginOverlap(Actor* other);
+		virtual void onActorBeginOverlap(Actor* other) override;
 
 		float mCollisionDamage;
 	};

@@ -17,7 +17,6 @@ namespace ly
 		~Weapon() override = default;
 
 		virtual void tick(float deltaTime) = 0;
-		//virtual void render(sf::RenderWindow& window) = 0;
 		virtual void initialisation() = 0; // initialize the bullet pool when equipped
 
 		virtual void shoot() = 0;

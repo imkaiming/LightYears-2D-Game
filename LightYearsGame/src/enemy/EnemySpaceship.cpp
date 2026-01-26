@@ -19,14 +19,14 @@ namespace ly
 		}
 	}
 
-	void EnemySpaceship::OnActorBeginOverlap(Actor* other)
+	void EnemySpaceship::onActorBeginOverlap(Actor* other)
 	{
-		Spaceship::onActorBeginOverlap(other);
-
+		//Actor::onActorBeginOverlap(other);
 		if(isOtherHostile(other))
 		{
 			other->damageTaken(mCollisionDamage);
 		}
 	}
+
 
 }

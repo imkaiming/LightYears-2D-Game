@@ -14,7 +14,6 @@ namespace ly
 
 		void beginPlay() override;
 		void tick(float deltaTime) override;
-		//void render(sf::RenderWindow& window) override;
 
 	private:
 	};

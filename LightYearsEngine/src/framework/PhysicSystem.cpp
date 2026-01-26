@@ -75,7 +75,7 @@ namespace ly
 
 		b2ShapeId shapeId = b2CreatePolygonShape(bodyId, &shape, &dynamicBox);
 		if(!b2Shape_IsValid(shapeId))
-			LOG("shape is not valid");
+			throw std::runtime_error("shape is not valid");
 		b2Body_EnableSleep(bodyId, false);
 
 		//LOG("Created physics body - ID: %d, World: %d", bodyId.index1, bodyId.world0);

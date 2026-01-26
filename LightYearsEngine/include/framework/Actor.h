@@ -74,7 +74,6 @@ namespace ly
 
 		virtual void damageTaken(float amount) {};
 
-
 	private:
 		void updatePhysicBodyTransform() const;
 		weak<Level> mLevel;
@@ -90,8 +89,5 @@ namespace ly
 		const static uint8_t neutralTeamId = 255, enemyTeamId = 2, playerTeamId = 1;
 
 		sf::Angle mForwardDirectionOffset = sf::degrees(0.f);
-
-		//protected :
-
 	};
 }
