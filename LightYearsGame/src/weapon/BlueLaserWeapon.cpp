@@ -22,11 +22,6 @@ namespace ly
 	{
 	}
 
-	//BlueLaserWeapon::~BlueLaserWeapon()
-	//{
-	//	LOG("blue laser weapon destroyed");
-	//}
-
 	void BlueLaserWeapon::initialisation()
 	{
 		if(mPool) return;   // init une seule fois
@@ -38,7 +33,6 @@ namespace ly
 	void BlueLaserWeapon::beginPlay()
 	{
 		Weapon::beginPlay();
-		initialisation();
 	}
 
 	void BlueLaserWeapon::tick(float deltaTime)
@@ -51,7 +45,7 @@ namespace ly
 	{
 		if(mPool)
 			mPool->render(window);
-		Actor::render(window);
+		Weapon::render(window);
 	}
 
 	// ISHOOTABLE

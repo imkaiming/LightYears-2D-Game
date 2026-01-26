@@ -41,11 +41,13 @@ namespace ly
 		void addActorLocationOffset(const sf::Vector2f& offset);
 		void addActorRotationOffset(const sf::Angle offset);
 
-		sf::Vector2f getActorLocation() const;
-		sf::Angle getActorRotation() const;
+		sf::Vector2f getActorLocation() const { return mSprite.getPosition(); };
+		sf::Angle getActorRotation() const { return mSprite.getRotation(); };
 		sf::Vector2f getActorForwardDirection() const;
 		sf::Vector2f getActorRightDirection() const;
 		sf::FloatRect getGlobalBounds() const;
+		void setForwardDirectionOffset(const sf::Angle a) { mForwardDirectionOffset = a; };
+		sf::Angle getForwardDirectionOffset() const { return mForwardDirectionOffset; };
 
 		void centerPivot();
 
@@ -59,8 +61,8 @@ namespace ly
 
 		// box2d
 		void setEnablePhysic(bool enable);
-		virtual void onActorBeginOverlap(Actor* actor) {} ; // virtual allow derived classes to implements its own definition
-		virtual void onActorEndOverlap(Actor* actor) {} ;
+		virtual void onActorBeginOverlap(Actor* actor) {}; // virtual allow derived classes to implements its own definition
+		virtual void onActorEndOverlap(Actor* actor) {};
 
 		// team managment 
 		static uint8_t getNeutralTeamId() { return neutralTeamId; }
@@ -70,7 +72,7 @@ namespace ly
 		uint8_t getTeamId() const { return mTeamId; }
 		void setTeamId(uint8_t teamId) { mTeamId = teamId; }
 
-		virtual void damageTaken(float amount) {} ;
+		virtual void damageTaken(float amount) {};
 
 
 	private:
@@ -86,6 +88,10 @@ namespace ly
 		uint8_t mTeamId;
 
 		const static uint8_t neutralTeamId = 255, enemyTeamId = 2, playerTeamId = 1;
+
+		sf::Angle mForwardDirectionOffset = sf::degrees(0.f);
+
+		//protected :
 
 	};
 }

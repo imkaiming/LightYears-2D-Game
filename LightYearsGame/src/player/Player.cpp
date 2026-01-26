@@ -3,45 +3,33 @@
 #include "framework/Actor.h"
 #include "framework/Level.h"
 //#include "framework/Application.h"
-#include "weapon/BlueLaserWeapon.h"
+//#include "weapon/BlueLaserWeapon.h"
 
 namespace ly
 {
 	Player::Player(weak<Level> level):
-		Spaceship{level, AssetKey::Texture::PLAYER, 20.f}, mMoveInput{}, mWeapon{}, mWeaponOffsetPosition{0.f, 0.f}, mWeaponOffsetRotation{0.f, 1.f}
+		Spaceship{level, AssetKey::Texture::PLAYER, 750.f}, mMoveInput{}
 	{
 		setTeamId(getPlayerTeamId());
-	}
-
-	Player::~Player()
-	{
-		if(mWeapon.expired()) return;
-		mWeapon.lock()->toDestroy();
+		setForwardDirectionOffset(sf::degrees(0.0f));
 	}
 
 	void Player::tick(float deltaTime)
 	{
 		Spaceship::tick(deltaTime);
 		handleInput();
-		updatePosition();
-		//updateRotation();
+		update();
 		resetInputValue();
-		
+
 	}
 
 
-	void Player::updatePosition()
+	void Player::update()
 	{
-		//LOG("move weapon");
 		setVelocity(mMoveInput * mSpeed);
-		if(mWeapon.lock())
-			mWeapon.lock()->setActorLocation(getActorLocation() + mWeaponOffsetPosition);
+		Spaceship::update();
 	}
 
-	void Player::updateRotation()
-	{
-		// no rotation for the player yet
-	}
 
 	// HANDLE PLAYER INPUTS //
 
@@ -57,11 +45,11 @@ namespace ly
 		if(isPressingInputKeyRight())
 			input.x = 1.f;
 
-		if(isPressingInputKeyRotateLeft()) { /*rotate left */ }
-		if(isPressingInputKeyRotateRight()) { /*rotate right */ }
+		if(isPressingInputKeyRotateLeft()) { /* rotate left */ }
+		if(isPressingInputKeyRotateRight()) { /* rotate right */ }
 
 		if(isPressingInputKeyFire())
-			fireWeapon();
+			mWeaponHandler.fireWeapon();
 
 		mMoveInput.x = input.x;
 		mMoveInput.y = input.y;
@@ -89,37 +77,6 @@ namespace ly
 			mMoveInput.y = 0.f;
 	}
 
-	// IWEAPONHANDLER //
-
-	void Player::fireWeapon()
-	{
-		if(mWeapon.lock())
-			mWeapon.lock()->shoot();
-	}
-
-	weak<Weapon> Player::getWeapon() const
-	{
-		return mWeapon;
-	}
-
-	void Player::equipWeapon(weak<Weapon> weapon)
-	{
-		if(weapon.expired())
-			return;
-		
-		mWeapon = std::move(weapon);
-		mWeapon.lock()->setTeamId(getTeamId());
-
-		setWeaponOffsetPosition({0.0f, -(getSprite().getLocalBounds().size.y * 0.5f) - (mWeapon.lock()->getSprite().getLocalBounds().size.y * 0.5f)});
-
-		// the weapon is now a child of the player it should follow the parent
-	}
-
-	void Player::initWeapon()
-	{
-		weak<Weapon> blueLaserWeapon = getLevel().lock()->spawnActor<BlueLaserWeapon>(std::static_pointer_cast<Actor>(getWeakFromThis().lock()));
-		equipWeapon(blueLaserWeapon);
-	}
 
 	// Utility
 
@@ -157,6 +114,7 @@ namespace ly
 			return true;
 		return false;
 	}
+
 	bool Player::isPressingInputKeyRotateLeft()
 	{
 		if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
@@ -173,9 +131,3 @@ namespace ly
 	}
 
 }
-
-
-//actor.get()->getSprite().setColor(sf::Color::Red);
-//static sf::Sprite test{*(AssetCache::getInstance().loadTexture(texturePath)).get()};
-//shared<Actor> initWeapon = std::make_shared<Weapon>(this, AssetCache::getInstance().loadTexture(texturePath));
-//shared<BlueLaserWeapon> initWeapon = std::make_shared<BlueLaserWeapon>(this, AssetCache::getInstance().loadTexture(texturePath));

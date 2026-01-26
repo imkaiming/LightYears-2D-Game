@@ -100,19 +100,9 @@ namespace ly
 		setActorRotation(getActorRotation() + offset);
 	}
 
-	sf::Vector2f Actor::getActorLocation()const
-	{
-		return mSprite.getPosition();
-	}
-
-	sf::Angle Actor::getActorRotation() const
-	{
-		return mSprite.getRotation();
-	}
-
 	sf::Vector2f Actor::getActorForwardDirection() const
 	{
-		return rotationToVector(getActorRotation().asDegrees() - 90);
+		return rotationToVector(getActorRotation().asDegrees() + mForwardDirectionOffset.asDegrees() - 90);
 	}
 
 	sf::Vector2f Actor::getActorRightDirection() const

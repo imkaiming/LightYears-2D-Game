@@ -5,36 +5,17 @@
 
 namespace ly
 {
-	class Weapon;
-	class IShootable;
-	class Player: public Spaceship, public IWeaponHandler
+	class Player: public Spaceship
 	{
 	public:
 		Player(weak<Level> level);
-		~Player() override;
+		~Player() override = default;
 
 		void tick(float deltaTime) override;
 
-		// IWeaponHandler
-		void fireWeapon() override;
-		void equipWeapon(weak<Weapon> weapon) override;
-		void initWeapon();
-		weak<Weapon> getWeapon() const override;
-
-
 		// IMOVABLE
-		void updatePosition() override;
-		void updateRotation() override;
+		void update() override;
 
-		// getter
-		sf::Vector2f getWeaponOffsetPosition() const { return mWeaponOffsetPosition; }
-		void setWeaponOffsetPosition(sf::Vector2f newPosition) { mWeaponOffsetPosition = newPosition; }
-		sf::Vector2f getWeaponOffsetRotation() const { return mWeaponOffsetRotation; }
-		void setWeaponOffsetRotation(sf::Vector2f newRotation)
-		{
-			normalizeVector(newRotation);
-			mWeaponOffsetRotation = newRotation;
-		}
 		//inline static const std::string defaultTexureKey = AssetKey::Texture::PLAYER;
 
 	private:
@@ -53,8 +34,6 @@ namespace ly
 		bool isPressingInputKeyRotateRight();
 		bool isPressingInputKeyRotateLeft();
 
-		weak<Weapon> mWeapon;
-		sf::Vector2f mMoveInput, mWeaponOffsetRotation, mWeaponOffsetPosition;
-
+		sf::Vector2f mMoveInput;
 	};
 }

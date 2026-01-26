@@ -27,7 +27,7 @@ namespace ly
 		//LOG("PLAYER = %s", AssetKey::Texture::PLAYER);
 		player = mLevel.lock()->spawnActor<Player>();
 		player.lock()->setActorLocation(sf::Vector2f(getWindowSize().x / 2, getWindowSize().y / 2));
-		player.lock()->setActorRotation(sf::degrees(0.f));
+		//player.lock()->setActorRotation(sf::degrees(0.f));
 		player.lock()->initWeapon();
 
 		weak<Spaceship> spaceship = mLevel.lock()->spawnActor<Spaceship>(20.f);
@@ -45,7 +45,7 @@ namespace ly
 		
 		weak<Vanguard> vanguard = mLevel.lock()->spawnActor<Vanguard>();
 		vanguard.lock()->setActorLocation(sf::Vector2f(200.f, 200.f));
-		vanguard.lock()->setActorRotation(sf::degrees(0.f));
+		//vanguard.lock()->setActorRotation(sf::degrees(0.f));
 		vanguard.lock()->initWeapon();
 
 		AssetCache::getInstance().printAll();

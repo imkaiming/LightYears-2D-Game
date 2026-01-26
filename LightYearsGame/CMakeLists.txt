@@ -8,6 +8,7 @@ set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/bullet/BlueLaserBullet.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/Weapon.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/gameplay/HealthComponent.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/gameplay/WeaponHandlerComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/BlueLaserWeapon.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/VFX/Explosion.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/Enemy/Vanguard.cpp
@@ -28,6 +29,7 @@ set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/bullet/BulletPool.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/Weapon.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/gameplay/HealthComponent.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/gameplay/WeaponHandlerComponent.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/BlueLaserWeapon.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/VFX/Explosion.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/Enemy/Vanguard.h 

@@ -59,35 +59,6 @@ namespace ly
 		{
 			actor->tick(deltaTime);
 		}
-
-		/*
-		for(size_t i = 0; i < mActors.size();)
-		{
-			const shared<Actor>& actor = mActors[i];
-			if(actor->IsPendingDestroy())
-			{
-				std::swap(mActors[i], mActors.back());
-				mActors.pop_back();
-			} else
-			{
-				actor->tick(deltaTime);
-				++i;
-			}
-		}*/
-		/*
-		for(std::_Vector_iterator iterator = mActors.begin(); iterator != mActors.end();)
-		{
-			const shared<Actor>& actor = *iterator; // local reference
-
-			if(actor->IsPendingDestroy())
-			{
-				iterator = mActors.erase(iterator);
-			} else
-			{
-				actor->tick(deltaTime);
-				++iterator;
-			}
-		}*/
 	}
 
 	void Level::tick(float deltaTime)

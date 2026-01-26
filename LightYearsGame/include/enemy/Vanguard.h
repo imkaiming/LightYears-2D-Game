@@ -14,13 +14,8 @@ namespace ly
 
 		void beginPlay() override;
 		void tick(float deltaTime) override;
-		void render(sf::RenderWindow& window) override;
+		//void render(sf::RenderWindow& window) override;
 
-		void updatePosition();
-		void initWeapon();
-		void fireWeapon() override;
 	private:
-		weak<BlueLaserWeapon> mBlueLaserWeapon;
-		sf::Vector2f mWeaponOffsetPosition, mWeaponOffsetRotation;
 	};
 }

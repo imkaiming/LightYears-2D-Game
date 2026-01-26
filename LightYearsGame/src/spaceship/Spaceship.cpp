@@ -8,47 +8,17 @@ namespace ly
 	Spaceship::Spaceship(weak<Level>  level, float speed)
 		: Actor{level, AssetKey::Texture::PLAYER},
 		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f},
-		mBlinkDuration{.2f}, mBlinkTime{0.f}
+		mBlinkDuration{.2f}, mBlinkTime{0.f}, mWeaponHandler{*this}
 	{
-
+		setTeamId(getNeutralTeamId());
 	}
 
 	Spaceship::Spaceship(weak<Level>  level, const char* textureKey, float speed)
 		: Actor{level, textureKey},
 		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f},
-		mBlinkDuration{.2f}, mBlinkTime{0.f}
+		mBlinkDuration{.2f}, mBlinkTime{0.f}, mWeaponHandler{*this}
 	{
-
 	}
-
-	void Spaceship::tick(float deltaTime)
-	{
-		Actor::tick(deltaTime);
-		addActorLocationOffset(mVelocity);
-		updateBlink(deltaTime);
-	}
-
-
-	// IMOVABLE 
-
-	void Spaceship::updatePosition()
-	{
-		// @TODO
-		// need updateIA, getActorLocation() et calculer le vecteur
-	}
-
-	void Spaceship::updateRotation() {}
-
-	void Spaceship::setVelocity(const sf::Vector2f velocity)
-	{
-		mVelocity = velocity;
-	}
-
-	sf::Vector2f Spaceship::getVelocity() const
-	{
-		return mVelocity;
-	}
-
 
 	void Spaceship::beginPlay()
 	{
@@ -59,6 +29,34 @@ namespace ly
 		mHealth.onHealthChanged.addListener(getWeakFromThis(), &Spaceship::onHealthChanged);
 		mHealth.onDamageTaken.addListener(getWeakFromThis(), &Spaceship::onDamageTaken);
 		mHealth.onHealthEmpty.addListener(getWeakFromThis(), &Spaceship::explode);
+	}
+
+	void Spaceship::tick(float deltaTime)
+	{
+		Actor::tick(deltaTime);
+		addActorLocationOffset(mVelocity * deltaTime);
+		updateBlink(deltaTime);
+		update();
+	}
+
+	// IMOVABLE 
+
+	void Spaceship::update()
+	{
+		if(mWeaponHandler.isActive())
+		{
+			mWeaponHandler.update(getActorLocation(), getActorRotation());
+		}
+	}
+
+	void Spaceship::setVelocity(const sf::Vector2f velocity)
+	{
+		mVelocity = velocity;
+	}
+
+	sf::Vector2f Spaceship::getVelocity() const
+	{
+		return mVelocity;
 	}
 
 	void Spaceship::damageTaken(float amount)
@@ -92,13 +90,13 @@ namespace ly
 	{
 		return mSpeed;
 	}
+
 	void Spaceship::blink()
 	{
 
 		if(mBlinkTime == 0.f)
 			mBlinkTime = mBlinkDuration;
 	}
-
 
 	void Spaceship::updateBlink(float deltaTime)
 	{
@@ -112,5 +110,16 @@ namespace ly
 		} else
 			getSprite().setColor(sf::Color::White);
 
+	}
+
+	void Spaceship::fireWeapon()
+	{
+		//if(mWeaponHandler.isActive())
+			mWeaponHandler.fireWeapon();
+	}
+
+	void Spaceship::initWeapon()
+	{
+		mWeaponHandler.initWeapon();
 	}
 }
