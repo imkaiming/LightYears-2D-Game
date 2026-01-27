@@ -4,12 +4,12 @@
 
 namespace ly
 {
-
-	class BlueLaserBullet: public Bullet
+	class BlueLaserBullet final: public Bullet
 	{
 	public:
 		//BlueLaserBullet(weak<Level>  level, weak<Weapon> weapon, uint8_t teamId);
 		BlueLaserBullet(weak<Level>  level, uint8_t teamId, float damage);
+		//BlueLaserBullet(weak<Level>  level, BulletSpec spec, uint8_t teamId);
 
 		//void onActorBeginOverlap(Actor* actor) override;
 		//void onActorEndOverlap(Actor* actor) override;

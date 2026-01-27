@@ -2,7 +2,6 @@
 #include "framework/Actor.h"
 
 #include <box2d/box2d.h>
-#include <typeinfo>
 namespace ly
 {
 
@@ -43,7 +42,7 @@ namespace ly
 		return instance;
 	}
 
-	b2BodyId PhysicSystem::addListener(Actor* listener)
+	b2BodyId PhysicSystem::addListener(Actor* listener) const 
 	{
 		if(listener->isPendingDestroy() || B2_IS_NULL(mWorldId))
 			return b2_nullBodyId;

@@ -1,6 +1,5 @@
 #include "bullet/Bullet.h"
 #include "framework/Actor.h"
-#include "weapon/Weapon.h"
 
 namespace ly
 {
@@ -22,6 +21,7 @@ namespace ly
 			setActive(false);
 		}
 	}
+
 
 	bool Bullet::isActive() const
 	{

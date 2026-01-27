@@ -1,17 +1,15 @@
 #pragma once
 
 #include "framework/Core.h"
-#include "bullet/Bullet.h"
-#include "weapon/Weapon.h"
-
-#include <SFML/Graphics/Texture.hpp>
+//#include "bullet/Bullet.h"
+//#include "weapon/Weapon.h"
 
 namespace ly
 {
-
+	class Weapon;
 	class Level;
 	template <typename BulletType>
-	class BulletPool
+	class BulletPool final
 	{
 	public:
 		BulletPool() = delete;
@@ -41,15 +39,6 @@ namespace ly
 				}
 			});
 		}
-
-		// when the iterator meet the end of the vector we need to loop back to 
-		// the begining and set the bullet to ready
-		//void reset()
-		//{
-			//std::for_each(mBullets.begin(), mBullets.end(),
-			//			  [](const unique<BulletType>& bullet) { bullet.get()->setActive(false); }
-			//);
-		//}
 
 		// weapon position is always local 
 		void shoot(const sf::Vector2f& weaponPositions, sf::Angle weaponRotation)

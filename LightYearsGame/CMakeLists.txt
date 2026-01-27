@@ -6,11 +6,12 @@ set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/spaceship/Spaceship.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/bullet/Bullet.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/bullet/BlueLaserBullet.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/Weapon.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/gameplay/HealthComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/gameplay/WeaponHandlerComponent.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/Weapon.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/BlueLaserWeapon.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/VFX/Explosion.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/factory/WeaponFactory.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/Enemy/Vanguard.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/Enemy/EnemySpaceship.cpp
 )
@@ -27,10 +28,13 @@ set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/bullet/BulletPool.inl
 	${CMAKE_CURRENT_SOURCE_DIR}/include/bullet/BlueLaserBullet.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/bullet/BulletPool.h
-	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/Weapon.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/gameplay/HealthComponent.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/gameplay/WeaponHandlerComponent.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/Weapon.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/BlueLaserWeapon.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/factory/WeaponSpec.h 
+	#${CMAKE_CURRENT_SOURCE_DIR}/include/factory/BulletSpec.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/factory/WeaponFactory.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/VFX/Explosion.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/Enemy/Vanguard.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/Enemy/EnemySpaceship.h 

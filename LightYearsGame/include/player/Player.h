@@ -1,11 +1,9 @@
 #pragma once
 #include "spaceship/Spaceship.h"
-#include "interface/IWeaponHandler.h"
-#include "framework/Core.h"
 
 namespace ly
 {
-	class Player: public Spaceship
+	class Player final : public Spaceship
 	{
 	public:
 		Player(weak<Level> level);
@@ -16,7 +14,7 @@ namespace ly
 		// IMOVABLE
 		void update() override;
 
-		//inline static const std::string defaultTexureKey = AssetKey::Texture::PLAYER;
+		void initWeapon();
 
 	private:
 

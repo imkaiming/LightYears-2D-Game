@@ -6,20 +6,13 @@
 #include "framework/AssetLookUp.h"
 #include "framework/PhysicSystem.h"
 #include "framework/AssetKey.h"
-//#include <SFML/Graphics.hpp>
 
 class b2World;
 class b2Body;
 
 namespace ly
 {
-	// forcing the global scope for these types
-	//using ::b2BodyId;
-	//using ::b2BodyDef;
-	//using ::b2WorldId;
-
 	class Level;
-	//class b2BodyId;
 	class Actor: public Object
 	{
 	public:

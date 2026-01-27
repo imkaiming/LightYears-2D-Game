@@ -4,6 +4,7 @@
 #include <memory>
 
 #include "framework/Core.h"
+
 namespace ly
 {// eviter les dependances circulaires. Compilation plus rapide
 	class Actor;

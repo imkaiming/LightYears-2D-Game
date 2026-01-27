@@ -1,5 +1,5 @@
 #include "gameplay/HealthComponent.h"
-#include "framework/Core.h"
+//#include "framework/Core.h"
 
 #include <algorithm>
 

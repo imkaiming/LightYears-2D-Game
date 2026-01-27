@@ -8,7 +8,7 @@ namespace ly
 {
 	class Actor;
 	class Player;
-	class Spaceship; // temp
+	class Spaceship;
 	class GameApplication:public Application
 	{
 	public:

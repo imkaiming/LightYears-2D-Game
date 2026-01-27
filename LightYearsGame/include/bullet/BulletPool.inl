@@ -1,9 +1,9 @@
 #pragma once
-#include <algorithm>
 #include <type_traits>
 
 namespace ly
 {
+
 	template<typename BulletType>
 	inline BulletPool<BulletType>::BulletPool(weak<Level> level, weak<Weapon> weapon, size_t length):
 		mLevel{level}, mLength{length}

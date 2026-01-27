@@ -2,7 +2,7 @@
 #include <memory>
 
 #include "framework/Core.h"
-#include "framework/Delegate.h"
+//#include "framework/Delegate.h"
 
 namespace ly
 {

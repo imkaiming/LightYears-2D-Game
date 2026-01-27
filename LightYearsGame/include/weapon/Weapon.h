@@ -2,13 +2,11 @@
 #include "interface/IShootable.h"
 #include "framework/Actor.h"
 
-#include <SFML/System/Clock.hpp>
-#include <SFML/Graphics/RenderWindow.hpp>
+//#include <SFML/System/Clock.hpp>
 
 // weapon isnt visible itself so it hold the texture for the bullet only
 namespace ly
 {
-	//class Actor;
 	class Level;
 	class Weapon: public Actor, public IShootable
 	{

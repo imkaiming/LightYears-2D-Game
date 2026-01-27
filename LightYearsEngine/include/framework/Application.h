@@ -7,7 +7,6 @@
 namespace ly
 {
 	class Level;
-
 	class Application
 	{
 	public:

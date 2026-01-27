@@ -1,33 +1,18 @@
 #pragma once
 
 #include "framework/Core.h"
-#include "framework/Level.h"
-#include "framework/Actor.h"
-#include "weapon/Weapon.h"
-#include "bullet/Bullet.h"
 
 namespace ly
 {
-	//class Level;
-	//class Bullet;
-	//class Weapon;
-	//class Actor;
-
+	class Weapon;
+	class Level;
+	class Actor;
+	struct WeaponSpec;
 	class WeaponFactory
 	{
 	public:
-		template <typename WeaponType>
-		static weak<Weapon> createWeapon(weak<Level> level, weak<Actor> owner)
-		{
-			static_assert(std::is_base_of_v<Weapon, WeaponType>, "WeaponType must derive from Weapon class");
 
-			if(level.expired() || owner.expired())
-				return;
+		static shared<Weapon> createWeapon(weak<Level> level, weak<Actor> owner, const WeaponSpec& spec);
 
-			Weapon newWeapon = level.lock()->spawnActor<WeaponType>(owner);
-			BulletPool newPool 
-		};
-
-	private :
 	};
 }

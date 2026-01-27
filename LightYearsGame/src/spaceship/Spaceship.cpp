@@ -1,6 +1,7 @@
 #include "spaceship/Spaceship.h"
 #include "VFX/Explosion.h"
-
+#include "framework/Utility.h"
+#include "gameplay/WeaponHandlerComponent.h"
 
 
 namespace ly
@@ -8,7 +9,7 @@ namespace ly
 	Spaceship::Spaceship(weak<Level>  level, float speed)
 		: Actor{level, AssetKey::Texture::PLAYER},
 		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f},
-		mBlinkDuration{.2f}, mBlinkTime{0.f}, mWeaponHandler{*this}
+		mBlinkDuration{.2f}, mBlinkTime{0.f}, mWeaponHandler{std::make_unique<WeaponHandlerComponent>(*this)}
 	{
 		setTeamId(getNeutralTeamId());
 	}
@@ -16,9 +17,11 @@ namespace ly
 	Spaceship::Spaceship(weak<Level>  level, const char* textureKey, float speed)
 		: Actor{level, textureKey},
 		mVelocity{}, mSpeed{speed}, mHealth{100.f, 100.f},
-		mBlinkDuration{.2f}, mBlinkTime{0.f}, mWeaponHandler{*this}
+		mBlinkDuration{.2f}, mBlinkTime{0.f}, mWeaponHandler{std::make_unique<WeaponHandlerComponent>(*this)}
 	{
 	}
+
+	Spaceship::~Spaceship() = default;
 
 	void Spaceship::beginPlay()
 	{
@@ -43,9 +46,9 @@ namespace ly
 
 	void Spaceship::update()
 	{
-		if(mWeaponHandler.isActive())
+		if(mWeaponHandler->isActive())
 		{
-			mWeaponHandler.update(getActorLocation(), getActorRotation());
+			mWeaponHandler->update(getActorLocation(), getActorRotation());
 		}
 	}
 
@@ -114,12 +117,19 @@ namespace ly
 
 	void Spaceship::fireWeapon()
 	{
-		//if(mWeaponHandler.isActive())
-			mWeaponHandler.fireWeapon();
+		if(mWeaponHandler)
+			mWeaponHandler->fireWeapon();
 	}
 
-	void Spaceship::initWeapon()
+	void Spaceship::equipWeapon(shared<Weapon> weapon)
 	{
-		mWeaponHandler.initWeapon();
+		if(mWeaponHandler)
+			mWeaponHandler->equipWeapon(weapon);
+	}
+
+	void Spaceship::initWeapon(const WeaponSpec& spec)
+	{
+		if(mWeaponHandler)
+			mWeaponHandler->initWeapon(spec);
 	}
 }

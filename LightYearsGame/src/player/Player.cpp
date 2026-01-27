@@ -2,6 +2,7 @@
 #include "player/Player.h"
 #include "framework/Actor.h"
 #include "framework/Level.h"
+#include "factory/WeaponSpec.h"
 //#include "framework/Application.h"
 //#include "weapon/BlueLaserWeapon.h"
 
@@ -30,6 +31,18 @@ namespace ly
 		Spaceship::update();
 	}
 
+	void Player::initWeapon()
+	{
+		WeaponSpec spec;
+		spec.blueLaser.fireRate = 0.2f;
+		spec.blueLaser.damage = 20.f;
+		spec.blueLaser.ammoMag = 100;
+		spec.blueLaser.bulletSpeed = 1500.f;
+		spec.blueLaser.poolSize = 50;
+
+		Spaceship::initWeapon(spec);
+	}
+
 
 	// HANDLE PLAYER INPUTS //
 
@@ -50,7 +63,7 @@ namespace ly
 		if(isPressingInputKeyRotateRight()) { /* rotate right */ }
 
 		if(isPressingInputKeyFire())
-			mWeaponHandler.fireWeapon();
+			Spaceship::fireWeapon();
 
 		mMoveInput.x = input.x;
 		mMoveInput.y = input.y;

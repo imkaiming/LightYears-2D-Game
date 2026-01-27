@@ -1,5 +1,4 @@
 #include "bullet/BlueLaserBullet.h"
-//#include "framework/Actor.h"
 
 namespace ly
 {

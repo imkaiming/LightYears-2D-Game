@@ -3,10 +3,10 @@
 #include <cmath>
 #include <SFML/Graphics/Vertex.hpp>
 
-#define M_PI 3.14159265358979323846
 
 namespace ly
 {
+	constexpr const double M_PI = 3.14159265358979323846;
 
 	sf::Vector2f rotationToVector(float rotation);
 

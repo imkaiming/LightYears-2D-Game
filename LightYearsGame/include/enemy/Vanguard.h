@@ -1,12 +1,12 @@
 #pragma once
 
 #include "enemy/EnemySpaceship.h"
-#include "weapon/BlueLaserWeapon.h"
-#include "framework/Level.h"
+//#include "weapon/BlueLaserWeapon.h"
+//#include "framework/Level.h"
 
 namespace ly
 {
-	class Vanguard: public EnemySpaceship
+	class Vanguard final : public EnemySpaceship
 	{
 	public:
 		Vanguard(weak<Level> level);
@@ -14,6 +14,7 @@ namespace ly
 
 		void beginPlay() override;
 		void tick(float deltaTime) override;
+		void initWeapon();
 
 	private:
 	};

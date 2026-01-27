@@ -1,32 +1,29 @@
 #pragma once
 
-#include "weapon/Weapon.h"
+
+#include "framework/Core.h"
+#include "framework/Actor.h"
 #include "framework/Delegate.h"
-#include "framework/Utility.h"
-#include <SFML/Graphics/RenderWindow.hpp>
 
 namespace ly
 {
-	class Spaceship;
+	class Weapon;
+	struct WeaponSpec;
+	//class Spaceship;
 	class WeaponHandlerComponent
 	{
 	public:
-		explicit WeaponHandlerComponent(Spaceship& owner);
+		explicit WeaponHandlerComponent(Actor& owner);
 		~WeaponHandlerComponent();
 
 		sf::Vector2f getWeaponOffsetPosition() const { return mWeaponOffsetPosition; }
-		//void setWeaponOffsetPosition(sf::Vector2f newPosition) { mWeaponOffsetPosition = newPosition; }
 		sf::Angle getWeaponOffsetRotation() const { return mWeaponOffsetRotation; }
-		//void setWeaponOffsetRotation(sf::Angle newRotation) { mWeaponOffsetRotation = newRotation; }
 
-
-		//void tick(float deltaTime);
-		//void render(sf::RenderWindow& window);
 		void update(sf::Vector2f location, sf::Angle rotation);
 
 		void fireWeapon();
-		void equipWeapon(weak<Weapon> weapon);
-		void initWeapon();
+		void equipWeapon(shared<Weapon> weapon);
+		void initWeapon(const WeaponSpec& spec);
 
 		weak<Weapon> getWeapon() const;
 
@@ -40,7 +37,8 @@ namespace ly
 		Delegate<> onFired;
 
 		weak<Weapon> mWeapon;
-		Spaceship& mOwner;
+		//Spaceship& mOwner;
+		Actor& mOwner;
 
 		float mWeaponDistanceFromCenter;
 		sf::Vector2f mWeaponOffsetPosition;

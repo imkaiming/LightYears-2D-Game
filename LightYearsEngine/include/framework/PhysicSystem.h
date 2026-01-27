@@ -4,7 +4,6 @@
 #include <box2d/id.h>
 #include <box2d/types.h>
 
-
 class b2BodyId;
 class b2World;
 
@@ -29,10 +28,6 @@ struct b2BodyIdEqual
 	}
 };
 
-//int32_t index1;
-//uint16_t world0;
-//uint16_t generation;
-
 namespace ly
 {
 	class Actor;
@@ -41,7 +36,7 @@ namespace ly
 	public:
 		static PhysicSystem& getInstance();
 
-		b2BodyId addListener(Actor* listener);
+		b2BodyId addListener(Actor* listener) const ;
 		void removeListener(b2BodyId toRemove);
 
 		float getPhysicScale() const;
