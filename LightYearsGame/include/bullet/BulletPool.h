@@ -1,19 +1,18 @@
 #pragma once
-
 #include "framework/Core.h"
-//#include "bullet/Bullet.h"
-//#include "weapon/Weapon.h"
+#include "factory/BulletRuntime.h"
 
 namespace ly
 {
 	class Weapon;
 	class Level;
+
 	template <typename BulletType>
 	class BulletPool final
 	{
 	public:
-		BulletPool() = delete;
-		BulletPool(weak<Level> level, weak<Weapon> weapon, size_t lenght);
+		//BulletPool(weak<Level> level, BulletConfig config, size_t size);
+		BulletPool(weak<Level> level, const char* textureKey, float speed, size_t size);
 
 		// every tick the active bullets still move even if we dont shoot
 		void tick(float deltaTime)
@@ -41,18 +40,19 @@ namespace ly
 		}
 
 		// weapon position is always local 
-		void shoot(const sf::Vector2f& weaponPositions, sf::Angle weaponRotation)
+		void shoot(const sf::Vector2f& weaponPositions, sf::Angle weaponRotation, const BulletRuntime& runtime)
 		{
 			if(mIterator == mBullets.end()) // looping
-			{
 				mIterator = mBullets.begin();
-			}
-			if(mIterator->get()->isActive() == false) // reinitialisation
+			
+			BulletType& bullet = *mIterator->get();
+			if(!bullet.isActive())// reinitialisation
 			{
-				mIterator->get()->setActive(true);
-				mIterator->get()->setEnablePhysic(true);
-				mIterator->get()->setActorLocation(weaponPositions);
-				mIterator->get()->setActorRotation(weaponRotation);
+				bullet.configureRuntime(runtime);
+				bullet.setActive(true);
+				bullet.setEnablePhysic(true);
+				bullet.setActorLocation(weaponPositions);
+				bullet.setActorRotation(weaponRotation);
 
 			}
 
@@ -65,8 +65,8 @@ namespace ly
 		List<unique<BulletType>> mBullets;
 		typename List<unique<BulletType>>::iterator mIterator;
 		weak<Level> mLevel;
-		size_t mLength;
-		// bullets managment here
+		//BulletConfig mConfig;
+		//size_t mSize;
 	};
 }
 #include "bullet/BulletPool.inl"

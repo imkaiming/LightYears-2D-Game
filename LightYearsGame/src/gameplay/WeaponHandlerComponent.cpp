@@ -1,11 +1,8 @@
 #include "gameplay/WeaponHandlerComponent.h"
 
-//#include "weapon/BlueLaserWeapon.h"
-//#include "framework/Level.h"
-//#include "spaceship/Spaceship.h"
 #include "factory/WeaponFactory.h"
 #include "weapon/Weapon.h"
-#include "factory/WeaponSpec.h"
+#include "factory/WeaponConfig.h"
 
 namespace ly
 {
@@ -71,13 +68,16 @@ namespace ly
 		mWeapon = weapon;
 	}
 
-	void WeaponHandlerComponent::initWeapon(const WeaponSpec& spec)
+	void WeaponHandlerComponent::initWeapon(const WeaponConfig& config)
 	{
+		// explicit cast shared object -> shared actor -> weak actor
 		shared<Object> ownerObj = mOwner.getWeakFromThis().lock();                 
-		shared<Actor> ownerActor = std::dynamic_pointer_cast<Actor>(ownerObj);    
+		shared<Actor> ownerActor = std::dynamic_pointer_cast<Actor>(ownerObj);   
+
 		if(!ownerActor) throw std::runtime_error("Owner is empty");
 		weak<Actor> wOwner = ownerActor;                            
-		shared<Weapon> weapon = WeaponFactory::createWeapon(mOwner.getLevel(), wOwner, spec);
+
+		shared<Weapon> weapon = WeaponFactory::createWeapon(mOwner.getLevel(), wOwner, config);
 
 		equipWeapon(weapon);
 	}

@@ -7,12 +7,12 @@ namespace ly
 	class Weapon;
 	class Level;
 	class Actor;
-	struct WeaponSpec;
+	struct WeaponConfig;
 	class WeaponFactory
 	{
 	public:
 
-		static shared<Weapon> createWeapon(weak<Level> level, weak<Actor> owner, const WeaponSpec& spec);
+		static shared<Weapon> createWeapon(weak<Level> level, weak<Actor> owner, const WeaponConfig& config);
 
 	};
 }

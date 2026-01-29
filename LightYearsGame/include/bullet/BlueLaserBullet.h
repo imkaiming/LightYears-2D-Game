@@ -1,18 +1,16 @@
 #pragma once
 
 #include "bullet/Bullet.h"
+#include "bullet/BulletPool.h"
 
 namespace ly
 {
 	class BlueLaserBullet final: public Bullet
 	{
 	public:
-		//BlueLaserBullet(weak<Level>  level, weak<Weapon> weapon, uint8_t teamId);
-		BlueLaserBullet(weak<Level>  level, uint8_t teamId, float damage);
-		//BlueLaserBullet(weak<Level>  level, BulletSpec spec, uint8_t teamId);
+		BlueLaserBullet(weak<Level>  level, const char* textureKey, float speed);
+		BlueLaserBullet(weak<Level>  level, const char* textureKey, float speed, uint8_t teamId, float damage);
 
-		//void onActorBeginOverlap(Actor* actor) override;
-		//void onActorEndOverlap(Actor* actor) override;
 		weak<BulletPool<BlueLaserBullet>> getBulletPool() const;
 	private:
 		//float mSpriteSizeX;

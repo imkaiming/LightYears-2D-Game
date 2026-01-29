@@ -8,10 +8,11 @@
 namespace ly
 {
 	class Level;
+	struct WeaponConfig;
 	class Weapon: public Actor, public IShootable
 	{
 	public:
-		Weapon(weak<Level> level, weak<Actor> owner, const char* textureKey, float fireRate, float damage, int ammoMag);
+		Weapon(weak<Level> level, weak<Actor> owner, const char* textureKey, float fireRate, float damage, float bulletSpeed, int ammoMag);
 		~Weapon() override = default;
 
 		virtual void tick(float deltaTime) = 0;
@@ -28,12 +29,12 @@ namespace ly
 		sf::Clock getClock() const;
 
 	protected:
-		float mFireRate;
-		float mDamage;
+		float mFireRate, mDamage;//, mBulletSpeed;
 		bool mCanShoot;
 		int mAmmoMag;
 		weak<Actor> mOwner;
 		sf::Clock mCoolDownClock;
+
 
 	};
 }

@@ -1,12 +1,10 @@
 #include "weapon/Weapon.h"
-
-//#include <SFML/System/Time.hpp>
+//#include "factory/WeaponConfig.h"
 
 namespace ly
 {
-	Weapon::Weapon(weak<Level> level, weak<Actor> owner, const char* textureKey, float fireRate, float damage, int ammoMag):
-		Actor{level, textureKey}, mOwner{owner}, mFireRate{fireRate}, mDamage{damage}, mAmmoMag{ammoMag},
-		mCanShoot{true}, mCoolDownClock{}
+	Weapon::Weapon(weak<Level> level, weak<Actor> owner, const char* textureKey, float fireRate, float damage, float bulletSpeed, int ammoMag):
+		Actor{level, textureKey}, mOwner{owner}, mFireRate{fireRate}, mDamage{damage}, mAmmoMag{ammoMag}, mCanShoot{true}, mCoolDownClock{}//, mBulletSpeed{bulletSpeed}
 	{
 	}
 

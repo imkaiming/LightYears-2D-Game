@@ -13,15 +13,9 @@ namespace ly
 	{
 	public:
 		GameApplication();
-		~GameApplication();
-
-		void tick(float deltaTime) override;
 	private:
-		weak<Actor> meteor2; // temp
-		float counter;
-		weak<Player> player;
-		weak<Level> mLevel;
 	};
+
 }
 
 

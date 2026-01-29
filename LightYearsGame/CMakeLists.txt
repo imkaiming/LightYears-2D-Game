@@ -12,8 +12,9 @@ set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/BlueLaserWeapon.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/VFX/Explosion.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/factory/WeaponFactory.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/Enemy/Vanguard.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/Enemy/EnemySpaceship.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/enemy/Vanguard.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/enemy/EnemySpaceship.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/level/GameLevelOne.cpp
 )
 
 set(HEADERS
@@ -32,12 +33,13 @@ set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/gameplay/WeaponHandlerComponent.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/Weapon.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/weapon/BlueLaserWeapon.h 
-	${CMAKE_CURRENT_SOURCE_DIR}/include/factory/WeaponSpec.h 
-	#${CMAKE_CURRENT_SOURCE_DIR}/include/factory/BulletSpec.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/factory/WeaponConfig.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/factory/BulletRuntime.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/factory/WeaponFactory.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/VFX/Explosion.h 
-	${CMAKE_CURRENT_SOURCE_DIR}/include/Enemy/Vanguard.h 
-	${CMAKE_CURRENT_SOURCE_DIR}/include/Enemy/EnemySpaceship.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/enemy/Vanguard.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/enemy/EnemySpaceship.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/level/GameLevelOne.h 
 )
 
 add_executable (${LIGHT_YEARS_GAME_TARGET_NAME} 

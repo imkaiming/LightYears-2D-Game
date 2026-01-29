@@ -127,9 +127,10 @@ namespace ly
 			mWeaponHandler->equipWeapon(weapon);
 	}
 
-	void Spaceship::initWeapon(const WeaponSpec& spec)
+	// deriving classes needs to configure the config structures
+	void Spaceship::initWeapon(const WeaponConfig& config)
 	{
 		if(mWeaponHandler)
-			mWeaponHandler->initWeapon(spec);
+			mWeaponHandler->initWeapon(config);
 	}
 }

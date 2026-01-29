@@ -1,8 +1,7 @@
 #pragma once
 
 #include "enemy/EnemySpaceship.h"
-//#include "weapon/BlueLaserWeapon.h"
-//#include "framework/Level.h"
+
 
 namespace ly
 {

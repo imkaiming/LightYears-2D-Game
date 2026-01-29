@@ -2,8 +2,13 @@
 
 namespace ly
 {
-	BlueLaserBullet::BlueLaserBullet(weak<Level>  level, uint8_t teamId, float damage):
-		Bullet{level, AssetKey::Texture::BLUELASER, teamId, 1500.f, damage}
+	BlueLaserBullet::BlueLaserBullet(weak<Level>  level,const char* textureKey, float speed):
+		Bullet{level, textureKey, speed}
+	{
+	}
+
+	BlueLaserBullet::BlueLaserBullet(weak<Level>  level,const char* textureKey, float speed, uint8_t teamId, float damage):
+		Bullet{level, textureKey, speed, teamId, damage}
 	{
 	}
 
@@ -12,12 +17,4 @@ namespace ly
 		return mPool;
 	}
 
-	//void BlueLaserBullet::onActorBeginOverlap(Actor* actor)
-	//{
-	//	Bullet::onActorBeginOverlap(actor);
-	//}
-	//void BlueLaserBullet::onActorEndOverlap(Actor* actor)
-	//{
-	//	Bullet::onActorEndOverlap(actor);
-	//}
 }

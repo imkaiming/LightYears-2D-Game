@@ -1,5 +1,5 @@
 #include "enemy/Vanguard.h"
-#include "factory/WeaponSpec.h"
+#include "factory/WeaponConfig.h"
 #include "gameplay/WeaponHandlerComponent.h"
 
 namespace ly
@@ -27,16 +27,16 @@ namespace ly
 
 	void Vanguard::initWeapon()
 	{
-		WeaponSpec spec;
-		spec.type = WeaponType::BlueLaser;
-		spec.blueLaser.fireRate = 0.2f;
-		spec.blueLaser.damage = 20.f;
-		spec.blueLaser.ammoMag = 100;
-		spec.blueLaser.bulletSpeed = 1500.f;
-		spec.blueLaser.poolSize = 50;
+		WeaponConfig config;
+		config.type = WeaponType::BlueLaser;
+		config.blueLaser.fireRate = 1.0f;
+		config.blueLaser.damage = 0.f;
+		config.blueLaser.ammoMag = 100;
+		//config.blueLaser.bulletSpeed = 750.f;
+		config.blueLaser.poolSize = 10;
 
 		
-		Spaceship::initWeapon(spec);
+		Spaceship::initWeapon(config);
 	}
 
 }

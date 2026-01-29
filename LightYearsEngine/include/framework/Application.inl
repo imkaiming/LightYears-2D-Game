@@ -7,8 +7,7 @@ namespace ly
 	template<typename LevelType>
 	weak<LevelType> Application::loadLevel()
 	{
-		static_assert(std::is_base_of_v<Level, LevelType>,
-					  "LevelType must inherit from Level");
+		static_assert(std::is_base_of_v<Level, LevelType>, "LevelType must inherit from Level");
 
 		// construction by copy
 		shared<LevelType> newLevel = std::make_shared<LevelType>(this);

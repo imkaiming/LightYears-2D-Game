@@ -18,7 +18,6 @@ namespace ly
 		mTeamId{getNeutralTeamId()}
 	{
 		setTexture(mTexture);
-
 	}
 
 	Actor::Actor(Actor&& other) noexcept:

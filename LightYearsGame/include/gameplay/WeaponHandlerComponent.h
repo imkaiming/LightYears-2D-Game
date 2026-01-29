@@ -8,8 +8,7 @@
 namespace ly
 {
 	class Weapon;
-	struct WeaponSpec;
-	//class Spaceship;
+	struct WeaponConfig;
 	class WeaponHandlerComponent
 	{
 	public:
@@ -23,7 +22,7 @@ namespace ly
 
 		void fireWeapon();
 		void equipWeapon(shared<Weapon> weapon);
-		void initWeapon(const WeaponSpec& spec);
+		void initWeapon(const WeaponConfig& config);
 
 		weak<Weapon> getWeapon() const;
 
@@ -37,7 +36,6 @@ namespace ly
 		Delegate<> onFired;
 
 		weak<Weapon> mWeapon;
-		//Spaceship& mOwner;
 		Actor& mOwner;
 
 		float mWeaponDistanceFromCenter;

@@ -1,24 +1,19 @@
 #pragma once
 #include <type_traits>
 
+
 namespace ly
 {
 
 	template<typename BulletType>
-	inline BulletPool<BulletType>::BulletPool(weak<Level> level, weak<Weapon> weapon, size_t length):
-		mLevel{level}, mLength{length}
+	inline BulletPool<BulletType>::BulletPool(weak<Level> level, const char* textureKey, float speed, size_t size):
+		mLevel{level}//, mTextureKey{textureKey}, mSpeed{speed}
 	{
 		static_assert(std::is_base_of_v<Bullet, BulletType>, "BulletType must inherit from Bullet");
 
-		shared<Weapon> w = weapon.lock();
-		assert(w);
-
-		uint8_t teamId = w->getTeamId();
-		float damage = w->getDamage();
-
-		mBullets.reserve(length);
-		std::generate_n(std::back_inserter(mBullets), mLength,
-						[level, teamId, damage] { return std::make_unique<BulletType>(level, teamId, damage); }
+		mBullets.reserve(size);
+		std::generate_n(std::back_inserter(mBullets), size,
+						[level, textureKey, speed] { return std::make_unique<BulletType>(level, textureKey, speed); }
 		);
 
 		// initialisation des bullets

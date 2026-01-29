@@ -3,7 +3,13 @@
 
 namespace ly
 {
-	Bullet::Bullet(weak<Level>  level, const char* textureKey, uint8_t teamId, float speed, float damage):
+	//Bullet::Bullet(weak<Level>  level, const char* textureKey, float speed) : Actor{level, textureKey}, mSpeed{speed}, mBaseSpeed{speed}
+	//{
+	//	setActive(false);
+	//	setEnablePhysic(false);
+	//}
+
+	Bullet::Bullet(weak<Level>  level, const char* textureKey, float speed, uint8_t teamId, float damage):
 		Actor{level, textureKey}, mSpeed{speed}, mIsActive{false}, mDamage{damage}
 	{
 		setTeamId(teamId);
@@ -21,7 +27,6 @@ namespace ly
 			setActive(false);
 		}
 	}
-
 
 	bool Bullet::isActive() const
 	{
@@ -56,11 +61,16 @@ namespace ly
 	{
 	}
 
+	void Bullet::configureRuntime(const BulletRuntime& rt)
+	{
+		setTeamId(rt.teamId);
+		mDamage = rt.damage;
+	}
+
 	float Bullet::getDamage() const
 	{
 		return mDamage;
 	}
-
 
 	void Bullet::move(float deltaTime)
 	{

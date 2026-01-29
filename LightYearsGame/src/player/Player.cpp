@@ -2,9 +2,7 @@
 #include "player/Player.h"
 #include "framework/Actor.h"
 #include "framework/Level.h"
-#include "factory/WeaponSpec.h"
-//#include "framework/Application.h"
-//#include "weapon/BlueLaserWeapon.h"
+#include "factory/WeaponConfig.h"
 
 namespace ly
 {
@@ -33,14 +31,15 @@ namespace ly
 
 	void Player::initWeapon()
 	{
-		WeaponSpec spec;
-		spec.blueLaser.fireRate = 0.2f;
-		spec.blueLaser.damage = 20.f;
-		spec.blueLaser.ammoMag = 100;
-		spec.blueLaser.bulletSpeed = 1500.f;
-		spec.blueLaser.poolSize = 50;
+		WeaponConfig config;
+		config.type = WeaponType::BlueLaser;
+		config.blueLaser.fireRate = 0.2f;
+		config.blueLaser.damage = 0.f;
+		config.blueLaser.ammoMag = 100;
+		//config.blueLaser.bulletSpeed = 1500.f;
+		config.blueLaser.poolSize = 50;
 
-		Spaceship::initWeapon(spec);
+		Spaceship::initWeapon(config);
 	}
 
 

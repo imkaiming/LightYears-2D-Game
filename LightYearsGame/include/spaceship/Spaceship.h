@@ -2,7 +2,7 @@
 #include "framework/Actor.h"
 #include "gameplay/HealthComponent.h"
 #include "interface/IMovable.h"
-#include "factory/WeaponSpec.h"
+#include "factory/WeaponConfig.h"
 
 /* Spaceship class is responsible of the moving part of the actor */
 namespace ly
@@ -34,7 +34,7 @@ namespace ly
 		//WeaponHandlerComponent* getWeaponHandler() const ;
 		void fireWeapon();
 		void equipWeapon(shared<Weapon> weapon);
-		void initWeapon(const WeaponSpec& spec);
+		void initWeapon(const WeaponConfig& config);
 
 		virtual void onHealthChanged(float amount, float health, float maxHealth);
 		virtual void onDamageTaken(float amount, float health, float maxHealth);
