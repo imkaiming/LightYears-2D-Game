@@ -54,6 +54,7 @@ namespace ly
 		{
 			actor->damageTaken(getDamage());
 			setActive(false);
+			setEnablePhysic(false);
 		}
 	}
 

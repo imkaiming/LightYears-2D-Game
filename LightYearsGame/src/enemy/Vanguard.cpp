@@ -30,9 +30,9 @@ namespace ly
 		WeaponConfig config;
 		config.type = WeaponType::BlueLaser;
 		config.blueLaser.fireRate = 1.0f;
-		config.blueLaser.damage = 0.f;
+		config.blueLaser.damage = 10.f;
 		config.blueLaser.ammoMag = 100;
-		//config.blueLaser.bulletSpeed = 750.f;
+		config.blueLaser.bulletConfig.speed = 750.f;
 		config.blueLaser.poolSize = 10;
 
 		

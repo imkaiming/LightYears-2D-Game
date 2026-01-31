@@ -34,9 +34,9 @@ namespace ly
 		WeaponConfig config;
 		config.type = WeaponType::BlueLaser;
 		config.blueLaser.fireRate = 0.2f;
-		config.blueLaser.damage = 0.f;
+		config.blueLaser.damage = 15.f;
 		config.blueLaser.ammoMag = 100;
-		//config.blueLaser.bulletSpeed = 1500.f;
+		config.blueLaser.bulletConfig.speed = 1500.f;
 		config.blueLaser.poolSize = 50;
 
 		Spaceship::initWeapon(config);
