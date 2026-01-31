@@ -10,7 +10,7 @@ namespace ly
 	{
 	public:
 		Object();
-		~Object();
+		virtual ~Object() = default;
 
 		virtual void toDestroy();
 		bool isPendingDestroy() const;

@@ -8,10 +8,10 @@ namespace ly
 	{
 
 	}
-	Object::~Object()
-	{
-		//LOG("object destroy");
-	}
+	//Object::~Object()
+	//{
+	//	//LOG("object destroy");
+	//}
 
 	void Object::toDestroy()
 	{

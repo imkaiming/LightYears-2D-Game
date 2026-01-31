@@ -10,7 +10,7 @@ namespace ly
 		static_assert(std::is_base_of_v<Actor, ActorType>,
 					  "ActorType must inherit from Actor"); // is ActorType derived by the Actor class (is the child of)
 
-		shared<ActorType> newActor = std::make_shared<ActorType>(this->weak_from_this(), std::forward<Args>(args)...);
+		shared<ActorType> newActor = std::make_shared<ActorType>(getWeakLevel(), std::forward<Args>(args)...);
 		mPendingActors.emplace_back(newActor);
 		return newActor;
 

@@ -135,9 +135,13 @@ namespace ly
 		//}
 	}
 
-	weak<Level> Level::getWeakFromThis()
+	shared<Level> Level::getSharedLevel()
 	{
-		return shared_from_this();
+		return std::static_pointer_cast<Level>(shared_from_this());
+	}
+	weak<Level> Level::getWeakLevel()
+	{
+		return getSharedLevel();
 	}
 
 	void Level::printAll()

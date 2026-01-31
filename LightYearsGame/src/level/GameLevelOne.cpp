@@ -1,6 +1,7 @@
 #include "level/GameLevelOne.h"
 
 #include "framework/Level.h"
+#include "framework/TimerManager.h"
 #include "framework/Core.h"
 #include "player/Player.h"
 #include "enemy/Vanguard.h"
@@ -23,6 +24,7 @@ namespace ly
 		spaceship.lock()->setActorRotation(sf::degrees(-90.f));
 		spaceship.lock()->setTeamId(spaceship.lock()->getEnemyTeamId());
 
+		//TimerManager::get().setTimer
 		//weak<Actor> meteor1 = mLevel.lock()->spawnActor<Actor>(AssetLookUp::getInstance().getResource(AssetKey::Texture::METEORBROWNBIG1));
 		//meteor1.lock()->setActorLocation(sf::Vector2f{100.f, 100.f});
 		//meteor1.lock()->setEnablePhysic(true);

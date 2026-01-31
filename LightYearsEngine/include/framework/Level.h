@@ -4,13 +4,14 @@
 #include <memory>
 
 #include "framework/Core.h"
+#include "framework/Object.h"
 
 namespace ly
 {// eviter les dependances circulaires. Compilation plus rapide
 	class Actor;
 	class Application; // forward declaration : utile pour les pointeurs ou les references
 
-	class Level : public std::enable_shared_from_this<Level>
+	class Level : public Object//, public std::enable_shared_from_this<Level>
 	{
 	public:
 		Level(Application* app);
@@ -27,7 +28,8 @@ namespace ly
 		void printAll();
 		sf::Vector2u getWindowSize() const;
 
-		weak<Level> getWeakFromThis();
+		shared<Level> getSharedLevel();
+		weak<Level> getWeakLevel();
 
 	private:
 
