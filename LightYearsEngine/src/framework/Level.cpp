@@ -42,8 +42,9 @@ namespace ly
 		for(size_t i = oldSize; i < mActors.size(); ++i)
 		{
 			mActors[i]->beginPlay();
-			//mActors.emplace_back(std::move(pending));
 		}
+
+		//std::for_each(mActors.begin(), mActors.end(), [](const shared<Actor>& actor) { actor->beginPlay(); });
 
 		mPendingActors.clear();
 	}

@@ -17,8 +17,8 @@ namespace ly
 		Level(Application* app);
 		virtual ~Level();
 
-		void tick(float deltaTime);
-		void beginPlay();
+		virtual void tick(float deltaTime);
+		virtual void beginPlay();
 		void render(sf::RenderWindow& window);
 		
 		template<typename ActorType, typename... Args>

@@ -1,4 +1,6 @@
-﻿This project is a c++ game from a udemy 
+﻿🚧 Work in progress
+
+This project is a c++ game based on a udemy course
 https://www.udemy.com/course/complete-game-development-series-04-making-a-game-with-c/
 
 
@@ -37,7 +39,14 @@ the code.
 Added Interfaces for code modularity for polymorphism.
 
 
-There might be some coupling
+There might be some coupling (Working on it)
 
 we use 2dbox 3.1.1 instead of the 2.4.1
 I used sfml 3.0.0 instead of 2.5.1
+
+
+
+2D game engine written in C++.
+Focus: rendering, ECS, audio integration, tooling.
+
+This project is actively developed and not production-ready.

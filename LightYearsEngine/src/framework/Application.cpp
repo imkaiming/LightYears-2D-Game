@@ -1,7 +1,7 @@
 #include "framework/Application.h"
 #include "framework/Level.h"
 #include "framework/PhysicSystem.h"
-
+#include "framework/TimerManager.h"
 namespace ly
 {
 	Application::Application(unsigned int windowWidth, unsigned int windowHeight, const std::string& title, std::uint32_t style):
@@ -61,6 +61,7 @@ namespace ly
 		{
 			mLevel->tick(deltaTime);
 		}
+		TimerManager::get().updateTimer(deltaTime);
 		PhysicSystem::getInstance().update(deltaTime);
 
 	}

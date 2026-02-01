@@ -24,7 +24,6 @@ namespace ly
 		spaceship.lock()->setActorRotation(sf::degrees(-90.f));
 		spaceship.lock()->setTeamId(spaceship.lock()->getEnemyTeamId());
 
-		//TimerManager::get().setTimer
 		//weak<Actor> meteor1 = mLevel.lock()->spawnActor<Actor>(AssetLookUp::getInstance().getResource(AssetKey::Texture::METEORBROWNBIG1));
 		//meteor1.lock()->setActorLocation(sf::Vector2f{100.f, 100.f});
 		//meteor1.lock()->setEnablePhysic(true);
@@ -37,5 +36,20 @@ namespace ly
 		vanguard.lock()->setActorLocation(sf::Vector2f(200.f, 200.f));
 		vanguard.lock()->initWeapon();
 
+	}
+	void GameLevelOne::tick(float deltaTime)
+	{
+		Level::tick(deltaTime);
+	}
+
+	void GameLevelOne::beginPlay()
+	{
+		Level::beginPlay();
+		TimerManager::get().setTimer(getWeakFromThis(), &GameLevelOne::timerCallback_Test, 5, true);
+	}
+
+	void GameLevelOne::timerCallback_Test()
+	{
+		LOG("timer callback called");
 	}
 }

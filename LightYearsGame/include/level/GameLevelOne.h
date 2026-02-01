@@ -12,6 +12,10 @@ namespace ly
 		GameLevelOne(Application* app);
 		void runLevel() ;
 	private:
+		void tick(float deltaTime) override;
+		void beginPlay() override;
 		weak<Player> mPlayer;
+		void timerCallback_Test();
+
 	};
 }
