@@ -1,7 +1,7 @@
 #include "framework/GameApplication.h"
 #include "level/GameLevelOne.h"
-#include "framework/AssetLookup.h"
 #include "framework/AssetCache.h"
+#include "framework/AssetLookUp.h"
 
 #include "config.h"
 

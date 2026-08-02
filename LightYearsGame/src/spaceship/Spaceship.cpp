@@ -1,5 +1,5 @@
 #include "spaceship/Spaceship.h"
-#include "VFX/Explosion.h"
+#include "vfx/Explosion.h"
 #include "framework/Utility.h"
 #include "gameplay/WeaponHandlerComponent.h"
 

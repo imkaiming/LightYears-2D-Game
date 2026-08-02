@@ -10,7 +10,7 @@ set(SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/gameplay/WeaponHandlerComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/Weapon.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/weapon/BlueLaserWeapon.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/VFX/Explosion.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/vfx/Explosion.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/factory/WeaponFactory.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/enemy/Vanguard.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/enemy/EnemySpaceship.cpp
@@ -36,7 +36,7 @@ set(HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/include/factory/WeaponConfig.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/factory/BulletRuntime.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/factory/WeaponFactory.h 
-	${CMAKE_CURRENT_SOURCE_DIR}/include/VFX/Explosion.h 
+	${CMAKE_CURRENT_SOURCE_DIR}/include/vfx/Explosion.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/enemy/Vanguard.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/enemy/EnemySpaceship.h 
 	${CMAKE_CURRENT_SOURCE_DIR}/include/level/GameLevelOne.h 

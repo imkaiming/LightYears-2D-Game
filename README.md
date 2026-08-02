@@ -50,3 +50,14 @@ I used sfml 3.0.0 instead of 2.5.1
 Focus: rendering, ECS, audio integration, tooling.
 
 This project is actively developed and not production-ready.
+
+
+---
+
+build command : 
+
+```bash
+cmake -S . -B out -G Ninja -DCMAKE_BUILD_TYPE=Debug
+
+cmake --build out
+```

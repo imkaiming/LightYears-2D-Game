@@ -1,4 +1,6 @@
 #include "framework/TimerManager.h"
+
+#include <algorithm>
 #include <functional>
 
 namespace ly
@@ -56,6 +58,6 @@ namespace ly
 	{
 		for(Timer& timer : mTimers)
 			timer.tickTime(deltaTime);
-		std::remove_if(mTimers.begin(), mTimers.end(), [](const Timer& t) { return t.expired(); });
+		std::ranges::remove_if(mTimers.begin(), mTimers.end(), [](const Timer& t) { return t.expired(); });
 	}
 }

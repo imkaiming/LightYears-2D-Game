@@ -1,6 +1,6 @@
-#include "VFX/Explosion.h"
+#include "vfx/Explosion.h"
 #include "framework/Level.h"
-#include "VFX/Particle.h"
+#include "vfx/Particle.h"
 #include "framework/Utility.h"
 
 namespace ly
