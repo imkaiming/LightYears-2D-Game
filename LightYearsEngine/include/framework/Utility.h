@@ -1,13 +1,12 @@
 #pragma once
 
 #include <cmath>
+#include <numbers>
 #include <SFML/Graphics/Vertex.hpp>
 
 
 namespace ly
 {
-	constexpr const double M_PI = 3.14159265358979323846;
-
 	sf::Vector2f rotationToVector(float rotation);
 
 	template<typename T>

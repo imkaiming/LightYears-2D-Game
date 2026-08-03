@@ -7,7 +7,7 @@ namespace ly
 
 	static float degreesToRadians(float degrees)
 	{
-		return degrees * (M_PI / 180.f);
+		return degrees * (std::numbers::pi / 180.f);
 	}
 
 	static float radiansToDegrees(float radians)

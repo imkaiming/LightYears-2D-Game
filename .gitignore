@@ -5,3 +5,4 @@ build/
 /.vs
 .idea/
 CMakeSettings.json
+AGENTS.md
