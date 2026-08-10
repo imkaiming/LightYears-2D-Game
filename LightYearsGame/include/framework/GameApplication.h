@@ -6,32 +6,13 @@ ly::Application* GetApplication();
 
 namespace ly
 {
-	class Actor;
-	class Player;
-	class Spaceship;
-	class GameApplication:public Application
-	{
-	public:
-		GameApplication();
-	private:
-	};
+    class Actor;
+    class Player;
+    class Spaceship;
 
+    class GameApplication : public Application
+    {
+    public:
+        GameApplication();
+    };
 }
-
-
-//void GameApplication::testSingleton()
-//{
-//	auto& am1 = ResourceCache::getInstance();
-//	auto& am2 = ResourceCache::getInstance();
-//
-//	std::cout << "Address 1: " << &am1 << std::endl;
-//	std::cout << "Address 2: " << &am2 << std::endl;
-//
-//	if(&am1 == &am2)
-//	{
-//		std::cout << "Singleton OK" << std::endl;
-//	} else
-//	{
-//		std::cout << "Singleton FAILED!" << std::endl;
-//	}
-//}

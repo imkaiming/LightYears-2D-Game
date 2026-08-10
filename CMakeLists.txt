@@ -38,7 +38,3 @@ set(LIGHT_YEARS_GAME_TARGET_NAME LightYearsGame)
 
 add_subdirectory(LightYearsEngine)
 add_subdirectory(LightYearsGame)
-
-# if (CMAKE_VERSION VERSION_GREATER 3.12)
-#   set_property(TARGET LightYears PROPERTY CXX_STANDARD 20)
-# endif()

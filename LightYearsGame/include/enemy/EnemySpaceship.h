@@ -1,4 +1,4 @@
-#pragma
+#pragma once
 
 #include "spaceship/Spaceship.h"
 

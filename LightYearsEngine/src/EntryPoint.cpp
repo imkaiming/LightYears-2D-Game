@@ -2,7 +2,7 @@
 
 int main()
 {
-	ly::Application *myApp = GetApplication();
-	myApp->run();
-	delete myApp;
+    ly::Application* myApp = GetApplication();
+    myApp->run();
+    delete myApp;
 }
